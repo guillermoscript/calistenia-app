@@ -24,9 +24,8 @@ vi.mock('../Timer', () => ({ default: () => null }))
 
 // El panel real carga MediaPipe; aquí solo importa el contrato `onUseReps`.
 vi.mock('../formcheck/FormCheckPanel', () => ({
-  default: ({ onUseReps }: { onUseReps?: (n: number) => void }) => (
-    <button onClick={() => onUseReps?.(7)}>stub-use-reps</button>
-  ),
+  default: ({ onUseReps }: { onUseReps?: (n: number) => void }) =>
+    onUseReps ? <button onClick={() => onUseReps(7)}>stub-use-reps</button> : <span>stub-no-use-reps</span>,
 }))
 
 import ExerciseScreen from './ExerciseScreen'
@@ -47,6 +46,12 @@ describe('ExerciseScreen · revisión de técnica', () => {
   it('muestra el botón en sentadillas de peso corporal', () => {
     render(<ExerciseScreen step={step('bodyweight_squat')} onLogged={vi.fn()} />)
     expect(screen.getByRole('button', { name: 'formCheck.button' })).toBeTruthy()
+  })
+
+  it('muestra el botón en la plancha, pero «Usar» no existe: no se mide en repeticiones', async () => {
+    render(<ExerciseScreen step={step('plank')} onLogged={vi.fn()} />)
+    await userEvent.click(screen.getByRole('button', { name: 'formCheck.button' }))
+    expect(await screen.findByText('stub-no-use-reps')).toBeTruthy()
   })
 
   it('no lo muestra en sentadillas con salto ni a una pierna', () => {

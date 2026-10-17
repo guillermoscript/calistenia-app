@@ -26,6 +26,7 @@ const MODEL_URL =
 const BONES: Record<FormCheckKind, [number, number][]> = {
   pushup: [[11, 13], [13, 15], [11, 23], [23, 27], [12, 14], [14, 16], [12, 24], [24, 28]],
   squat: [[11, 23], [23, 25], [25, 27], [12, 24], [24, 26], [26, 28]],
+  plank: [[11, 23], [23, 27], [12, 24], [24, 28]],
 }
 
 /** Giro en grados horario aplicado a la imagen antes de detectar. BlazePose se entrenó con personas de pie. */
@@ -229,10 +230,11 @@ export default function FormCheckPanel({ kind, onUseReps }: FormCheckPanelProps)
       setProgress(1)
       const result = analyzeForm(kind, frames, { aspect })
 
-      // 3) Fotograma representativo: el punto más bajo de una repetición de profundidad mediana
+      // 3) Fotograma representativo: el punto más bajo de una repetición de profundidad mediana, o el medio del tramo más largo de plancha
       const rep = result.reliable ? representativeRep(result.reps) : null
-      if (rep && ctx) {
-        await seekTo(video, rep.bottomT)
+      const keyT = result.reliable ? (rep?.bottomT ?? result.hold?.keyT ?? null) : null
+      if (keyT !== null && ctx) {
+        await seekTo(video, keyT)
         const lm = detect(best)
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
         if (lm) drawSkeleton(ctx, kind, lm, canvas.width, canvas.height)
@@ -255,22 +257,23 @@ export default function FormCheckPanel({ kind, onUseReps }: FormCheckPanelProps)
 
   const warningText = (w: FormWarning): string =>
     w === 'low_visibility' ? t('formCheck.warn.lowVisibility')
-    : w === 'not_side_view' ? (kind === 'squat' ? t('formCheck.warn.notSideView.squat') : t('formCheck.warn.notSideView.pushup'))
+    : w === 'not_side_view' ? (kind === 'squat' ? t('formCheck.warn.notSideView.squat') : kind === 'plank' ? t('formCheck.warn.notSideView.plank') : t('formCheck.warn.notSideView.pushup'))
+    : w === 'no_hold' ? t('formCheck.warn.noHold')
     : t('formCheck.warn.noReps')
 
   const hipText = (line: 'ok' | 'sag' | 'pike'): string =>
     line === 'ok' ? t('formCheck.hips.ok') : line === 'sag' ? t('formCheck.hips.sag') : t('formCheck.hips.pike')
 
-  const showKeyFrame = status === 'done' && !!analysis?.reliable && analysis.count > 0
+  const showKeyFrame = status === 'done' && !!analysis?.reliable && (analysis.count > 0 || analysis.hold?.keyT != null)
 
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">{t('formCheck.intro')}</p>
 
       <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-        <li>{kind === 'squat' ? t('formCheck.tip1.squat') : t('formCheck.tip1.pushup')}</li>
+        <li>{kind === 'squat' ? t('formCheck.tip1.squat') : kind === 'plank' ? t('formCheck.tip1.plank') : t('formCheck.tip1.pushup')}</li>
         <li>{t('formCheck.tip2')}</li>
-        <li>{kind === 'squat' ? t('formCheck.tip3.squat') : t('formCheck.tip3.pushup')}</li>
+        <li>{kind === 'squat' ? t('formCheck.tip3.squat') : kind === 'plank' ? t('formCheck.tip3.plank') : t('formCheck.tip3.pushup')}</li>
         <li>{t('formCheck.tip4')}</li>
       </ul>
 
@@ -280,7 +283,7 @@ export default function FormCheckPanel({ kind, onUseReps }: FormCheckPanelProps)
         disabled={busy}
         onChange={e => onFile(e.target.files?.[0])}
         className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-secondary file:px-3 file:py-2 file:text-sm"
-        aria-label={kind === 'squat' ? t('formCheck.videoAria.squat') : t('formCheck.videoAria.pushup')}
+        aria-label={kind === 'squat' ? t('formCheck.videoAria.squat') : kind === 'plank' ? t('formCheck.videoAria.plank') : t('formCheck.videoAria.pushup')}
       />
 
       <video ref={videoRef} src={src ?? undefined} muted playsInline preload="auto" className={src && !busy && status !== 'done' ? 'w-full rounded-md' : 'hidden'} />
@@ -298,7 +301,7 @@ export default function FormCheckPanel({ kind, onUseReps }: FormCheckPanelProps)
       {analysis && !analysis.reliable && (
         <section role="alert" className="space-y-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
           <p className="font-medium">{t('formCheck.failTitle')}</p>
-          {analysis.warnings.filter(w => w !== 'no_reps').map(w => <p key={w}>{warningText(w)}</p>)}
+          {analysis.warnings.filter(w => w !== 'no_reps' && w !== 'no_hold').map(w => <p key={w}>{warningText(w)}</p>)}
           <p className="text-muted-foreground">{t('formCheck.failFrames', { valid: analysis.validFrames, total: analysis.totalFrames })}</p>
         </section>
       )}
@@ -306,8 +309,17 @@ export default function FormCheckPanel({ kind, onUseReps }: FormCheckPanelProps)
       {analysis?.reliable && (
         <section className="space-y-3">
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-md border border-border p-3"><div className="text-2xl font-bold">{analysis.count}</div><div className="text-xs text-muted-foreground">{t('formCheck.stat.reps')}</div></div>
-            <div className="rounded-md border border-border p-3"><div className="text-2xl font-bold">{analysis.fullDepthCount}</div><div className="text-xs text-muted-foreground">{t('formCheck.stat.fullDepth')}</div></div>
+            {analysis.hold ? (
+              <>
+                <div className="rounded-md border border-border p-3"><div className="text-2xl font-bold">{t('formCheck.seconds', { value: Math.round(analysis.hold.longestS) })}</div><div className="text-xs text-muted-foreground">{t('formCheck.stat.longestHold')}</div></div>
+                <div className="rounded-md border border-border p-3"><div className="text-2xl font-bold">{t('formCheck.seconds', { value: Math.round(analysis.hold.heldS) })}</div><div className="text-xs text-muted-foreground">{t('formCheck.stat.heldTotal')}</div></div>
+              </>
+            ) : (
+              <>
+                <div className="rounded-md border border-border p-3"><div className="text-2xl font-bold">{analysis.count}</div><div className="text-xs text-muted-foreground">{t('formCheck.stat.reps')}</div></div>
+                <div className="rounded-md border border-border p-3"><div className="text-2xl font-bold">{analysis.fullDepthCount}</div><div className="text-xs text-muted-foreground">{t('formCheck.stat.fullDepth')}</div></div>
+              </>
+            )}
             <div className="rounded-md border border-border p-3"><div className="text-2xl font-bold">{`${Math.round((analysis.validFrames / Math.max(analysis.totalFrames, 1)) * 100)}%`}</div><div className="text-xs text-muted-foreground">{t('formCheck.stat.usableFrames')}</div></div>
           </div>
 
@@ -315,7 +327,34 @@ export default function FormCheckPanel({ kind, onUseReps }: FormCheckPanelProps)
             <p key={w} className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">{warningText(w)}</p>
           ))}
 
-          <AngleChart analysis={analysis} />
+          {analysis.hold ? (
+            <>
+              {analysis.hold.sagShare >= 0.2 && <p className="text-sm">{t('formCheck.hold.sagShare', { percent: Math.round(analysis.hold.sagShare * 100) })}</p>}
+              {analysis.hold.pikeShare >= 0.2 && <p className="text-sm">{t('formCheck.hold.pikeShare', { percent: Math.round(analysis.hold.pikeShare * 100) })}</p>}
+              {analysis.hold.holds.length > 0 && (
+                <table className="w-full text-sm">
+                  <thead className="text-left text-muted-foreground">
+                    <tr>
+                      <th className="py-1">{t('formCheck.table.rep')}</th>
+                      <th>{t('formCheck.table.duration')}</th>
+                      <th>{t('formCheck.table.hips')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {analysis.hold.holds.map((h, i) => (
+                      <tr key={h.startT} className="border-t border-border">
+                        <td className="py-1">{i + 1}</td>
+                        <td>{t('formCheck.seconds', { value: h.durationS })}</td>
+                        <td>{hipText(h.hipLine)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </>
+          ) : (
+            <AngleChart analysis={analysis} />
+          )}
 
           {analysis.reps.length > 0 && (
             <table className="w-full text-sm">
@@ -349,7 +388,7 @@ export default function FormCheckPanel({ kind, onUseReps }: FormCheckPanelProps)
             </div>
           )}
 
-          <p className="text-xs text-muted-foreground">{kind === 'squat' ? t('formCheck.disclaimer.squat') : t('formCheck.disclaimer.pushup')}</p>
+          <p className="text-xs text-muted-foreground">{kind === 'squat' ? t('formCheck.disclaimer.squat') : kind === 'plank' ? t('formCheck.disclaimer.plank') : t('formCheck.disclaimer.pushup')}</p>
         </section>
       )}
     </div>

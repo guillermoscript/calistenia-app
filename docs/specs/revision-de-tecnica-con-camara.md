@@ -125,3 +125,10 @@ Implementada en `packages/core/lib/squat-form.ts` sobre lo común extraído a `p
 - Rechaza el análisis si el cuerpo no está de pie o se graba de frente (anchura de hombros / torso > 0,6).
 - **Sin validar con vídeos reales.** Solo hay pruebas con esqueletos sintéticos. Los umbrales (incluido el 0,6 de vista frontal y el 0,75 de verticalidad) son valores iniciales.
 
+
+## Estado de la plancha (octubre 2026)
+
+Implementada en `packages/core/lib/plank-form.ts` (id `plank`; no cubre plancha lateral, hollow ni variantes dinámicas). Mide el tiempo seguido con la cadera a ±10 % de la línea hombro–tobillo (tramos de al menos 2 s, cortados por huecos del vídeo), el tramo más largo, el total en línea y qué parte del tiempo en posición de plancha la cadera estuvo baja o alta. Reutiliza el panel web; en la sesión no precarga el editor de repeticiones.
+
+- **Sin validar con vídeos reales.** Solo esqueletos sintéticos. El umbral de cadera del 10 % es el mismo de la flexión, que ya está sin calibrar (ver arriba): en flexiones los puntos quedaron ligeramente por encima de la línea hombro–tobillo incluso con el cuerpo recto.
+- No distingue plancha con antebrazos o con manos: ambas valen.

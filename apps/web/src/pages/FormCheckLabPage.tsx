@@ -18,6 +18,9 @@ export default function FormCheckLabPage() {
         <Button variant={kind === 'squat' ? 'default' : 'outline'} aria-pressed={kind === 'squat'} onClick={() => setKind('squat')}>
           {t('formCheck.title.squat')}
         </Button>
+        <Button variant={kind === 'plank' ? 'default' : 'outline'} aria-pressed={kind === 'plank'} onClick={() => setKind('plank')}>
+          {t('formCheck.title.plank')}
+        </Button>
       </div>
       <FormCheckPanel key={kind} kind={kind} />
     </div>

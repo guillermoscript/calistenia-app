@@ -12,6 +12,12 @@ describe('formCheckKind', () => {
     expect(formCheckKind('bodyweight_squat')).toBe('squat')
     expect(formCheckKind('squat_pause')).toBe('squat')
   })
+  it('recognises the front plank only', () => {
+    expect(formCheckKind('plank')).toBe('plank')
+    expect(formCheckKind('side_plank')).toBeNull()
+    expect(formCheckKind('hollow_hold')).toBeNull()
+    expect(formCheckKind('plank_shoulder')).toBeNull()
+  })
   it('rejects variants with different geometry and unknown ids', () => {
     expect(formCheckKind('pike_pushup')).toBeNull()
     expect(formCheckKind('knee_push_up')).toBeNull()
@@ -80,5 +86,24 @@ describe('analyzeForm', () => {
     const lm = squatFrame(0, 170).landmarks
     expect(formFrameQuality('squat', lm)).toBeGreaterThan(0.9)
     expect(formFrameQuality('pushup', lm)).toBe(0)
+  })
+})
+
+describe('analyzeForm · plank', () => {
+  it('maps a hold to the common shape', () => {
+    const frames: PoseFrame[] = []
+    for (let i = 0; i < 100; i++) {
+      const lm: Landmark[] = Array.from({ length: 33 }, () => ({ x: 0, y: 0, visibility: 1 }))
+      for (const [s, h, a] of [[11, 23, 27], [12, 24, 28]]) {
+        lm[s] = { x: 0.3, y: 0.5, visibility: 1 }; lm[h] = { x: 0.55, y: 0.525, visibility: 1 }; lm[a] = { x: 0.8, y: 0.55, visibility: 1 }
+      }
+      frames.push({ t: i / 10, landmarks: lm })
+    }
+    const r = analyzeForm('plank', frames)
+    expect(r.kind).toBe('plank')
+    expect(r.count).toBe(0)
+    expect(r.hold?.longestS).toBeGreaterThan(9)
+    expect(r.hold?.holds[0].hipLine).toBe('ok')
+    expect(r.reliable).toBe(true)
   })
 })

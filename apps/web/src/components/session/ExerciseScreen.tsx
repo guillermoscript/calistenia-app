@@ -348,12 +348,13 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
         <Dialog open onOpenChange={open => { if (!open) setShowFormCheck(false) }}>
           <DialogContent className="max-w-[640px] max-sm:max-w-[95vw] max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>{formKind === 'squat' ? t('formCheck.title.squat') : t('formCheck.title.pushup')}</DialogTitle>
+              <DialogTitle>{formKind === 'squat' ? t('formCheck.title.squat') : formKind === 'plank' ? t('formCheck.title.plank') : t('formCheck.title.pushup')}</DialogTitle>
             </DialogHeader>
             <Suspense fallback={null}>
               <FormCheckPanel
                 kind={formKind}
-                onUseReps={count => {
+                // la plancha se mide en segundos: no se precarga el editor de repeticiones
+                onUseReps={formKind === 'plank' ? undefined : count => {
                   setCustomReps(String(count))
                   setEditOpen(true)
                   setShowFormCheck(false)
