@@ -1,9 +1,10 @@
-import { memo, useState } from 'react'
+import { lazy, memo, Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Image } from 'lucide-react'
+import { Camera, Image } from 'lucide-react'
 import type { ExerciseLog, SetData } from '@calistenia/core/types'
 import type { Step } from '@calistenia/core/lib/session-machine'
 import { formatTempo, quickReps } from '@calistenia/core/lib/exercise-format'
+import { formCheckKind } from '@calistenia/core/lib/form-check'
 import { useExerciseMedia, hasResolvedMedia } from '@calistenia/core/hooks/useExerciseMedia'
 import ProgressionChip from './ProgressionChip'
 import YoutubeModal from '../YoutubeModal'
@@ -11,7 +12,11 @@ import MediaViewer from '../MediaViewer'
 import Timer from '../Timer'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog'
 import { cn } from '../../lib/utils'
+
+// El análisis de pose (MediaPipe) pesa: solo se descarga al abrir la revisión.
+const FormCheckPanel = lazy(() => import('../formcheck/FormCheckPanel'))
 
 interface ExerciseScreenProps {
   step: Step
@@ -28,10 +33,12 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
   const [customRpe, setCustomRpe]   = useState<string>('')
   const [showYoutube, setShowYoutube] = useState<boolean>(false)
   const [showMedia, setShowMedia]   = useState<boolean>(false)
+  const [showFormCheck, setShowFormCheck] = useState<boolean>(false)
   const [flash, setFlash]           = useState<boolean>(false)
   const [flyUp, setFlyUp]           = useState<number>(0)
 
   const { exercise, setNumber, totalSets } = step
+  const canFormCheck = formCheckKind(exercise.id) === 'pushup'
   const recentLogs = logs.slice(0, 2)
 
   // Misma corrección que en `ExerciseCard`: el botón depende de lo que resuelva
@@ -262,6 +269,16 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
             </button>
           </div>
 
+          {canFormCheck && (
+            <button
+              onClick={() => setShowFormCheck(true)}
+              className="min-h-[44px] px-2.5 rounded-md cursor-pointer border border-border text-muted-foreground font-mono text-[10px] tracking-wide flex items-center justify-center gap-2 hover:border-lime/30 hover:text-lime transition-all duration-150 focus-visible:ring-2 focus-visible:ring-lime/40"
+            >
+              <Camera size={14} />
+              {t('formCheck.button')}
+            </button>
+          )}
+
           {editOpen && (
             <div className="px-3.5 py-3 bg-lime/4 rounded-lg border border-lime/12 form-slide-in">
               <div className="text-[9px] text-lime tracking-[2px] mb-2.5 uppercase font-mono">{t('exercise.customSet')}</div>
@@ -327,6 +344,24 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
 
       {showYoutube && <YoutubeModal query={exercise.youtube?.trim() || exercise.name} onClose={() => setShowYoutube(false)} />}
       {showMedia && <MediaViewer exercise={exercise} onClose={() => setShowMedia(false)} />}
+      {showFormCheck && (
+        <Dialog open onOpenChange={open => { if (!open) setShowFormCheck(false) }}>
+          <DialogContent className="max-w-[640px] max-sm:max-w-[95vw] max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>{t('formCheck.title')}</DialogTitle>
+            </DialogHeader>
+            <Suspense fallback={null}>
+              <FormCheckPanel
+                onUseReps={count => {
+                  setCustomReps(String(count))
+                  setEditOpen(true)
+                  setShowFormCheck(false)
+                }}
+              />
+            </Suspense>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   )
 })

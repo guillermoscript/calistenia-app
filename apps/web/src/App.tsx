@@ -30,6 +30,7 @@ const SavedRecipesPage = lazy(() => import('./pages/SavedRecipesPage'))
 const ProfilePage = lazy(() => import('./pages/ProfilePage'))
 const CalendarPage = lazy(() => import('./pages/CalendarPage'))
 const LumbarPage = lazy(() => import('./pages/LumbarPage'))
+const FormCheckLabPage = lazy(() => import('./pages/FormCheckLabPage'))
 const ProgramsPage = lazy(() => import('./pages/ProgramsPage'))
 const ProgramEditorPage = lazy(() => import('./pages/ProgramEditorPage'))
 const ProgramDetailPage = lazy(() => import('./pages/ProgramDetailPage'))
@@ -524,6 +525,7 @@ function AuthenticatedApp({
             } />
             <Route path="/workout" element={<WorkoutPage />} />
             <Route path="/lumbar" element={<LumbarPage user={user!} />} />
+            <Route path="/lab/form-check" element={<FormCheckLabPage />} />
             <Route path="/nutrition" element={<NutritionPage userId={userId!} trainingPhase={programProgress.currentPhase} />} />
             <Route path="/nutrition/log" element={<MealLoggerPage userId={userId!} />} />
             <Route path="/pantry" element={<PantryPage userId={userId!} />} />
