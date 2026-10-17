@@ -4,18 +4,20 @@
  * Assumes a side-on camera with the whole body in frame.
  */
 
-export interface Landmark {
-  x: number
-  y: number
-  visibility?: number
-}
+import {
+  angleDeg,
+  detectReps,
+  landmarkUsable,
+  meanVisibility,
+  median,
+  smoothSegments,
+  type Landmark,
+  type Point,
+  type PoseFrame,
+} from './pose-math'
 
-export interface PoseFrame {
-  /** seconds from the start of the video */
-  t: number
-  /** 33 BlazePose landmarks, normalized image coordinates */
-  landmarks: Landmark[]
-}
+export { angleDeg }
+export type { Landmark, PoseFrame }
 
 export type PushupSide = 'left' | 'right'
 export type PushupDepth = 'full' | 'partial'
@@ -100,62 +102,12 @@ const SIDE_INDICES: Record<PushupSide, readonly [number, number, number, number,
   right: [12, 14, 16, 24, 28],
 }
 
-type Point = { x: number; y: number }
-
-/** Angle at b formed by a-b-c, in degrees (0-180). */
-export function angleDeg(a: Point, b: Point, c: Point): number {
-  const v1x = a.x - b.x
-  const v1y = a.y - b.y
-  const v2x = c.x - b.x
-  const v2y = c.y - b.y
-  const mag = Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y)
-  if (mag === 0) return 0
-  const cos = Math.max(-1, Math.min(1, (v1x * v2x + v1y * v2y) / mag))
-  return (Math.acos(cos) * 180) / Math.PI
-}
-
-function median(values: number[]): number {
-  if (values.length === 0) return 0
-  const s = [...values].sort((x, y) => x - y)
-  const mid = s.length >> 1
-  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2
-}
-
-function movingAverage(values: number[], window: number): number[] {
-  const half = Math.floor(window / 2)
-  return values.map((_, i) => {
-    let sum = 0
-    let n = 0
-    for (let j = Math.max(0, i - half); j <= Math.min(values.length - 1, i + half); j++) {
-      sum += values[j]
-      n++
-    }
-    return sum / n
-  })
-}
-
-function sideVisibility(frames: PoseFrame[], side: PushupSide): number {
-  const idx = SIDE_INDICES[side]
-  let sum = 0
-  let n = 0
-  for (const f of frames) {
-    for (const i of idx) {
-      sum += f.landmarks[i]?.visibility ?? 0
-      n++
-    }
-  }
-  return n === 0 ? 0 : sum / n
-}
-
 type FrameCheck = 'ok' | 'hidden' | 'not_horizontal'
 
 /** Is the side's chain (shoulder…ankle) visible, inside the image and lying roughly horizontal? */
 function checkSide(landmarks: Landmark[], side: PushupSide, o: Required<PushupOptions>): FrameCheck {
   const pts = SIDE_INDICES[side].map(i => landmarks[i])
-  for (const p of pts) {
-    if (!p || (p.visibility ?? 1) < o.minVisibility) return 'hidden'
-    if (p.x < -o.frameMargin || p.x > 1 + o.frameMargin || p.y < -o.frameMargin || p.y > 1 + o.frameMargin) return 'hidden'
-  }
+  for (const p of pts) if (!landmarkUsable(p, o.minVisibility, o.frameMargin)) return 'hidden'
   const s = pts[0]
   const a = pts[4]
   const dx = Math.abs(a.x - s.x) * o.aspect
@@ -183,7 +135,7 @@ export function pushupFrameQuality(landmarks: Landmark[], options: PushupOptions
 
 export function analyzePushups(frames: PoseFrame[], options: PushupOptions = {}): PushupAnalysis {
   const o = { ...DEFAULTS, ...options }
-  const side: PushupSide = sideVisibility(frames, 'left') >= sideVisibility(frames, 'right') ? 'left' : 'right'
+  const side: PushupSide = meanVisibility(frames, SIDE_INDICES.left) >= meanVisibility(frames, SIDE_INDICES.right) ? 'left' : 'right'
   const [iS, iE, iW, iH, iA] = SIDE_INDICES[side]
 
   const t: number[] = []
@@ -210,58 +162,23 @@ export function analyzePushups(frames: PoseFrame[], options: PushupOptions = {})
     hipOffsets.push((h.y - lineYAtHip) / line)
   }
 
-  // smooth each continuous stretch on its own so a hole in the video is not averaged across
-  const segmentStarts: number[] = [0]
-  for (let i = 1; i < t.length; i++) if (t[i] - t[i - 1] > o.maxFrameGapS) segmentStarts.push(i)
-  const elbow: number[] = []
-  segmentStarts.forEach((start, k) => {
-    const end = segmentStarts[k + 1] ?? t.length
-    elbow.push(...movingAverage(rawElbow.slice(start, end), o.smoothingWindow))
-  })
+  const elbow = smoothSegments(t, rawElbow, o.smoothingWindow, o.maxFrameGapS)
   const series = t.map((ti, i) => ({ t: ti, elbow: elbow[i] }))
 
-  const reps: PushupRep[] = []
-  let phase: 'unknown' | 'up' | 'down' = 'unknown'
-  let startIdx = 0
-  let minAngle = 180
-  let minIdx = 0
-
-  for (let i = 0; i < elbow.length; i++) {
-    if (i > 0 && t[i] - t[i - 1] > o.maxFrameGapS) {
-      phase = 'unknown'
-      minAngle = 180
+  const reps: PushupRep[] = detectReps(t, elbow, o).map((r, k) => {
+    const offset = median(hipOffsets.slice(r.startIdx, r.endIdx + 1))
+    return {
+      index: k + 1,
+      startT: t[r.startIdx],
+      endT: t[r.endIdx],
+      bottomT: t[r.minIdx],
+      minElbowAngle: Math.round(r.minAngle),
+      depth: r.minAngle <= o.fullDepthAngle ? 'full' : 'partial',
+      hipOffset: Number(offset.toFixed(3)),
+      hipLine: offset > o.hipTolerance ? 'sag' : offset < -o.hipTolerance ? 'pike' : 'ok',
+      durationS: Number((t[r.endIdx] - t[r.startIdx]).toFixed(2)),
     }
-    const a = elbow[i]
-    if (a >= o.upAngle) {
-      if (phase === 'down' && minAngle <= o.maxRepAngle) {
-        const duration = t[i] - t[startIdx]
-        if (duration >= o.minRepDurationS && duration <= o.maxRepDurationS) {
-          const offset = median(hipOffsets.slice(startIdx, i + 1))
-          reps.push({
-            index: reps.length + 1,
-            startT: t[startIdx],
-            endT: t[i],
-            bottomT: t[minIdx],
-            minElbowAngle: Math.round(minAngle),
-            depth: minAngle <= o.fullDepthAngle ? 'full' : 'partial',
-            hipOffset: Number(offset.toFixed(3)),
-            hipLine: offset > o.hipTolerance ? 'sag' : offset < -o.hipTolerance ? 'pike' : 'ok',
-            durationS: Number(duration.toFixed(2)),
-          })
-        }
-      }
-      phase = 'up'
-      startIdx = i
-      minAngle = 180
-    } else if (phase === 'up' && a <= o.downAngle) {
-      phase = 'down'
-      minAngle = a
-      minIdx = i
-    } else if (phase === 'down' && a < minAngle) {
-      minAngle = a
-      minIdx = i
-    }
-  }
+  })
 
   const warnings: PushupWarning[] = []
   if (frames.length === 0 || visibleFrames / frames.length < 0.6) warnings.push('low_visibility')

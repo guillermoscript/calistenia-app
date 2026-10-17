@@ -1,5 +1,5 @@
 /**
- * Botón «Revisar mi técnica» en la pantalla de ejercicio: solo en flexiones estándar,
+ * Botón «Revisar mi técnica» en la pantalla de ejercicio: solo en flexiones estándar y sentadillas de peso corporal,
  * y el resultado rellena el editor de la serie sin guardar nada.
  */
 import { describe, it, expect, vi } from 'vitest'
@@ -42,6 +42,16 @@ describe('ExerciseScreen · revisión de técnica', () => {
   it('muestra el botón en flexiones estándar', () => {
     render(<ExerciseScreen step={step('pushup_std')} onLogged={vi.fn()} />)
     expect(screen.getByRole('button', { name: 'formCheck.button' })).toBeTruthy()
+  })
+
+  it('muestra el botón en sentadillas de peso corporal', () => {
+    render(<ExerciseScreen step={step('bodyweight_squat')} onLogged={vi.fn()} />)
+    expect(screen.getByRole('button', { name: 'formCheck.button' })).toBeTruthy()
+  })
+
+  it('no lo muestra en sentadillas con salto ni a una pierna', () => {
+    render(<ExerciseScreen step={step('jump_squat')} onLogged={vi.fn()} />)
+    expect(screen.queryByRole('button', { name: 'formCheck.button' })).toBeNull()
   })
 
   it('no lo muestra en ejercicios sin reglas', () => {

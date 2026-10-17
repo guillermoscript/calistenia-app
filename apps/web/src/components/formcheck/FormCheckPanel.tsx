@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../ui/button'
+import type { Landmark, PoseFrame } from '@calistenia/core/lib/pose-math'
 import {
-  analyzePushups,
-  pushupFrameQuality,
-  type Landmark,
-  type PoseFrame,
-  type PushupAnalysis,
-  type PushupWarning,
-} from '@calistenia/core/lib/pushup-form'
-import { activeWindow, representativeRep } from '@calistenia/core/lib/form-check'
+  activeWindow,
+  analyzeForm,
+  formFrameQuality,
+  representativeRep,
+  type FormCheckKind,
+  type FormCheckResult,
+  type FormWarning,
+} from '@calistenia/core/lib/form-check'
 
 // Todo el análisis corre en el navegador; el vídeo no se sube a ningún sitio.
 
@@ -22,7 +23,10 @@ const MODEL_URL =
   'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task'
 
 // pares de landmarks BlazePose para dibujar el esqueleto
-const BONES: [number, number][] = [[11, 13], [13, 15], [11, 23], [23, 27], [12, 14], [14, 16], [12, 24], [24, 28]]
+const BONES: Record<FormCheckKind, [number, number][]> = {
+  pushup: [[11, 13], [13, 15], [11, 23], [23, 27], [12, 14], [14, 16], [12, 24], [24, 28]],
+  squat: [[11, 23], [23, 25], [25, 27], [12, 24], [24, 26], [26, 28]],
+}
 
 /** Giro en grados horario aplicado a la imagen antes de detectar. BlazePose se entrenó con personas de pie. */
 type Rotation = 0 | 90 | -90
@@ -87,10 +91,10 @@ function unrotate(p: Landmark, rot: Rotation): Landmark {
   return p
 }
 
-function drawSkeleton(ctx: CanvasRenderingContext2D, lm: Landmark[], w: number, h: number) {
+function drawSkeleton(ctx: CanvasRenderingContext2D, kind: FormCheckKind, lm: Landmark[], w: number, h: number) {
   ctx.strokeStyle = '#a3e635'
   ctx.lineWidth = Math.max(2, w / 300)
-  for (const [a, b] of BONES) {
+  for (const [a, b] of BONES[kind]) {
     ctx.beginPath()
     ctx.moveTo(lm[a].x * w, lm[a].y * h)
     ctx.lineTo(lm[b].x * w, lm[b].y * h)
@@ -98,7 +102,7 @@ function drawSkeleton(ctx: CanvasRenderingContext2D, lm: Landmark[], w: number, 
   }
 }
 
-function ElbowChart({ analysis }: { analysis: PushupAnalysis }) {
+function AngleChart({ analysis }: { analysis: FormCheckResult }) {
   const { t } = useTranslation()
   const win = activeWindow(analysis.reps)
   // se recorta lo que no es serie: colocación del móvil y recogida
@@ -110,11 +114,11 @@ function ElbowChart({ analysis }: { analysis: PushupAnalysis }) {
   const t1 = series[series.length - 1].t
   const x = (time: number) => ((time - t0) / Math.max(t1 - t0, 0.001)) * w
   const y = (deg: number) => h - (deg / 180) * h
-  const path = series.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.t).toFixed(1)},${y(p.elbow).toFixed(1)}`).join(' ')
+  const path = series.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.t).toFixed(1)},${y(p.angle).toFixed(1)}`).join(' ')
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-36 rounded-md border border-border bg-card" role="img" aria-label={t('formCheck.chartAria')}>
-      <line x1="0" x2={w} y1={y(100)} y2={y(100)} stroke="currentColor" strokeDasharray="4 4" className="text-muted-foreground/50" />
-      <text x="4" y={y(100) - 3} className="fill-muted-foreground" fontSize="10">{t('formCheck.chartDepth')}</text>
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-36 rounded-md border border-border bg-card" role="img" aria-label={analysis.kind === 'squat' ? t('formCheck.chartAria.squat') : t('formCheck.chartAria.pushup')}>
+      <line x1="0" x2={w} y1={y(analysis.depthAngle)} y2={y(analysis.depthAngle)} stroke="currentColor" strokeDasharray="4 4" className="text-muted-foreground/50" />
+      <text x="4" y={y(analysis.depthAngle) - 3} className="fill-muted-foreground" fontSize="10">{t('formCheck.chartDepth')}</text>
       {analysis.reps.map(r => (
         <rect key={r.index} x={x(r.startT)} y={0} width={Math.max(x(r.endT) - x(r.startT), 1)} height={h}
           className={r.depth === 'full' ? 'fill-emerald-500/10' : 'fill-amber-500/15'} />
@@ -125,11 +129,12 @@ function ElbowChart({ analysis }: { analysis: PushupAnalysis }) {
 }
 
 interface FormCheckPanelProps {
+  kind: FormCheckKind
   /** Con esto aparece el botón «Usar N repeticiones»: el llamante decide qué hacer con el número. */
   onUseReps?: (count: number) => void
 }
 
-export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
+export default function FormCheckPanel({ kind, onUseReps }: FormCheckPanelProps) {
   const { t } = useTranslation()
   const videoRef = useRef<HTMLVideoElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -138,7 +143,7 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
   const [src, setSrc] = useState<string | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'probing' | 'running' | 'done' | 'error'>('idle')
   const [progress, setProgress] = useState(0)
-  const [analysis, setAnalysis] = useState<PushupAnalysis | null>(null)
+  const [analysis, setAnalysis] = useState<FormCheckResult | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => () => { if (src) URL.revokeObjectURL(src) }, [src])
@@ -195,7 +200,7 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
         for (const rot of ROTATIONS) {
           const lm = detect(rot)
           if (!lm) continue
-          scores[rot] += pushupFrameQuality(lm, { aspect })
+          scores[rot] += formFrameQuality(kind, lm, { aspect })
           if (rot === 0) probeFrames.push({ t: time, landmarks: lm })
         }
         setProgress((i + 1) / PROBE_FRAMES / 4)
@@ -205,7 +210,7 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
       // Ningún giro da un cuerpo utilizable: el fallo está en el vídeo. Se informa sin analizar todos los fotogramas.
       if (scores[best] === 0) {
         setProgress(1)
-        setAnalysis(analyzePushups(probeFrames, { aspect }))
+        setAnalysis(analyzeForm(kind, probeFrames, { aspect }))
         setStatus('done')
         return
       }
@@ -222,7 +227,7 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
         if (i % 5 === 0) setProgress(0.25 + (0.75 * (i + 1)) / total)
       }
       setProgress(1)
-      const result = analyzePushups(frames, { aspect })
+      const result = analyzeForm(kind, frames, { aspect })
 
       // 3) Fotograma representativo: el punto más bajo de una repetición de profundidad mediana
       const rep = result.reliable ? representativeRep(result.reps) : null
@@ -230,7 +235,7 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
         await seekTo(video, rep.bottomT)
         const lm = detect(best)
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
-        if (lm) drawSkeleton(ctx, lm, canvas.width, canvas.height)
+        if (lm) drawSkeleton(ctx, kind, lm, canvas.width, canvas.height)
       }
 
       setAnalysis(result)
@@ -239,7 +244,7 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
       setError(e instanceof Error ? e.message : String(e))
       setStatus('error')
     }
-  }, [src])
+  }, [src, kind])
 
   const busy = status === 'loading' || status === 'probing' || status === 'running'
   const label =
@@ -248,9 +253,9 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
     : status === 'running' ? t('formCheck.analyzing', { percent: Math.round(progress * 100) })
     : t('formCheck.analyze')
 
-  const warningText = (w: PushupWarning): string =>
+  const warningText = (w: FormWarning): string =>
     w === 'low_visibility' ? t('formCheck.warn.lowVisibility')
-    : w === 'not_side_view' ? t('formCheck.warn.notSideView')
+    : w === 'not_side_view' ? (kind === 'squat' ? t('formCheck.warn.notSideView.squat') : t('formCheck.warn.notSideView.pushup'))
     : t('formCheck.warn.noReps')
 
   const hipText = (line: 'ok' | 'sag' | 'pike'): string =>
@@ -263,9 +268,9 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
       <p className="text-sm text-muted-foreground">{t('formCheck.intro')}</p>
 
       <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-        <li>{t('formCheck.tip1')}</li>
+        <li>{kind === 'squat' ? t('formCheck.tip1.squat') : t('formCheck.tip1.pushup')}</li>
         <li>{t('formCheck.tip2')}</li>
-        <li>{t('formCheck.tip3')}</li>
+        <li>{kind === 'squat' ? t('formCheck.tip3.squat') : t('formCheck.tip3.pushup')}</li>
         <li>{t('formCheck.tip4')}</li>
       </ul>
 
@@ -275,7 +280,7 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
         disabled={busy}
         onChange={e => onFile(e.target.files?.[0])}
         className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-secondary file:px-3 file:py-2 file:text-sm"
-        aria-label={t('formCheck.videoAria')}
+        aria-label={kind === 'squat' ? t('formCheck.videoAria.squat') : t('formCheck.videoAria.pushup')}
       />
 
       <video ref={videoRef} src={src ?? undefined} muted playsInline preload="auto" className={src && !busy && status !== 'done' ? 'w-full rounded-md' : 'hidden'} />
@@ -310,16 +315,16 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
             <p key={w} className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">{warningText(w)}</p>
           ))}
 
-          <ElbowChart analysis={analysis} />
+          <AngleChart analysis={analysis} />
 
           {analysis.reps.length > 0 && (
             <table className="w-full text-sm">
               <thead className="text-left text-muted-foreground">
                 <tr>
                   <th className="py-1">{t('formCheck.table.rep')}</th>
-                  <th>{t('formCheck.table.elbow')}</th>
+                  <th>{kind === 'squat' ? t('formCheck.table.knee') : t('formCheck.table.elbow')}</th>
                   <th>{t('formCheck.table.depth')}</th>
-                  <th>{t('formCheck.table.hips')}</th>
+                  {kind === 'pushup' && <th>{t('formCheck.table.hips')}</th>}
                   <th>{t('formCheck.table.duration')}</th>
                 </tr>
               </thead>
@@ -327,9 +332,9 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
                 {analysis.reps.map(r => (
                   <tr key={r.index} className="border-t border-border">
                     <td className="py-1">{r.index}</td>
-                    <td>{`${r.minElbowAngle}°`}</td>
+                    <td>{`${r.minAngle}°`}</td>
                     <td>{r.depth === 'full' ? t('formCheck.depth.full') : t('formCheck.depth.partial')}</td>
-                    <td>{hipText(r.hipLine)}</td>
+                    {kind === 'pushup' && <td>{hipText(r.hipLine ?? 'ok')}</td>}
                     <td>{t('formCheck.seconds', { value: r.durationS })}</td>
                   </tr>
                 ))}
@@ -344,7 +349,7 @@ export default function FormCheckPanel({ onUseReps }: FormCheckPanelProps) {
             </div>
           )}
 
-          <p className="text-xs text-muted-foreground">{t('formCheck.disclaimer')}</p>
+          <p className="text-xs text-muted-foreground">{kind === 'squat' ? t('formCheck.disclaimer.squat') : t('formCheck.disclaimer.pushup')}</p>
         </section>
       )}
     </div>

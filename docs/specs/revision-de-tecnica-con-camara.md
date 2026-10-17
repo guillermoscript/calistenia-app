@@ -116,3 +116,12 @@ Estimación orientativa de la investigación: 2–3 semanas para web con cuatro 
 - Tipos de core, web y nativo; lint; compilación web.
 
 La prueba de concepto de flexiones tiene 13 pruebas unitarias y comprueba tipos, pero no se ha ejecutado todavía sobre un vídeo real.
+
+## Estado de la sentadilla (octubre 2026)
+
+Implementada en `packages/core/lib/squat-form.ts` sobre lo común extraído a `pose-math.ts`; `form-check.ts` expone `analyzeForm(kind, …)` para que el panel web sirva a flexión y sentadilla. Ejercicios admitidos: `squat`, `bodyweight_squat`, `squat_pause`.
+
+- Mide repeticiones y profundidad (rodilla ≤ 100° = completa; subida 160°, bajada 140°). No mide simetría ni inclinación del tronco.
+- Rechaza el análisis si el cuerpo no está de pie o se graba de frente (anchura de hombros / torso > 0,6).
+- **Sin validar con vídeos reales.** Solo hay pruebas con esqueletos sintéticos. Los umbrales (incluido el 0,6 de vista frontal y el 0,75 de verticalidad) son valores iniciales.
+

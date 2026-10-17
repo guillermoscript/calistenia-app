@@ -38,7 +38,7 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
   const [flyUp, setFlyUp]           = useState<number>(0)
 
   const { exercise, setNumber, totalSets } = step
-  const canFormCheck = formCheckKind(exercise.id) === 'pushup'
+  const formKind = formCheckKind(exercise.id)
   const recentLogs = logs.slice(0, 2)
 
   // Misma corrección que en `ExerciseCard`: el botón depende de lo que resuelva
@@ -269,7 +269,7 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
             </button>
           </div>
 
-          {canFormCheck && (
+          {formKind && (
             <button
               onClick={() => setShowFormCheck(true)}
               className="min-h-[44px] px-2.5 rounded-md cursor-pointer border border-border text-muted-foreground font-mono text-[10px] tracking-wide flex items-center justify-center gap-2 hover:border-lime/30 hover:text-lime transition-all duration-150 focus-visible:ring-2 focus-visible:ring-lime/40"
@@ -344,14 +344,15 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
 
       {showYoutube && <YoutubeModal query={exercise.youtube?.trim() || exercise.name} onClose={() => setShowYoutube(false)} />}
       {showMedia && <MediaViewer exercise={exercise} onClose={() => setShowMedia(false)} />}
-      {showFormCheck && (
+      {showFormCheck && formKind && (
         <Dialog open onOpenChange={open => { if (!open) setShowFormCheck(false) }}>
           <DialogContent className="max-w-[640px] max-sm:max-w-[95vw] max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>{t('formCheck.title')}</DialogTitle>
+              <DialogTitle>{formKind === 'squat' ? t('formCheck.title.squat') : t('formCheck.title.pushup')}</DialogTitle>
             </DialogHeader>
             <Suspense fallback={null}>
               <FormCheckPanel
+                kind={formKind}
                 onUseReps={count => {
                   setCustomReps(String(count))
                   setEditOpen(true)
