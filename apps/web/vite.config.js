@@ -8,6 +8,7 @@ import path from 'path'
 import { readFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { mdxOptions } from './mdx.options.mjs'
+import { mediapipeAssetsPlugin } from './mediapipe-assets.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const pkg = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'utf-8'))
@@ -47,7 +48,7 @@ export default defineConfig({
       process.env.SENTRY_RELEASE || `calistenia-app@${pkg.version}`
     ),
   },
-  plugins: [pocketbaseAliasPlugin(), tailwindcss(),
+  plugins: [pocketbaseAliasPlugin(), mediapipeAssetsPlugin(), tailwindcss(),
     // `enforce: 'pre'` → los .mdx se compilan a JSX ANTES de que los procese
     // el plugin de React; `include` en react() les da Fast Refresh.
     { enforce: 'pre', ...mdx(mdxOptions) },
@@ -74,6 +75,8 @@ export default defineConfig({
     },
     injectManifest: {
       globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+      // la revisión de técnica baja el WASM y el modelo solo cuando se usa (sw.ts los cachea al primer uso)
+      globIgnores: ['mediapipe/**'],
       // exercise-catalog chunk (~3MB) exceeds the 2MB workbox default
       maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
     },

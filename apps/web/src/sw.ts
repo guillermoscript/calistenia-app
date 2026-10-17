@@ -37,6 +37,16 @@ registerRoute(
   })
 )
 
+// Revisión de técnica: WASM (~13 MB) y modelo (~9 MB) de MediaPipe. No van al precache
+// (la mayoría no los usa); se guardan al primer análisis para no volver a bajarlos.
+registerRoute(
+  ({ url }) => url.pathname.startsWith('/mediapipe/'),
+  new CacheFirst({
+    cacheName: 'mediapipe-cache',
+    plugins: [new ExpirationPlugin({ maxEntries: 6, maxAgeSeconds: 31536000 })],
+  })
+)
+
 // Google Fonts — CacheFirst, 1 year
 registerRoute(
   /^https:\/\/fonts\.googleapis\.com\/.*/i,

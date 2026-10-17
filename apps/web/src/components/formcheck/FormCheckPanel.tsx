@@ -18,9 +18,10 @@ const SAMPLE_FPS = 15
 const MAX_SECONDS = 60
 const PROBE_FRAMES = 9
 const MAX_DETECT_SIDE = 720
-const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.1.1/wasm'
-const MODEL_URL =
-  'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task'
+// Todo se sirve desde nuestro origen: el WASM lo emite mediapipe-assets.mjs (vite.config.js) y el
+// modelo está en public/mediapipe/. Si se actualiza @mediapipe/tasks-vision hay que revisar el modelo.
+const WASM_URL = '/mediapipe/wasm'
+const MODEL_URL = '/mediapipe/pose_landmarker_full.task'
 
 // pares de landmarks BlazePose para dibujar el esqueleto
 const BONES: Record<FormCheckKind, [number, number][]> = {

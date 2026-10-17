@@ -99,7 +99,7 @@ Estimación orientativa de la investigación: 2–3 semanas para web con cuatro 
 - **Encuadre.** La mayor fuente de error es el ángulo de la cámara y que el cuerpo salga incompleto. Mitigación: guía de colocación y rechazo del análisis cuando la visibilidad es baja.
 - **Rendimiento en gama baja** y diferencias de navegador (Safari en iOS sin verificar).
 - **Licencias.** Evitar YOLO-pose (AGPL) y Sapiens (no comercial); usar MediaPipe o RTMPose (Apache-2.0).
-- **Dependencias de CDN.** La prueba de concepto carga el WASM de jsDelivr y el modelo de Google Storage en tiempo de ejecución. Para producción, servirlos desde el propio hosting.
+- **Dependencias de CDN.** Resuelto: el WASM (lo emite `apps/web/mediapipe-assets.mjs` desde `node_modules` a `/mediapipe/wasm/`) y el modelo (`apps/web/public/mediapipe/pose_landmarker_full.task`, 9,4 MB, descargado de Google Storage una vez) se sirven desde nuestro origen y el service worker los cachea al primer uso. Al actualizar `@mediapipe/tasks-vision` hay que revisar el modelo. Comprobado: el build los emite, quedan fuera del precache y el servidor de desarrollo los sirve con el tipo correcto; **no se ha ejecutado un análisis completo con esas URLs**.
 
 ## Preguntas abiertas
 
