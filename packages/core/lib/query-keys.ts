@@ -58,6 +58,8 @@ export const qk = {
   achievements: (userId: string | null) => ['achievements', userId] as const,
   /** Programas completados (#948): vitrina del perfil y logros acumulados. */
   programCompletions: (userId: string | null) => ['program_completions', userId] as const,
+  /** Re-tests de cierre de programa (#947). */
+  programRetests: (userId: string | null) => ['program_retests', userId] as const,
   referrals: {
     all: ['referrals'] as const,
     list: (userId: string | null) => ['referrals', 'list', userId] as const,

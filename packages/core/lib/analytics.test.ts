@@ -26,8 +26,12 @@ describe('canonical analytics contract', () => {
   it('defines the versioned growth-loop event set without duplicate names', () => {
     const events = Object.values(CANONICAL_ANALYTICS_EVENTS)
 
-    expect(events).toHaveLength(74)
+    expect(events).toHaveLength(77)
     expect(events).toContain('program_repeated')
+    // #947: re-test opcional al cerrar el programa.
+    expect(events).toContain('program_retest_started')
+    expect(events).toContain('program_retest_completed')
+    expect(events).toContain('program_retest_skipped')
     expect(events).toContain('program_recap_viewed')
     expect(events).toContain('program_extended')
     // #934: el cierre del programa y la salida elegida en su tarjeta.
@@ -100,8 +104,8 @@ describe('canonical analytics contract', () => {
     const training = events.filter(e => e.startsWith('program_'))
     expect(community).toHaveLength(5)
     // #636 §4/§5 sumó `program_viewed` y `program_editor_saved` al currículo;
-    // #934, `program_completed` y `program_next_chosen`; #938, `program_extended`; #941, `program_recap_viewed`; #939, `program_repeated`.
-    expect(training).toHaveLength(9)
+    // #934, `program_completed` y `program_next_chosen`; #938, `program_extended`; #941, `program_recap_viewed`; #939, `program_repeated`; #947, los tres `program_retest_*`.
+    expect(training).toHaveLength(12)
     expect(community.some(e => training.includes(e))).toBe(false)
   })
 
