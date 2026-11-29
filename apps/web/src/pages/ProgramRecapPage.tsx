@@ -15,10 +15,13 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Button } from '../components/ui/button'
 import ProgramRecapShareButton from '../components/programs/ProgramRecapShareButton'
+import ProgramRetestSection from '../components/programs/ProgramRetestSection'
 import { useWorkoutState, useWorkoutActions } from '../contexts/WorkoutContext'
 import { useAuthState } from '../contexts/AuthContext'
 import { useBodyPhotos } from '@calistenia/core/hooks/useBodyPhotos'
 import { useProgramRecap } from '@calistenia/core/hooks/useProgramRecap'
+import { useProgramRetest } from '@calistenia/core/hooks/useProgramRetest'
+import { retestApplies } from '@calistenia/core/lib/programRetest'
 import { programAdherencePct } from '@calistenia/core/lib/programProgress'
 import { canExtendProgram, programOutcome } from '@calistenia/core/lib/programOutcome'
 import { canRepeatProgram } from '@calistenia/core/lib/programCycle'
@@ -47,7 +50,21 @@ export default function ProgramRecapPage() {
   const adherence = programAdherencePct(programProgress)
   // #939: repetir con más carga, solo si lo completó y queda vuelta.
   const repeatable = programProgress.isCompleted && !finished && canRepeatProgram(activeEnrollment?.cycle)
-  const next = recommendNextPrograms(programs, { completed: activeProgram, level: user?.level as string | undefined })[0] ?? null
+  // #947: re-test opcional; su veredicto reordena la recomendación.
+  const retest = useProgramRetest({
+    userId: userId || null,
+    enrollmentId: activeEnrollment?.id,
+    cycle: activeEnrollment?.cycle,
+    programId: activeProgram?.id,
+    programName: activeProgram?.name,
+    difficulty: activeProgram?.difficulty,
+  })
+  const showRetest = retestApplies(activeProgram)
+  const next = recommendNextPrograms(programs, {
+    completed: activeProgram,
+    level: user?.level as string | undefined,
+    retest: showRetest ? retest.readiness : null,
+  })[0] ?? null
   const name = activeProgram?.name ?? ''
   const title = finished ? t('home.programComplete.titleFinished', { name }) : t('home.programComplete.title', { name })
 
@@ -190,6 +207,8 @@ export default function ProgramRecapPage() {
           userName={(user?.display_name as string | undefined) || (user?.name as string | undefined)}
         />
       </div>
+
+      {showRetest && <ProgramRetestSection retest={retest} />}
 
       <section className="flex flex-col gap-3 border-t border-border pt-6" aria-labelledby="recap-next">
         <h2 id="recap-next" className="m-0"><Kicker>{t('programRecap.next')}</Kicker></h2>
