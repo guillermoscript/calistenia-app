@@ -90,6 +90,14 @@ export const CANONICAL_ANALYTICS_EVENTS = {
   /** Repitió el programa terminado con más carga (#939). */
   programRepeated: 'program_repeated',
   /**
+   * Re-test opcional de la pantalla de cierre (#947): empezó, lo guardó o lo
+   * saltó. `completed` lleva el veredicto de nivel (`level_up` / `stay` /
+   * `no_verdict`) y cuántas pruebas mejoraron respecto al test anterior.
+   */
+  programRetestStarted: 'program_retest_started',
+  programRetestCompleted: 'program_retest_completed',
+  programRetestSkipped: 'program_retest_skipped',
+  /**
    * Community programs with weekly milestones (#353, `community_programs`).
    * They got their own event family instead of reusing `program_*` with a
    * different `surface`: overloading the existing names would have entangled

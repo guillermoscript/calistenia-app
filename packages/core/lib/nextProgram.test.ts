@@ -89,3 +89,26 @@ describe('recommendNextPrograms', () => {
     expect(recommendNextPrograms([], {})).toEqual([])
   })
 })
+
+describe('recommendNextPrograms con re-test (#947)', () => {
+  it('stay: en la ruta, el mismo nivel pasa delante del de arriba', () => {
+    // Pull-up Roadmap (principiante) → ruta solo a Muscle-up (intermedio): no hay
+    // del mismo nivel en la ruta, así que sigue primero.
+    expect(recommendNextPrograms(ALL, { completed: pullup, retest: 'stay' })[0].id).toBe('mu')
+    const mixta = { ...fundamentos, next_programs: ['intermedio-hipertrofia', 'principiante-ganar-musculo'] }
+    expect(ids(recommendNextPrograms(ALL, { completed: mixta })).slice(0, 2)).toEqual(['hiper', 'ganar'])
+    expect(ids(recommendNextPrograms(ALL, { completed: mixta, retest: 'stay' })).slice(0, 2)).toEqual(['ganar', 'hiper'])
+  })
+
+  it('stay sin ruta: mismo objetivo mismo nivel antes que un nivel más arriba', () => {
+    const sinRuta = { ...fundamentos, next_programs: [] }
+    expect(recommendNextPrograms(ALL, { completed: sinRuta })[0].id).toBe('bal')
+    expect(recommendNextPrograms(ALL, { completed: sinRuta, retest: 'stay' })[0].id).toBe('toning')
+  })
+
+  it('level_up deja el orden de siempre', () => {
+    const sinRuta = { ...fundamentos, next_programs: [] }
+    expect(ids(recommendNextPrograms(ALL, { completed: sinRuta, retest: 'level_up' })))
+      .toEqual(ids(recommendNextPrograms(ALL, { completed: sinRuta })))
+  })
+})
