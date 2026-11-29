@@ -13,6 +13,10 @@
  *      objetivo mismo nivel, dos niveles más arriba, sin dificultad declarada y,
  *      al final, los MÁS FÁCILES. Dentro de cada grupo van antes los oficiales y
  *      los de la misma variante («Mujer ·» o no) que el terminado.
+ *   Los de OTRA disciplina (yoga ↔ calistenia) van detrás de todo lo anterior,
+ *   incluso de los más fáciles: a quien termina calistenia no se le propone
+ *   yoga mientras quede calistenia, y al revés. No se excluyen. La ruta
+ *   declarada se respeta tal cual, sea de la disciplina que sea: es curada.
  *
  * Sin programa terminado se mantiene el criterio de siempre: los del nivel del
  * usuario primero y luego el resto, en el orden en que llegan.
@@ -38,6 +42,11 @@ function difficultyRank(p: Pick<ProgramMeta, 'difficulty'>): number | null {
   if (!p.difficulty) return null
   const r = DIFFICULTY_RANK[String(p.difficulty).toLowerCase()]
   return r === undefined ? null : r
+}
+
+/** Disciplina efectiva: ausente cuenta como calistenia. */
+function disciplineOf(p: Pick<ProgramMeta, 'discipline'>): 'yoga' | 'calistenia' {
+  return p.discipline === 'yoga' ? 'yoga' : 'calistenia'
 }
 
 /** Grupo de cercanía al programa terminado; menor = mejor. */
@@ -84,17 +93,20 @@ export function recommendNextPrograms(
     if (hit) route.push(hit)
   }
 
-  // 2 ── El resto por cercanía. `map` + índice para un orden estable explícito.
+  // 2 ── El resto: primero la misma disciplina, y dentro de ella por cercanía.
+  //      `map` + índice para un orden estable explícito.
+  const discipline = disciplineOf(completed)
   const rest = list
     .filter(p => !route.includes(p))
     .map((p, i) => ({
       p,
       i,
+      otherDiscipline: disciplineOf(p) === discipline ? 0 : 1,
       group: closeness(p, completed),
       official: p.is_official ? 0 : 1,
       variant: !!p.for_women === !!completed.for_women ? 0 : 1,
     }))
-    .sort((a, b) => a.group - b.group || a.official - b.official || a.variant - b.variant || a.i - b.i)
+    .sort((a, b) => a.otherDiscipline - b.otherDiscipline || a.group - b.group || a.official - b.official || a.variant - b.variant || a.i - b.i)
     .map(x => x.p)
 
   return [...route, ...rest]
