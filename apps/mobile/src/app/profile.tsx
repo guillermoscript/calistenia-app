@@ -26,6 +26,8 @@ import { ChangelogHistory } from '@/components/WhatsNewModal'
 import { DiscoverSheet } from '@/components/DiscoverSheet'
 import { DeleteAccountModal } from '@/components/profile/DeleteAccountModal'
 import { AvatarPicker } from '@/components/profile/AvatarPicker'
+import { CompletedPrograms } from '@/components/profile/CompletedPrograms'
+import { useProgramCompletions } from '@calistenia/core/hooks/useProgramCompletions'
 import { SettingsRow, Field, UnitInput, Segmented, DayToggle } from '@/components/profile/SettingsPanel'
 import { WEB_BASE_URL } from '@calistenia/core/lib/app-urls'
 import { useWorkoutState, useWorkoutActions } from '@/contexts/WorkoutContext'
@@ -208,6 +210,7 @@ export default function ProfileScreen() {
   // perfil público, para que nada discrepe entre pantallas.
   // Sesiones de la CUENTA (#869/#881): la misma cifra que Progreso.
   const totalSessions = useAccountSessionCount(user?.id ?? null, progress)
+  const { completions: programCompletions } = useProgramCompletions(user?.id ?? null)
   const weeklyGoal = getEffectiveWeeklyGoal(settings, activeProgram ? { weekDays } : null)
   // El objetivo que tendría sin fijarlo a mano: los días de su programa (#853).
   const programGoal = (activeProgram && trainableDaysPerWeek(weekDays)) || DEFAULT_WEEKLY_GOAL
@@ -378,6 +381,15 @@ export default function ProfileScreen() {
           <StatTile label={t('profile.streak')} value={t('progressTab.weeksShort', { count: streak.current })} lime />
           <StatTile label={t('common.week')} value={`${streak.thisWeek.done}/${streak.thisWeek.goal}`} />
         </View>
+
+        {/* Programas completados (#948): solo si hay alguno; la lista entera vive en Logros. */}
+        <CompletedPrograms
+          completions={programCompletions}
+          limit={3}
+          onSeeAll={() => router.push('/achievements')}
+          showEmpty={false}
+          className="mt-3"
+        />
 
         {/* Entrenamiento */}
         <View className="mt-3 gap-2">

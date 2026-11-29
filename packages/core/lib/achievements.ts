@@ -16,10 +16,12 @@ import { WEEKLY_STREAK_MILESTONES } from './weeklyStreak'
 
 export type PersistedAchievementKey = 'first_workout' | 'three_workouts' | 'first_week_complete'
 export type StreakAchievementKey = `streak_${number}w`
-export type AchievementKey = PersistedAchievementKey | StreakAchievementKey
+/** Programas completados (#948): derivados de `program_completions`. */
+export type ProgramAchievementKey = `programs_${number}`
+export type AchievementKey = PersistedAchievementKey | StreakAchievementKey | ProgramAchievementKey
 
 /** Qué métrica mide cada logro. */
-export type AchievementMetric = 'workouts' | 'weeks'
+export type AchievementMetric = 'workouts' | 'weeks' | 'programs'
 
 export interface AchievementDef {
   key: AchievementKey
@@ -47,17 +49,39 @@ export const STREAK_ACHIEVEMENTS: readonly AchievementDef[] = WEEKLY_STREAK_MILE
   source: 'derived' as const,
 }))
 
-export const ACHIEVEMENT_CATALOG: readonly AchievementDef[] = [...EARLY_ACHIEVEMENTS, ...STREAK_ACHIEVEMENTS]
+/**
+ * Hitos de programas completados (#948). Cada programa terminado con
+ * adherencia ≥ 70 % (#938) suma uno, y cada vuelta (#939) cuenta aparte.
+ */
+export const PROGRAM_MILESTONES = [1, 3, 5] as const
+
+const PROGRAM_ICONS: Record<number, string> = { 1: '🎓', 3: '🥇', 5: '🏛️' }
+
+export const PROGRAM_ACHIEVEMENTS: readonly AchievementDef[] = PROGRAM_MILESTONES.map(n => ({
+  key: `programs_${n}` as ProgramAchievementKey,
+  icon: PROGRAM_ICONS[n] ?? '🎓',
+  metric: 'programs' as const,
+  target: n,
+  source: 'derived' as const,
+}))
+
+export const ACHIEVEMENT_CATALOG: readonly AchievementDef[] = [...EARLY_ACHIEVEMENTS, ...STREAK_ACHIEVEMENTS, ...PROGRAM_ACHIEVEMENTS]
 
 export interface AchievementStats {
   /** Entrenos completados (`user_stats.total_sessions`). */
   totalWorkouts: number
   /** Mejor racha semanal (`user_stats.workout_streak_best`). */
   bestWeeklyStreak: number
+  /** Programas completados (filas de `program_completions`, #948). */
+  programsCompleted?: number
 }
 
 function metricValue(def: AchievementDef, stats: AchievementStats): number {
-  const raw = def.metric === 'workouts' ? stats.totalWorkouts : stats.bestWeeklyStreak
+  const raw = def.metric === 'workouts'
+    ? stats.totalWorkouts
+    : def.metric === 'programs'
+      ? (stats.programsCompleted ?? 0)
+      : stats.bestWeeklyStreak
   return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : 0
 }
 

@@ -7,6 +7,7 @@ import type { AchievementItem } from '@calistenia/core/lib/achievements'
 import { Loader } from '../components/ui/loader'
 import { Button } from '../components/ui/button'
 import { cn } from '../lib/utils'
+import { CompletedPrograms } from '../components/profile/CompletedPrograms'
 
 function BackIcon({ className }: { className?: string }) {
   return (
@@ -14,6 +15,12 @@ function BackIcon({ className }: { className?: string }) {
       <path d="m15 18-6-6 6-6" />
     </svg>
   )
+}
+
+const PROGRESS_KEY: Record<AchievementItem['metric'], string> = {
+  workouts: 'achievements.progressWorkouts',
+  weeks: 'achievements.progressWeeks',
+  programs: 'achievements.progressPrograms',
 }
 
 function AchievementCard({ item }: { item: AchievementItem }) {
@@ -63,7 +70,7 @@ function AchievementCard({ item }: { item: AchievementItem }) {
               <div className="h-full rounded-full bg-lime" style={{ width: `${pct}%` }} />
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
-              {t(item.metric === 'workouts' ? 'achievements.progressWorkouts' : 'achievements.progressWeeks', {
+              {t(PROGRESS_KEY[item.metric], {
                 done: item.progress,
                 target: item.target,
               })}
@@ -79,7 +86,7 @@ export default function AchievementsPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { userId } = useAuthState()
-  const { items, unlocked, total, loading, error, refresh } = useAchievements(userId)
+  const { items, completions, unlocked, total, loading, error, refresh } = useAchievements(userId)
 
   return (
     <div className="mx-auto max-w-lg px-4 py-6 md:px-6 md:py-8">
@@ -111,9 +118,12 @@ export default function AchievementsPage() {
           <Button variant="outline" onClick={() => void refresh()}>{t('achievements.retry')}</Button>
         </div>
       ) : (
-        <ul className="space-y-3">
-          {items.map(item => <AchievementCard key={item.key} item={item} />)}
-        </ul>
+        <>
+          <ul className="space-y-3">
+            {items.map(item => <AchievementCard key={item.key} item={item} />)}
+          </ul>
+          <CompletedPrograms completions={completions} className="mt-8" />
+        </>
       )}
     </div>
   )

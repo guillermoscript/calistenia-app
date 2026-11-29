@@ -28,7 +28,7 @@ describe('evaluateEarlyAchievements', () => {
 
 describe('catálogo', () => {
   it('los hitos de racha usan los hitos semanales de #801', () => {
-    const streak = ACHIEVEMENT_CATALOG.filter(d => d.source === 'derived')
+    const streak = ACHIEVEMENT_CATALOG.filter(d => d.source === 'derived' && d.metric !== 'programs')
     expect(streak.map(d => d.target)).toEqual([...WEEKLY_STREAK_MILESTONES])
     expect(streak.every(d => d.metric === 'weeks')).toBe(true)
   })
