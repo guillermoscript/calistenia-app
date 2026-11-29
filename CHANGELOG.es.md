@@ -9,6 +9,17 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y
 
 _Nada por ahora._
 
+## [1.15.0] - 2026-11-29
+
+_Terminar un programa ya no es un callejón sin salida: te decimos qué sigue, puedes repetirlo con más carga, medirte y guardar el logro en tu perfil._
+
+### Añadido
+
+- **Cierre del programa** — Al terminar ves tu resumen: entrenos hechos, semana 1 frente a la última y récords, para compartir.
+- **Qué sigue** — Siguiente programa recomendado, repetir con más carga, extender 2 semanas si te faltó o entrenar sin programa.
+- **Re-test opcional** — Mide flexiones, dominadas, sentadillas y plancha, compáralas con tu test anterior y afina el siguiente programa.
+- **Programas completados** — Cada programa completado queda en tu perfil, con nuevos logros por 1, 3 y 5 programas.
+
 ## [1.14.2] - 2026-10-16
 
 _El día de la app ya cambia a medianoche de tu hora, estés donde estés, y durante el entreno puedes ver de un vistazo los ejercicios que te faltan._
@@ -467,7 +478,8 @@ _Primera versión de la app móvil: onboarding, programas, nutrición con IA y s
 - **Registro de comidas con IA** — Registra comidas describiéndolas en texto y deja que la IA calcule los macros.
 - **Sesiones guiadas** — Entrena con sesiones paso a paso que respetan tus articulaciones lesionadas.
 
-[unreleased]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.2...HEAD
+[unreleased]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.15.0...HEAD
+[1.15.0]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.2...mobile-v1.15.0
 [1.14.2]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.1...mobile-v1.14.2
 [1.14.1]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.0...mobile-v1.14.1
 [1.14.0]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.13.2...mobile-v1.14.0

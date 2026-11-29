@@ -1,6 +1,128 @@
 {
-  "generated": "2026-10-16T01:35:28.423Z",
+  "generated": "2026-11-29T17:28:03.786Z",
   "versions": [
+    {
+      "version": "1.15.0",
+      "date": "2026-11-29",
+      "summary": {
+        "es": "Terminar un programa ya no es un callejón sin salida: te decimos qué sigue, puedes repetirlo con más carga, medirte y guardar el logro en tu perfil.",
+        "en": "Finishing a program is no longer a dead end: we tell you what comes next, you can repeat it with more load, test yourself and keep the badge on your profile."
+      },
+      "highlights": [
+        {
+          "icon": "🏁",
+          "type": "feat",
+          "title": {
+            "es": "Cierre del programa",
+            "en": "Program recap"
+          },
+          "body": {
+            "es": "Al terminar ves tu resumen: entrenos hechos, semana 1 frente a la última y récords, para compartir.",
+            "en": "When you finish you get a recap: workouts done, week 1 vs the last and records, ready to share."
+          }
+        },
+        {
+          "icon": "🔁",
+          "type": "feat",
+          "title": {
+            "es": "Qué sigue",
+            "en": "What comes next"
+          },
+          "body": {
+            "es": "Siguiente programa recomendado, repetir con más carga, extender 2 semanas si te faltó o entrenar sin programa.",
+            "en": "A recommended next program, repeat with more load, extend 2 weeks if you fell short, or train without a program."
+          }
+        },
+        {
+          "icon": "📏",
+          "type": "feat",
+          "title": {
+            "es": "Re-test opcional",
+            "en": "Optional re-test"
+          },
+          "body": {
+            "es": "Mide flexiones, dominadas, sentadillas y plancha, compáralas con tu test anterior y afina el siguiente programa.",
+            "en": "Test push-ups, pull-ups, squats and plank, compare with your last test and fine-tune your next program."
+          }
+        },
+        {
+          "icon": "🎓",
+          "type": "feat",
+          "title": {
+            "es": "Programas completados",
+            "en": "Completed programs"
+          },
+          "body": {
+            "es": "Cada programa completado queda en tu perfil, con nuevos logros por 1, 3 y 5 programas.",
+            "en": "Every completed program stays on your profile, with new badges for 1, 3 and 5 programs."
+          }
+        }
+      ],
+      "groups": [
+        {
+          "label": "Nuevas funciones",
+          "emoji": "✨",
+          "type": "feat",
+          "items": [
+            {
+              "description": "Optional re-test when a program ends (#947)",
+              "scope": "programs",
+              "breaking": false,
+              "hash": "ec50682"
+            },
+            {
+              "description": "«Program completed» badge and showcase on the profile (#948)",
+              "scope": "programs",
+              "breaking": false,
+              "hash": "27cd7ee"
+            },
+            {
+              "description": "Free mode, «train anyway» and a reminder 3 days after the end (#940)",
+              "scope": "programs",
+              "breaking": false,
+              "hash": "01adad4"
+            },
+            {
+              "description": "Repeat a program with more load (#939)",
+              "scope": "programs",
+              "breaking": false,
+              "hash": "86ed6db"
+            },
+            {
+              "description": "Program recap screen with summary and sharing (#941)",
+              "scope": "programs",
+              "breaking": false,
+              "hash": "6cbe628"
+            },
+            {
+              "description": "A program counts as completed at ≥70% adherence, with a 2-week extension to catch up (#938)",
+              "scope": "programs",
+              "breaking": false,
+              "hash": "2e03321"
+            },
+            {
+              "description": "Next program recommended on mobile, program routes and last-week heads-up (#933-#936)",
+              "scope": "programs",
+              "breaking": false,
+              "hash": "5e65501"
+            }
+          ]
+        },
+        {
+          "label": "Correcciones",
+          "emoji": "🐛",
+          "type": "fix",
+          "items": [
+            {
+              "description": "The next-program recommendation prefers the same discipline (#951)",
+              "scope": "programs",
+              "breaking": false,
+              "hash": "38c9fd2"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "1.14.2",
       "date": "2026-10-16",

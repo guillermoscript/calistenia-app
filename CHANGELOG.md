@@ -9,6 +9,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 _Nothing yet._
 
+## [1.15.0] - 2026-11-29
+
+_Finishing a program is no longer a dead end: we tell you what comes next, you can repeat it with more load, test yourself and keep the badge on your profile._
+
+### Added
+
+- **Program recap** — When you finish you get a recap: workouts done, week 1 vs the last and records, ready to share.
+- **What comes next** — A recommended next program, repeat with more load, extend 2 weeks if you fell short, or train without a program.
+- **Optional re-test** — Test push-ups, pull-ups, squats and plank, compare with your last test and fine-tune your next program.
+- **Completed programs** — Every completed program stays on your profile, with new badges for 1, 3 and 5 programs.
+
 ## [1.14.2] - 2026-10-16
 
 _The app’s day now changes at midnight your time, wherever you are, and during a workout you can see at a glance which exercises are left._
@@ -467,7 +478,8 @@ _The first mobile release: onboarding, programs, AI nutrition and guided session
 - **AI meal logging** — Log meals by describing them in text and let AI estimate the macros.
 - **Guided sessions** — Train with step-by-step sessions that respect your injured joints.
 
-[unreleased]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.2...HEAD
+[unreleased]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.15.0...HEAD
+[1.15.0]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.2...mobile-v1.15.0
 [1.14.2]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.1...mobile-v1.14.2
 [1.14.1]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.0...mobile-v1.14.1
 [1.14.0]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.13.2...mobile-v1.14.0
