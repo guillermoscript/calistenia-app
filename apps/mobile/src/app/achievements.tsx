@@ -21,6 +21,13 @@ import { useAuthUser } from '@/lib/use-auth-user'
 import { useAchievements } from '@calistenia/core/hooks/useAchievements'
 import { utcToLocalDateStr } from '@calistenia/core/lib/dateUtils'
 import type { AchievementItem } from '@calistenia/core/lib/achievements'
+import { CompletedPrograms } from '@/components/profile/CompletedPrograms'
+
+const PROGRESS_KEY: Record<AchievementItem['metric'], string> = {
+  workouts: 'achievements.progressWorkouts',
+  weeks: 'achievements.progressWeeks',
+  programs: 'achievements.progressPrograms',
+}
 
 function AchievementRow({ item }: { item: AchievementItem }) {
   const { t } = useTranslation()
@@ -61,7 +68,7 @@ function AchievementRow({ item }: { item: AchievementItem }) {
                 <View className="h-full rounded-full bg-lime" style={{ width: `${pct}%` }} />
               </View>
               <Text className="mt-1 font-sans text-xs text-muted-foreground">
-                {t(item.metric === 'workouts' ? 'achievements.progressWorkouts' : 'achievements.progressWeeks', {
+                {t(PROGRESS_KEY[item.metric], {
                   done: item.progress,
                   target: item.target,
                 })}
@@ -78,7 +85,7 @@ export default function AchievementsScreen() {
   const { t } = useTranslation()
   const router = useRouter()
   const user = useAuthUser()
-  const { items, unlocked, total, loading, error, refresh } = useAchievements(user?.id ?? null)
+  const { items, completions, unlocked, total, loading, error, refresh } = useAchievements(user?.id ?? null)
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top']}>
@@ -108,7 +115,10 @@ export default function AchievementsScreen() {
             </Button>
           </View>
         ) : (
-          items.map(item => <AchievementRow key={item.key} item={item} />)
+          <>
+            {items.map(item => <AchievementRow key={item.key} item={item} />)}
+            <CompletedPrograms completions={completions} className="mt-5" />
+          </>
         )}
       </ScrollView>
     </SafeAreaView>

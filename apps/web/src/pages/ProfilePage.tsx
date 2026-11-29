@@ -35,6 +35,8 @@ import { useAuthState, useAuthActions } from '../contexts/AuthContext'
 import { useTrainingWeek } from '../hooks/useTrainingWeek'
 import { WeeklyGoalSetting } from '../components/profile/WeeklyGoalSetting'
 import { SkillRecords } from '../components/profile/SkillRecords'
+import { CompletedPrograms } from '../components/profile/CompletedPrograms'
+import { useProgramCompletions } from '@calistenia/core/hooks/useProgramCompletions'
 import { ProgramPhaseControls } from '../components/program/ProgramSwitcher'
 import { QuickGuide } from '../components/QuickGuide'
 import { WhatsNewDialog, CURRENT_VERSION } from '../components/WhatsNew'
@@ -119,6 +121,7 @@ export default function ProfilePage({ user, dark, toggleDark }: ProfilePageProps
   const { settings, activeProgram, programProgress, programsReady, usePB, progress } = useWorkoutState()
   // Sesiones de la cuenta (#869): la misma cifra que la tarjeta de racha de Progreso.
   const totalSessions = useAccountSessionCount(user?.id ?? null, progress)
+  const { completions: programCompletions } = useProgramCompletions(user?.id ?? null)
   // Racha en SEMANAS y «esta semana N/objetivo» (#852/#853), las mismas que Progreso.
   const { streak, goal: weeklyGoal, goalIsCustom, programGoal } = useTrainingWeek()
 
@@ -442,6 +445,15 @@ export default function ProfilePage({ user, dark, toggleDark }: ProfilePageProps
       ) : (
         <p className="text-sm text-muted-foreground">{t('profile.skillsEmpty')}</p>
       )}
+
+      {/* Programas completados (#948): solo si hay alguno; la lista entera vive en Logros. */}
+      <CompletedPrograms
+        completions={programCompletions}
+        limit={3}
+        onSeeAll={() => navigate('/achievements')}
+        showEmpty={false}
+        className="mt-6"
+      />
 
       {/* Cuerpo: resumen legible; editar abre el formulario de abajo. */}
       <Kicker className="mb-2 mt-6">{t('profile.sectionBody')}</Kicker>

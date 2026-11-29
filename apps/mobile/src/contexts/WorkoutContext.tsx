@@ -115,7 +115,7 @@ export function WorkoutProvider({ userId, children }: WorkoutProviderProps) {
   } = usePrograms(userId)
 
   const {
-    progress, settings, usePB, pbReady,
+    progress, settings, usePB, pbReady, progressFetched,
     logSet: rawLogSet, markWorkoutDone, unmarkWorkoutDone, markCardioDayDone, isWorkoutDone,
     getExerciseLogs, getWeeklyDoneCount, getTotalSessions,
     updateSettings, getMonthActivity,
@@ -136,6 +136,8 @@ export function WorkoutProvider({ userId, children }: WorkoutProviderProps) {
   const { programProgress, setPhaseOverride, extendProgram, repeatProgram, enterFreeMode } = useProgramProgress({
     userId, activeProgram, activeEnrollment, phases, weekDays, progress,
     settingsPhase: settings.phase,
+    // #948: no cerrar el programa con el progreso de localStorage.
+    ready: progressFetched && programsReady,
   })
 
   // #755/#716: el día sale con la dosis de la semana en curso — la rampa de

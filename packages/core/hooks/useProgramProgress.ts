@@ -28,6 +28,7 @@ import { qk } from '../lib/query-keys'
 import { CANONICAL_ANALYTICS_EVENTS, trackCanonicalEvent } from '../lib/analytics'
 import { extensionWeeksFor, programOutcome } from '../lib/programOutcome'
 import { applyCycleProgression, normalizeCycle } from '../lib/programCycle'
+import { buildProgramCompletion } from '../lib/programCompletions'
 import {
   completedWorkoutsFromProgress,
   computeProgramProgress,
@@ -57,6 +58,13 @@ export interface UseProgramProgressArgs {
    * settings.phase` repetido.
    */
   settingsPhase?: number
+  /**
+   * `progress` y el programa ya vienen del servidor (#948). Sin esto el cierre
+   * podía dispararse con el `progress` de localStorage justo al llegar el
+   * programa activo: adherencia 0 %, «finalizado» en vez de «completado» y sin
+   * fila en `program_completions`. Ausente = listo (tests y llamadas viejas).
+   */
+  ready?: boolean
 }
 
 export interface UseProgramProgressReturn {
@@ -87,7 +95,7 @@ export interface UseProgramProgressReturn {
 }
 
 export function useProgramProgress({
-  userId, activeProgram, activeEnrollment, phases, weekDays, progress, settingsPhase,
+  userId, activeProgram, activeEnrollment, phases, weekDays, progress, settingsPhase, ready = true,
 }: UseProgramProgressArgs): UseProgramProgressReturn {
   const qc = useQueryClient()
 
@@ -141,7 +149,7 @@ export function useProgramProgress({
   // render volvería a lanzar el update mientras `isCompleted` siga siendo true.
   const closedRef = useRef<string | null>(null)
   const enrollmentId = activeEnrollment?.id ?? null
-  const shouldClose = !!enrollmentId
+  const shouldClose = ready && !!enrollmentId
     && activeEnrollment?.status === 'active'
     && programProgress.isCompleted
 
@@ -167,6 +175,16 @@ export function useProgramProgress({
       adherence_pct: programAdherencePct(programProgress) ?? undefined,
       days_late: daysPastProgramEnd(programProgress.endDay, today),
     }
+    // #948: fila de la vitrina si cuenta como completado (null si «finalizado»).
+    const completionRow = buildProgramCompletion({
+      userId,
+      enrollmentId,
+      programId: activeProgram?.id,
+      programName: activeProgram?.name,
+      cycle: activeEnrollment?.cycle,
+      progress: programProgress,
+      completedAt: new Date().toISOString(),
+    })
     pb.collection('user_programs')
       .update(enrollmentId, { status: 'completed', ended_at: nowLocalForPB() })
       .then(() => {
@@ -178,6 +196,18 @@ export function useProgramProgress({
           qk.programs.enrollment(userId),
           (old) => (old && old.id === enrollmentId ? { ...old, status: 'completed' } : old),
         )
+        if (!completionRow) return
+        // Si otro dispositivo ya la escribió, el índice único (inscripción,
+        // vuelta) la rechaza: no es un error que haya que enseñar.
+        pb.collection('program_completions')
+          .create(completionRow, { $autoCancel: false })
+          .catch((e) => {
+            if (e?.status !== 400) console.error('useProgramProgress: no se pudo guardar el programa completado', e)
+          })
+          .finally(() => {
+            void qc.invalidateQueries({ queryKey: qk.programCompletions(userId) })
+            void qc.invalidateQueries({ queryKey: qk.achievements(userId) })
+          })
       })
       .catch((e) => {
         console.error('useProgramProgress: no se pudo cerrar el programa', e)

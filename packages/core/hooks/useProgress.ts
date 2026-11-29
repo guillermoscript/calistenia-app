@@ -25,6 +25,13 @@ interface UseProgressReturn {
   settings: Settings
   usePB: boolean
   pbReady: boolean
+  /**
+   * La consulta del programa ACTUAL ya volvió del servidor. A diferencia de
+   * `pbReady` NO es pegajoso: al cambiar el programa activo vuelve a `false`
+   * hasta el refetch, porque mientras tanto `progress` es el de localStorage.
+   * Lo usa el cierre del programa (#948) para no medir la adherencia a ciegas.
+   */
+  progressFetched: boolean
   logSet: (exerciseId: string, workoutKey: string, setData: Partial<SetData>, date?: string) => Promise<void>
   markWorkoutDone: (workoutKey: string, note?: string, warmupCooldown?: { warmupSkipped?: boolean; warmupDurationSeconds?: number; cooldownSkipped?: boolean; cooldownDurationSeconds?: number }, yogaMeta?: { duration_seconds?: number; poses_completed?: number; total_poses?: number }, date?: string, timing?: { durationSeconds?: number; exerciseTimings?: ExerciseTiming[] }) => Promise<void>
   unmarkWorkoutDone: (workoutKey: string, date?: string) => Promise<void>
@@ -185,6 +192,7 @@ export function useProgress(userId: string | null = null, activeProgramId: strin
   const readyForUserRef = useRef<string | null>(null)
   if (userId && query.isFetched) readyForUserRef.current = userId
   const pbReady = !userId || query.isFetched || readyForUserRef.current === userId
+  const progressFetched = !!userId && query.isFetched
 
   // ─── Mutaciones y PRs (hooks hermanos sobre la misma caché) ───────────────
   const { logSet, markWorkoutDone, unmarkWorkoutDone, markCardioDayDone, updateSettings } =
@@ -294,7 +302,7 @@ export function useProgress(userId: string | null = null, activeProgramId: strin
   [derivedProgress])
 
   return {
-    progress, settings, usePB, pbReady,
+    progress, settings, usePB, pbReady, progressFetched,
     logSet, markWorkoutDone, unmarkWorkoutDone, markCardioDayDone, isWorkoutDone,
     getExerciseLogs, getWeeklyDoneCount, getTotalSessions,
     updateSettings, getMonthActivity,
