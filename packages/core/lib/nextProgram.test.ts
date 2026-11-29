@@ -21,6 +21,9 @@ const fuerza = p({ id: 'fuerza', slug: 'avanzado-fuerza-total', difficulty: 'adv
 const toning = p({ id: 'toning', slug: 'mujer-full-body-toning', difficulty: 'beginner', goal_type: 'maintain', for_women: true, next_programs: [] })
 const mio = p({ id: 'mio', is_official: false, difficulty: 'intermediate', goal_type: 'maintain' })
 
+const ashtanga = p({ id: 'ash', slug: 'ashtanga-yoga-principiante', difficulty: 'beginner', goal_type: 'maintain', discipline: 'yoga', next_programs: [] })
+const yogaFlow = p({ id: 'flow', slug: 'yoga-flow-intermedio', difficulty: 'intermediate', goal_type: 'maintain', discipline: 'yoga', next_programs: [] })
+
 const ALL = [balance, fuerza, fundamentos, ganar, hiper, mio, muscleup, pullup, toning, volumen]
 const ids = (list: ProgramMeta[]) => list.map(x => x.id)
 
@@ -87,6 +90,44 @@ describe('recommendNextPrograms', () => {
     expect(recommendNextPrograms(ALL, {})[0].id).toBe('fund')
     expect(recommendNextPrograms(null, { completed: fundamentos })).toEqual([])
     expect(recommendNextPrograms([], {})).toEqual([])
+  })
+
+  describe('disciplina', () => {
+    const CON_YOGA = [ashtanga, ...ALL, yogaFlow]
+
+    it('calistenia de principiante sin ruta no recomienda yoga mientras haya calistenia', () => {
+      const sinRuta = { ...fundamentos, next_programs: [] }
+      const out = recommendNextPrograms(CON_YOGA, { completed: sinRuta })
+      expect(out[0].id).toBe('bal')
+      // Yoga va detrás incluso de los más fáciles de calistenia.
+      expect(ids(out).slice(-2).sort()).toEqual(['ash', 'flow'])
+    })
+
+    it('sin `discipline` cuenta como calistenia', () => {
+      const out = recommendNextPrograms(CON_YOGA, { completed: { ...volumen, discipline: undefined } })
+      expect(ids(out).slice(-2).sort()).toEqual(['ash', 'flow'])
+    })
+
+    it('yoga recomienda yoga primero, y la calistenia después', () => {
+      const out = recommendNextPrograms(CON_YOGA, { completed: ashtanga })
+      expect(ids(out).slice(0, 1)).toEqual(['flow'])
+      expect(ids(out).slice(1)).not.toContain('flow')
+    })
+
+    it('si no queda calistenia, recomienda yoga igualmente (no se excluye)', () => {
+      expect(recommendNextPrograms([ashtanga, fundamentos], { completed: { ...ganar, next_programs: [] } }).map(x => x.id)).toEqual(['fund', 'ash'])
+      expect(recommendNextPrograms([ashtanga], { completed: ganar })[0].id).toBe('ash')
+    })
+
+    it('la ruta declarada se respeta aunque apunte a otra disciplina', () => {
+      const conRutaYoga = { ...ganar, next_programs: ['ashtanga-yoga-principiante'] }
+      expect(recommendNextPrograms(CON_YOGA, { completed: conRutaYoga })[0].id).toBe('ash')
+    })
+
+    it('sin programa terminado no cambia nada', () => {
+      const out = recommendNextPrograms(CON_YOGA, { level: 'principiante' })
+      expect(out[0].id).toBe('ash')
+    })
   })
 })
 
