@@ -147,6 +147,18 @@ describe('recommendNextPrograms con re-test (#947)', () => {
     expect(recommendNextPrograms(ALL, { completed: sinRuta, retest: 'stay' })[0].id).toBe('toning')
   })
 
+  it('stay: los de otra disciplina siguen al final, aunque su nivel y objetivo encajen mejor', () => {
+    // Ashtanga es principiante y `maintain`, como Fundamentos: con `stay` sería el
+    // grupo preferido, pero es yoga y va detrás de toda la calistenia.
+    const sinRuta = { ...fundamentos, next_programs: [] }
+    const out = recommendNextPrograms([ashtanga, ...ALL, yogaFlow], { completed: sinRuta, retest: 'stay' })
+    expect(out[0].id).toBe('toning')
+    expect(ids(out).slice(-2)).toEqual(['ash', 'flow'])
+    // Y al revés: desde yoga con `stay`, primero yoga.
+    const desdeYoga = recommendNextPrograms([...ALL, ashtanga, yogaFlow], { completed: { ...yogaFlow, id: 'flow2' }, retest: 'stay' })
+    expect(ids(desdeYoga).slice(0, 2)).toEqual(['flow', 'ash'])
+  })
+
   it('level_up deja el orden de siempre', () => {
     const sinRuta = { ...fundamentos, next_programs: [] }
     expect(ids(recommendNextPrograms(ALL, { completed: sinRuta, retest: 'level_up' })))
