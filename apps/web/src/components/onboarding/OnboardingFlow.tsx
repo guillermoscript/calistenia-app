@@ -9,7 +9,7 @@ import { CANONICAL_ANALYTICS_EVENTS, op, trackCanonicalEvent } from '@calistenia
 import { parseDecimal } from '@calistenia/core/lib/bmi'
 import { getOrLoadCatalogIndex } from '@calistenia/core/lib/catalogIndex'
 import { estimateFirstWorkoutMinutes, markFirstWorkoutPending, normalizeFirstWorkoutLevel } from '@calistenia/core/lib/first-workout'
-import { markOnboardingDone } from '@calistenia/core/lib/onboarding-state'
+import { estimateOnboardingNutrition } from '@calistenia/core/lib/onboarding-basics'
 import {
   DEFAULT_TRAINING_TIME_PRESET,
   findTrainingTimePreset,
@@ -101,7 +101,7 @@ export default function OnboardingFlow({
   const {
     savingProfile, savingGoals, savingHealth, savingTraining,
     saveError, setSaveError,
-    saveBasics, saveGoals, saveHealth, saveTraining,
+    saveBasics, saveGoals, saveHealth, saveTraining, completeOnboarding,
   } = useOnboardingSubmit({
     userId,
     captureException: (e, stepName) =>
@@ -271,7 +271,7 @@ export default function OnboardingFlow({
   }
 
   const handleFinish = (destination: 'home' | 'measurements' | 'first_workout' = 'home') => {
-    if (userId) markOnboardingDone(userId)
+    completeOnboarding()
     op.track('onboarding_completed', {
       first_measurement_cta: destination === 'measurements',
       destination,
@@ -302,6 +302,7 @@ export default function OnboardingFlow({
 
   const firstName = displayName?.split(/[\s@]/)[0] || ''
   const currentWeightNum = parseDecimal(basics.weight)
+  const estimatedNutrition = estimateOnboardingNutrition(basics, goals)
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
@@ -403,7 +404,7 @@ export default function OnboardingFlow({
             onSelectProgram={handleSelectProgram}
             onPickForMe={handlePickForMe}
             onCreateProgram={() => {
-              if (userId) markOnboardingDone(userId)
+              completeOnboarding()
               onCreateProgram()
             }}
             onBack={() => goToStep(needsProfile ? healthStep : 0)}
@@ -428,6 +429,9 @@ export default function OnboardingFlow({
             goalWeightKg={parseDecimal(goals.goal_weight)}
             pace={goals.pace}
             program={programs.find(p => p.id === selectedProgramId) ?? null}
+            primaryGoal={goals.primary_goal}
+            level={training.level}
+            estimatedNutrition={estimatedNutrition}
             onFinish={() => handleFinish()}
             onFirstMeasurement={onFirstMeasurement ? () => handleFinish('measurements') : undefined}
             onStartFirstWorkout={onStartFirstWorkout ? () => handleFinish('first_workout') : undefined}

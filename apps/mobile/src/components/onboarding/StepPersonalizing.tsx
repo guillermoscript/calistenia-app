@@ -9,7 +9,22 @@ import { cn } from '@/lib/utils'
 import Confetti from '@/components/Confetti'
 import { haptics } from '@/lib/haptics'
 import type { ProgramMeta } from '@calistenia/core/types'
-import type { Pace } from '@calistenia/core/types/onboarding'
+import type { Pace, PrimaryGoal } from '@calistenia/core/types/onboarding'
+
+const PRIMARY_GOAL_KEYS: Record<PrimaryGoal, string> = {
+  ganar_musculo: 'onboarding.primaryGoalMuscle',
+  perder_grasa: 'onboarding.primaryGoalFatLoss',
+  recomposicion: 'onboarding.primaryGoalRecomp',
+  resistencia: 'onboarding.primaryGoalEndurance',
+  habilidades: 'onboarding.primaryGoalSkills',
+  salud_general: 'onboarding.primaryGoalHealth',
+}
+
+const LEVEL_KEYS: Record<string, string> = {
+  principiante: 'onboarding.beginner',
+  intermedio: 'onboarding.intermediate',
+  avanzado: 'onboarding.advanced',
+}
 
 const PACE_KG_PER_WEEK: Record<Pace, number> = {
   gradual: 0.25,
@@ -22,6 +37,9 @@ interface Props {
   goalWeightKg: number | null
   pace: Pace | ''
   program: ProgramMeta | null
+  primaryGoal?: PrimaryGoal | ''
+  level?: string
+  estimatedNutrition?: { dailyCalories: number; dailyProtein: number } | null
   onFinish: () => void
   /** Cierra el onboarding y lleva a registrar la primera medición corporal (#227). */
   onFirstMeasurement?: () => void
@@ -36,6 +54,9 @@ export function StepPersonalizing({
   goalWeightKg,
   pace,
   program,
+  primaryGoal,
+  level,
+  estimatedNutrition,
   onFinish,
   onFirstMeasurement,
   onStartFirstWorkout,
@@ -123,6 +144,38 @@ export function StepPersonalizing({
                 </CardContent>
               </Card>
             </Animated.View>
+          ) : null}
+
+          {(primaryGoal || level) ? (
+            <Card>
+              <CardContent className="p-4">
+                <Text className="text-[10px] text-muted-foreground tracking-[2px] uppercase">
+                  {t('onboarding.timelineProfile')}
+                </Text>
+                <Text className="text-sm font-sans-medium text-foreground mt-0.5">
+                  {[
+                    primaryGoal && PRIMARY_GOAL_KEYS[primaryGoal] ? t(PRIMARY_GOAL_KEYS[primaryGoal]) : null,
+                    level && LEVEL_KEYS[level] ? t(LEVEL_KEYS[level]) : null,
+                  ].filter(Boolean).join(' · ')}
+                </Text>
+              </CardContent>
+            </Card>
+          ) : null}
+
+          {estimatedNutrition ? (
+            <Card>
+              <CardContent className="p-4">
+                <Text className="text-[10px] text-muted-foreground tracking-[2px] uppercase">
+                  {t('onboarding.timelineCalories')}
+                </Text>
+                <Text className="font-bebas text-2xl text-lime leading-tight mt-0.5">
+                  {t('onboarding.timelineCaloriesValue', {
+                    kcal: estimatedNutrition.dailyCalories,
+                    protein: estimatedNutrition.dailyProtein,
+                  })}
+                </Text>
+              </CardContent>
+            </Card>
           ) : null}
 
           {program !== null ? (

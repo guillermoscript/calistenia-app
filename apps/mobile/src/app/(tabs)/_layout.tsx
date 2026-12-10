@@ -20,7 +20,7 @@ export default function TabsLayout() {
   const theme = NAV_THEME[colorScheme === 'dark' ? 'dark' : 'light']
 
   if (!user) return <Redirect href="/login" />
-  if (!isOnboardingDone(user.id)) return <Redirect href="/onboarding" />
+  if (!isOnboardingDone(user.id, user)) return <Redirect href="/onboarding" />
 
   return (
     <View className="flex-1">

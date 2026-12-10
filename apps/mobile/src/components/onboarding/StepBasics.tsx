@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
@@ -7,6 +8,12 @@ import { Label } from '@/components/ui/label'
 import { Text } from '@/components/ui/text'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
+import {
+  hasBasicsErrors,
+  normalizeBasicsValues,
+  validateBasicsValues,
+  type BasicsValidationErrors,
+} from '@calistenia/core/lib/onboarding-basics'
 import type { BasicsValues } from '@calistenia/core/types/onboarding'
 
 export type { BasicsValues }
@@ -22,8 +29,30 @@ interface Props {
 
 export function StepBasics({ values, onChange, saving, onBack, onContinue, onSkip }: Props) {
   const { t } = useTranslation()
-  const set = <K extends keyof BasicsValues>(key: K, v: BasicsValues[K]) =>
+  const [errors, setErrors] = useState<BasicsValidationErrors>({})
+  const set = <K extends keyof BasicsValues>(key: K, v: BasicsValues[K]) => {
+    if (key in errors) setErrors(prev => ({ ...prev, [key]: undefined }))
     onChange({ ...values, [key]: v })
+  }
+
+  const handleContinue = () => {
+    const nextErrors = validateBasicsValues(values)
+    if (hasBasicsErrors(nextErrors)) {
+      haptics.error()
+      setErrors(nextErrors)
+      return
+    }
+    const normalized = normalizeBasicsValues(values)
+    if (
+      normalized.weight !== values.weight ||
+      normalized.height !== values.height ||
+      normalized.age !== values.age
+    ) {
+      onChange(normalized)
+    }
+    setErrors({})
+    onContinue()
+  }
 
   const SEX_OPTIONS = [
     { value: 'male', label: t('onboarding.male') },
@@ -110,6 +139,11 @@ export function StepBasics({ values, onChange, saving, onBack, onContinue, onSki
               ))}
             </View>
           </View>
+          {(errors.weight || errors.height || errors.age) ? (
+            <Text className="text-xs text-destructive">
+              {t((errors.weight ?? errors.height ?? errors.age)!)}
+            </Text>
+          ) : null}
         </CardContent>
       </Card>
 
@@ -118,7 +152,7 @@ export function StepBasics({ values, onChange, saving, onBack, onContinue, onSki
           <Text className="font-mono text-xs tracking-wide">{t('onboarding.back')}</Text>
         </Button>
         <Button
-          onPress={onContinue}
+          onPress={handleContinue}
           disabled={saving}
           className="flex-1 h-11 bg-lime active:bg-lime/90"
         >

@@ -5,7 +5,7 @@ const TEST_NAME = 'PW Tester'
 
 async function register(page) {
   const email = `pw_${Date.now()}_${Math.random().toString(36).slice(2, 7)}@test.com`
-  await page.goto('/auth?mode=signup')
+  await page.goto('/auth?mode=signup&email=1')
   const nameField = page.getByPlaceholder(/^name$|^nombre$/i)
   await expect(nameField).toBeVisible({ timeout: 10000 })
   await nameField.fill(TEST_NAME)
