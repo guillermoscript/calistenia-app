@@ -1,9 +1,16 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Card, CardContent } from '../ui/card'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { Label } from '../ui/label'
 import { cn } from '../../lib/utils'
+import {
+  hasBasicsErrors,
+  normalizeBasicsValues,
+  validateBasicsValues,
+  type BasicsValidationErrors,
+} from '@calistenia/core/lib/onboarding-basics'
 import type { BasicsValues } from '@calistenia/core/types/onboarding'
 
 export type { BasicsValues }
@@ -19,8 +26,29 @@ interface Props {
 
 export function StepBasics({ values, onChange, saving, onBack, onContinue, onSkip }: Props) {
   const { t } = useTranslation()
-  const set = <K extends keyof BasicsValues>(key: K, v: BasicsValues[K]) =>
+  const [errors, setErrors] = useState<BasicsValidationErrors>({})
+  const set = <K extends keyof BasicsValues>(key: K, v: BasicsValues[K]) => {
+    if (key in errors) setErrors(prev => ({ ...prev, [key]: undefined }))
     onChange({ ...values, [key]: v })
+  }
+
+  const handleContinue = () => {
+    const nextErrors = validateBasicsValues(values)
+    if (hasBasicsErrors(nextErrors)) {
+      setErrors(nextErrors)
+      return
+    }
+    const normalized = normalizeBasicsValues(values)
+    if (
+      normalized.weight !== values.weight ||
+      normalized.height !== values.height ||
+      normalized.age !== values.age
+    ) {
+      onChange(normalized)
+    }
+    setErrors({})
+    onContinue()
+  }
 
   const SEX_OPTIONS = [
     { value: 'male', label: t('onboarding.male') },
@@ -75,6 +103,11 @@ export function StepBasics({ values, onChange, saving, onBack, onContinue, onSki
               ))}
             </div>
           </div>
+          {(errors.weight || errors.height || errors.age) && (
+            <p className="text-xs text-red-400">
+              {t((errors.weight ?? errors.height ?? errors.age)!)}
+            </p>
+          )}
         </CardContent>
       </Card>
 
@@ -84,7 +117,7 @@ export function StepBasics({ values, onChange, saving, onBack, onContinue, onSki
         </Button>
         <Button
           variant="limeSolid"
-          onClick={onContinue}
+          onClick={handleContinue}
           disabled={saving}
           className="flex-1 h-11 font-bebas text-lg tracking-wide"
         >

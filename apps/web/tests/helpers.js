@@ -70,7 +70,7 @@ export async function register(page, { email, password, name } = {}) {
   const _name = name || TEST_NAME
 
   await suppressOverlays(page)
-  await page.goto('/auth?mode=signup')
+  await page.goto('/auth?mode=signup&email=1')
   const nameField = page.getByPlaceholder(/^name$|^nombre$/i)
   await expect(nameField).toBeVisible({ timeout: 10000 })
   await nameField.fill(_name)
@@ -97,7 +97,7 @@ export async function register(page, { email, password, name } = {}) {
  */
 export async function login(page, email, password = TEST_PASS) {
   await suppressOverlays(page)
-  await page.goto('/auth')
+  await page.goto('/auth?email=1')
   const emailField = page.getByPlaceholder(/^email$/i)
   await expect(emailField).toBeVisible({ timeout: 8000 })
   await emailField.fill(email)

@@ -114,11 +114,16 @@ describe('useOnboardingSubmit — siembra del objetivo de nutrición', () => {
     expect(createdIn('nutrition_goals')).toHaveLength(0)
   })
 
-  it('sin nivel de actividad tampoco siembra: la fórmula lo necesita', async () => {
+  it('sin nivel de actividad (flujo #820) usa moderate por defecto y conserva edad y sexo', async () => {
     mount()
     await act(async () => { await submit.saveGoals({ ...GOALS, activity_level: '' }, BASICS) })
 
-    expect(createdIn('nutrition_goals')).toHaveLength(0)
+    const goals = createdIn('nutrition_goals')
+    expect(goals).toHaveLength(1)
+    expect(goals[0].activity_level).toBe('moderate')
+    expect(goals[0].age).toBe(30)
+    expect(goals[0].sex).toBe('male')
+    expect(goals[0].daily_calories).toBeGreaterThan(0)
   })
 
   it('si la siembra falla, el paso de metas sigue dando OK y el flujo avanza', async () => {
