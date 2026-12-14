@@ -9,6 +9,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 _Nothing yet._
 
+## [1.16.0] - 2026-12-14
+
+_A cleaner, faster Nutrition tab: what you have left today and the log button, right up front._
+
+### Added
+
+- **Today at a glance** — Calories left, macros, meals and water on one screen. Tap the ring for day details.
+- **One-tap logging** — The meal is preselected by time and you can repeat your usuals with one tap.
+- **Plan and Fasting** — Each tab now has one clear main action.
+
 ## [1.15.0] - 2026-11-29
 
 _Finishing a program is no longer a dead end: we tell you what comes next, you can repeat it with more load, test yourself and keep the badge on your profile._
@@ -478,7 +488,8 @@ _The first mobile release: onboarding, programs, AI nutrition and guided session
 - **AI meal logging** — Log meals by describing them in text and let AI estimate the macros.
 - **Guided sessions** — Train with step-by-step sessions that respect your injured joints.
 
-[unreleased]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.15.0...HEAD
+[unreleased]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.16.0...HEAD
+[1.16.0]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.15.0...mobile-v1.16.0
 [1.15.0]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.2...mobile-v1.15.0
 [1.14.2]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.1...mobile-v1.14.2
 [1.14.1]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.0...mobile-v1.14.1

@@ -1,6 +1,67 @@
 {
-  "generated": "2026-11-29T17:28:03.786Z",
+  "generated": "2026-12-14T19:30:11.849Z",
   "versions": [
+    {
+      "version": "1.16.0",
+      "date": "2026-12-14",
+      "summary": {
+        "es": "Nutrición, más limpia y más rápida: lo que te queda del día y el botón para registrar, a primera vista.",
+        "en": "A cleaner, faster Nutrition tab: what you have left today and the log button, right up front."
+      },
+      "highlights": [
+        {
+          "icon": "🍽️",
+          "type": "feat",
+          "title": {
+            "es": "Hoy de un vistazo",
+            "en": "Today at a glance"
+          },
+          "body": {
+            "es": "Calorías que quedan, macros, comidas y agua en una sola pantalla. Toca el anillo para ver el detalle del día.",
+            "en": "Calories left, macros, meals and water on one screen. Tap the ring for day details."
+          }
+        },
+        {
+          "icon": "📸",
+          "type": "feat",
+          "title": {
+            "es": "Registrar en un toque",
+            "en": "One-tap logging"
+          },
+          "body": {
+            "es": "La comida ya viene elegida por la hora y repites tus habituales con un toque.",
+            "en": "The meal is preselected by time and you can repeat your usuals with one tap."
+          }
+        },
+        {
+          "icon": "⏱️",
+          "type": "feat",
+          "title": {
+            "es": "Planificar y Ayunos",
+            "en": "Plan and Fasting"
+          },
+          "body": {
+            "es": "Cada pestaña con una acción principal clara.",
+            "en": "Each tab now has one clear main action."
+          }
+        }
+      ],
+      "groups": [
+        {
+          "label": "Nuevas funciones",
+          "emoji": "✨",
+          "type": "feat",
+          "items": [
+            {
+              "description": "Nutrición más limpia, con el estilo del inicio (#955)",
+              "scope": "mobile",
+              "breaking": false,
+              "hash": "e11c6f0"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "1.15.0",
       "date": "2026-11-29",
