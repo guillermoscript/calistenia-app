@@ -1,10 +1,10 @@
 /**
  * NutritionPage (mobile) — pantalla de nutrición con tres sub-vistas:
- * HOY (seguimiento: date nav, ring + macros, agua, comidas, coach/tendencia)
- * y PLANIFICAR (hub de planificación: despensa, plan IA del día, plan desde
- * despensa, plan semanal), y AYUNOS (temporizador, metas e historial).
+ * HOY (calorías que quedan, registrar, comidas y agua; el resto en el detalle
+ * del día), PLANIFICAR (qué como ahora, despensa, semana) y AYUNOS
+ * (temporizador; historial y metas plegados).
  */
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
+import { useState, useEffect, useMemo, useCallback } from 'react'
 import {
   View,
   ScrollView,
@@ -13,15 +13,10 @@ import {
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useTranslation } from 'react-i18next'
-import { Camera, ChevronLeft, ChevronRight, Plus } from 'lucide-react-native'
-import { Gesture, GestureDetector } from 'react-native-gesture-handler'
-import { runOnJS } from 'react-native-reanimated'
+import { CalendarDays, Package } from 'lucide-react-native'
 
 import { Text } from '@/components/ui/text'
-import { Kicker } from '@/components/ui/kicker'
 import { DisclosureChevron } from '@/components/ui/disclosure-chevron'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { ProfileAvatarButton } from '@/components/ProfileAvatarButton'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
@@ -47,7 +42,6 @@ import { useDayRollover } from '@/lib/use-day-rollover'
 import { getUserAvatarUrl } from '@calistenia/core/lib/pocketbase'
 import { BADGE_DEFINITIONS } from '@calistenia/core/lib/badge-definitions'
 import { BadgeCelebrationDialog } from '@/components/nutrition/BadgeCelebrationDialog'
-import { SCORE_COLORS } from '@calistenia/core/lib/style-tokens'
 import type {
   BadgeType, NutritionGoal, NutritionGoalType, NutritionEntry, FoodItem, QualityScore, Sex, ActivityLevel,
 } from '@calistenia/core/types'
@@ -55,16 +49,20 @@ import type {
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useMobileMealLoggerActions } from '@/lib/use-mobile-meal-logger-actions'
 import { syncNutritionWidget } from '@/lib/sync-nutrition-widget'
-import NutritionDashboard from '@/components/nutrition/NutritionDashboard'
+import DayHero from '@/components/nutrition/DayHero'
+import MealList from '@/components/nutrition/MealList'
+import WaterRow from '@/components/nutrition/WaterRow'
+import SpendCard from '@/components/nutrition/SpendCard'
+import DayDetailModal from '@/components/nutrition/DayDetailModal'
+import { LinkRow } from '@/components/home/today-parts'
+import { useThemeColors } from '@/lib/theme'
 import FastingPanel, { FastingOverview } from '@/components/nutrition/FastingPanel'
 import NutritionGoalSetup from '@/components/nutrition/NutritionGoalSetup'
 import MealLoggerSheet from '@/components/nutrition/MealLoggerSheet'
-import { OneShotHint } from '@/components/ui/one-shot-hint'
 import WaterTracker from '@/components/nutrition/WaterTracker'
 import WeeklyNutritionChart from '@/components/nutrition/WeeklyNutritionChart'
 import DailyMealPlan, { type PlannedMeal } from '@/components/nutrition/DailyMealPlan'
 import ChangeGoalCard from '@/components/nutrition/ChangeGoalCard'
-import FrequentMealsRow from '@/components/nutrition/FrequentMealsRow'
 import WeeklyMealPlan from '@/components/nutrition/WeeklyMealPlan'
 import { PantryPlanSection } from '@/components/nutrition/PantryPlanSection'
 import { usePantryDepletion } from '@calistenia/core/hooks/usePantryDepletion'
@@ -79,15 +77,20 @@ export default function NutritionTab() {
   const userId = authUser?.id ?? null
   const router = useRouter()
   const queryClient = useQueryClient()
+  const colors = useThemeColors()
   const { action, date: dateParam } = useLocalSearchParams<{ action?: string; date?: string }>()
 
   const [selectedDate, setSelectedDate] = useState(dateParam || todayStr())
   const [activeTab, setActiveTab] = useState<'today' | 'plan' | 'fasting'>('today')
-  const [showCoach, setShowCoach] = useState(false)
+  const [showDetail, setShowDetail] = useState(false)
+  // El plan semanal se monta al abrirlo y luego solo se oculta: su estado
+  // (generando, resultados) sobrevive al plegarlo.
+  const [weekOpened, setWeekOpened] = useState(false)
+  const [showWeek, setShowWeek] = useState(false)
   const [loggerVisible, setLoggerVisible] = useState(false)
+  // Solo el enlace del widget «escribir» abre la hoja con el texto a la vista.
+  const [loggerMode, setLoggerMode] = useState<'text' | undefined>()
   const [editingEntry, setEditingEntry] = useState<NutritionEntry | null>(null)
-  const [phaseChangeBanner, setPhaseChangeBanner] = useState(false)
-  const trainingPhaseRef = useRef<number | null>(null)
   // #243 F4b: cambio de objetivo post-onboarding — reabre el wizard sobre goals existentes
   const [showGoalSetup, setShowGoalSetup] = useState(false)
   const [pendingGoal, setPendingGoal] = useState<NutritionGoalType | null>(null)
@@ -186,6 +189,7 @@ export default function NutritionTab() {
       setActiveTab('fasting')
       router.setParams({ action: undefined })
     } else if (action === 'camera' || action === 'text') {
+      setLoggerMode(action === 'text' ? 'text' : undefined)
       setLoggerVisible(true)
       router.setParams({ action: undefined })
     }
@@ -306,7 +310,6 @@ export default function NutritionTab() {
     if (goals && newGoals.goal !== goals.goal) {
       op.track('goal_changed', { from: goals.goal, to: newGoals.goal, applied_recommended: false })
     }
-    setPhaseChangeBanner(false)
     setShowGoalSetup(false)
     setPendingGoal(null)
   }, [saveGoals, userId, goals])
@@ -319,6 +322,7 @@ export default function NutritionTab() {
   }, [saveGoals, userId, goals])
 
   const handleAdjustGoal = useCallback((goal: NutritionGoalType) => {
+    setShowDetail(false)
     setPendingGoal(goal)
     setShowGoalSetup(true)
   }, [])
@@ -401,22 +405,6 @@ export default function NutritionTab() {
   const goToNextDay = useCallback(() => { haptics.light(); setSelectedDate(d => addDays(d, 1)) }, [])
   const goToToday = useCallback(() => { haptics.medium(); setSelectedDate(todayStr()) }, [])
 
-  const swipeGesture = useMemo(() =>
-    Gesture.Pan()
-      .activeOffsetX([-20, 20])
-      .failOffsetY([-15, 15])
-      .onEnd((e) => {
-        if (e.translationX < -60) runOnJS(goToNextDay)()
-        else if (e.translationX > 60) runOnJS(goToPrevDay)()
-      }),
-    [goToNextDay, goToPrevDay]
-  )
-
-  const formatDate = (dateStr: string) => {
-    const d = new Date(dateStr + 'T12:00:00')
-    return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })
-  }
-
   const nutritionHeader = (
     <View className="pt-4 pb-2 flex-row items-start justify-between">
       <View className="flex-1">
@@ -427,7 +415,7 @@ export default function NutritionTab() {
     </View>
   )
   const nutritionTabs = (
-    <View className="flex-row mb-5 border-b border-border">
+    <View className="flex-row mb-4 border-b border-border">
       {(['today', 'plan', 'fasting'] as const).map(tab => (
         <Pressable
           key={tab}
@@ -503,272 +491,104 @@ export default function NutritionTab() {
   }
 
   // ─── Main nutrition screen ────────────────────────────────────────────────────
+  const openLogger = () => { haptics.medium(); setLoggerVisible(true) }
+  const repeatMeal = (entry: NutritionEntry) => {
+    handleQuickAddFrequent(entry).catch((e) => {
+      Sentry.captureException(e, { tags: { feature: 'nutrition', op: 'quick_add_recent_entry' } })
+      haptics.error()
+      Alert.alert(t('nutrition.logger.saveError'))
+    })
+  }
+
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top']}>
       <ScrollView
-        contentContainerClassName="px-4 pb-32"
+        contentContainerClassName="px-4 pb-10"
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
         {nutritionHeader}
-
-        {/* Phase change banner (US-14) */}
-        {phaseChangeBanner && (
-          <Card className="border-lime-400/30 bg-lime-400/5 mb-4">
-            <CardContent className="p-4">
-              <Text className="text-sm font-sans-medium text-lime-400 mb-1">
-                {t('nutrition.phaseChange', { phase: trainingPhaseRef.current })}
-              </Text>
-              <Text className="text-xs text-muted-foreground mb-3">
-                {t('nutrition.phaseChangeDesc')}
-              </Text>
-              <View className="flex-row gap-2">
-                <Button
-                  variant="outline"
-                  onPress={() => setPhaseChangeBanner(false)}
-                  className="flex-1 h-9"
-                >
-                  <Text className="font-mono text-[10px] tracking-widest uppercase">{t('nutrition.ignore')}</Text>
-                </Button>
-                <Button
-                  onPress={() => {
-                    setPhaseChangeBanner(false)
-                    setShowGoalSetup(true)
-                  }}
-                  className="flex-1 h-9 bg-lime-400"
-                >
-                  <Text className="font-mono text-[10px] tracking-widest uppercase text-zinc-900">{t('nutrition.recalculate')}</Text>
-                </Button>
-              </View>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* #243 F4b: cambiar objetivo con preview de nuevo rango antes de aplicar */}
-        <ChangeGoalCard
-          goals={goals}
-          pace={profileData.pace}
-          onAdjust={handleAdjustGoal}
-          onApply={handleApplyGoal}
-        />
-
-        {/* Missed goals alert (US-15) */}
-        {missedGoalsAlert && (
-          <View className="flex-row gap-3 mb-4 px-1">
-            <View className="w-1 shrink-0 rounded-full bg-amber-400/60" />
-            <View className="flex-1">
-              <Text className="text-sm font-sans-medium text-amber-400">{t('nutrition.missedGoalsTitle')}</Text>
-              <Text className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{t('nutrition.missedGoalsDesc')}</Text>
-            </View>
-          </View>
-        )}
-
         {nutritionTabs}
-        <FastingOverview fasting={fasting} onOpen={() => setActiveTab('fasting')} />
 
-        {/* Hint one-shot: primera comida con foto (#235) */}
+        {/* ── HOY: registrar rápido, y poco más ── */}
         {activeTab === 'today' && (
-          <OneShotHint
-            id="meal_photo"
-            userId={userId}
-            icon={Camera}
-            text={t('hints.mealPhoto')}
-            onPress={() => { haptics.medium(); setLoggerVisible(true) }}
-            visible={isReady && allEntries.length === 0}
-            className="mb-5"
-          />
-        )}
-
-        {/* Date navigator — swipe left/right to change day */}
-        {activeTab === 'today' && (
-          <GestureDetector gesture={swipeGesture}>
-            <View className="flex-row items-center gap-3 mb-5">
-              <Pressable
-                onPress={goToPrevDay}
-                className="size-9 rounded-full bg-muted/60 items-center justify-center active:bg-muted"
-              >
-                <ChevronLeft size={18} color="rgba(255,255,255,0.6)" strokeWidth={2} />
-              </Pressable>
-              <View className="flex-1">
-                <Text className="text-sm font-sans-medium text-foreground capitalize text-center">
-                  {isToday ? t('common.today') : formatDate(selectedDate)}
-                </Text>
-                {!isToday && (
-                  <Text className="text-[10px] font-mono text-muted-foreground text-center">{selectedDate}</Text>
-                )}
-              </View>
-              <Pressable
-                onPress={goToNextDay}
-                className="size-9 rounded-full bg-muted/60 items-center justify-center active:bg-muted"
-              >
-                <ChevronRight size={18} color="rgba(255,255,255,0.6)" strokeWidth={2} />
-              </Pressable>
-              {!isToday && (
-                <Pressable onPress={goToToday}>
-                  <Text className="font-mono text-[10px] text-lime-400 tracking-widest uppercase">{t('common.today')}</Text>
-                </Pressable>
-              )}
-            </View>
-          </GestureDetector>
-        )}
-
-        {/* Water tracker */}
-        {activeTab === 'today' && (
-          <View className="mb-5">
-            <WaterTracker
-              todayTotal={waterTotal}
-              goal={waterGoal}
-              onAdd={isToday ? addWater : undefined}
-              onSetGoal={setWaterGoal}
-              adding={waterAdding}
-            />
-          </View>
-        )}
-
-        {/* Frequent meals quick-tap */}
-        {activeTab === 'today' && isToday && (
-          <FrequentMealsRow meals={frequentMeals} onQuickAdd={handleQuickAddFrequent} />
-        )}
-
-        {/* Dashboard: calorie ring + macro bars + meal entries */}
-        {activeTab === 'today' && (
-          <View className="mb-5">
-            <NutritionDashboard
-              dailyTotals={dailyTotals}
-              goals={goals}
-              entries={entries}
-              onDeleteEntry={deleteEntry}
-              onDuplicateEntry={handleDuplicateEntry}
-              onEditEntry={handleEditEntry}
-              selectedDate={selectedDate}
-              dailyQualityScore={dailyQualityScore}
-              spend={spendData?.summary}
-              entryCosts={spendData?.costByEntry}
-            />
-          </View>
-        )}
-
-        {/* Share card — solo en HOY y con al menos una comida registrada */}
-        {activeTab === 'today' && entries.length > 0 && (
-          <View className="mb-5">
-            <NutritionShareButton
+          <View className="gap-3">
+            <DayHero
               date={selectedDate}
+              isToday={isToday}
               totals={dailyTotals}
               goals={goals}
-              waterMl={waterTotal}
-              waterGoal={waterGoal}
-              qualityScore={dailyQualityScore}
-              mealCount={entries.length}
-              userName={(authUser?.display_name as string) || (authUser?.name as string) || 'Atleta'}
-              avatarUrl={authUser ? getUserAvatarUrl(authUser as any, '200x200') : null}
-              referralCode={(authUser?.referral_code as string) || null}
-              entries={entries}
+              onPrevDay={goToPrevDay}
+              onNextDay={goToNextDay}
+              onToday={goToToday}
+              onOpenDetail={() => { haptics.light(); setShowDetail(true) }}
+              onLog={openLogger}
             />
+            <View>
+              <MealList
+                entries={entries}
+                onDeleteEntry={deleteEntry}
+                onDuplicateEntry={handleDuplicateEntry}
+                onEditEntry={handleEditEntry}
+                selectedDate={selectedDate}
+                entryCosts={spendData?.costByEntry}
+                suggestion={frequentMeals[0]}
+                onRepeat={repeatMeal}
+              />
+              <WaterRow
+                total={waterTotal}
+                goal={waterGoal}
+                onAdd={isToday ? addWater : undefined}
+                adding={waterAdding}
+                onPress={() => setShowDetail(true)}
+              />
+            </View>
           </View>
         )}
 
-        {/* ── PLANIFICAR: despensa → plan del día → plan desde despensa → semanal ── */}
+        {/* ── PLANIFICAR: qué como ahora → despensa → semana ── */}
         {activeTab === 'plan' && (
-          <View className="mb-5 gap-6">
-            {/* Despensa: el inventario que alimenta los planes */}
-            <Pressable
-              onPress={() => router.push('/pantry')}
-              className="flex-row items-end justify-between border-b border-border pb-4 active:opacity-70"
-            >
-              <View className="gap-1.5">
-                <Kicker>
-                  {t('pantry.title')}
-                </Kicker>
-                {pantryCount > 0 ? (
-                  <Text className="font-bebas text-3xl leading-none text-foreground">
-                    {pantryCount}
-                    <Text className="font-mono text-[10px] tracking-[2px] text-muted-foreground">
-                      {'  '}{t('nutrition.planHub.foods').toUpperCase()}
-                    </Text>
-                  </Text>
-                ) : (
-                  <Text className="font-sans text-xs text-muted-foreground">
-                    {t('nutrition.planHub.empty')}
-                  </Text>
-                )}
-              </View>
-              <View className="flex-row items-center gap-1 pb-0.5">
-                <Text className="font-mono text-[10px] uppercase tracking-widest text-lime-400">
-                  {t('nutrition.planHub.manage')}
-                </Text>
-                <ChevronRight size={12} color="#a3e635" />
-              </View>
-            </Pressable>
-
-            {/* Plan IA del día — siempre planifica HOY; se oculta solo sin budget */}
+          <View className="gap-4">
+            {/* Siempre planifica HOY; se oculta solo sin presupuesto */}
             <DailyMealPlan
               remaining={remaining}
               loggedMealTypes={loggedMealTypes}
               onSaveMeal={handleSavePlannedMeal}
             />
 
-            {/* Plan del día desde la despensa */}
-            <PantryPlanSection userId={userId} goals={pantryGoals} />
-
-            {/* Plan semanal */}
-            <View className="border-t border-border pt-5">
-              <WeeklyMealPlan
-                activePlan={weeklyPlan}
-                planDays={weeklyPlanDays}
-                isLoading={weeklyLoading}
-                goals={goals}
-                getDailyTotals={getDailyTotals}
-                onGenerate={() => generateWeeklyPlan(goals).then(() => {})}
-                onRegenerateDay={regenerateWeeklyDay}
-                onLogMeal={logWeeklyMeal}
-                onDeleteMeal={deleteWeeklyMeal}
-                onArchive={archiveWeeklyPlan}
-                onRefresh={refreshWeeklyPlan}
-                hasPantry={pantryPlan.hasPantry}
-                onGenerateFromPantry={() => pantryPlan.generateWeek(pantryGoals)}
+            <View className="border-t border-border">
+              <LinkRow
+                title={t('pantry.title')}
+                hint={pantryCount > 0 ? t('nutrition.planHub.pantryHint', { count: pantryCount }) : t('nutrition.planHub.empty')}
+                icon={<Package size={16} color="#38bdf8" />}
+                onPress={() => router.push('/pantry')}
+              />
+              <LinkRow
+                title={t('nutrition.planHub.week')}
+                hint={t('nutrition.planHub.weekHint')}
+                icon={<CalendarDays size={16} color="#38bdf8" />}
+                right={<DisclosureChevron open={showWeek} size={16} color={colors.mutedForeground} />}
+                onPress={() => { haptics.light(); setWeekOpened(true); setShowWeek(v => !v) }}
               />
             </View>
-          </View>
-        )}
 
-        {/* Coach & tendencia (collapsible) */}
-        {activeTab === 'today' && (
-          <View className="mb-5">
-            <Pressable
-              onPress={() => { haptics.light(); setShowCoach(v => !v) }}
-              className="flex-row items-center justify-between border-t border-border py-3"
-            >
-              <View className="flex-row items-center gap-2">
-                <Text className="font-mono text-[10px] uppercase tracking-[4px] text-muted-foreground">
-                  {t('nutrition.coach.title')}
-                </Text>
-                {dailyInsight?.overallScore && (
-                  <View className={cn('rounded px-1.5 py-0.5', SCORE_COLORS[dailyInsight.overallScore])}>
-                    <Text className="font-bebas text-xs leading-none">{dailyInsight.overallScore}</Text>
-                  </View>
-                )}
-                {badges.length > 0 && (
-                  <Text className="font-mono text-[9px] text-amber-400">{badges.length} 🏅</Text>
-                )}
-              </View>
-              <DisclosureChevron open={showCoach} size={16} color="rgba(255,255,255,0.45)" />
-            </Pressable>
-
-            {showCoach && (
-              <View className="gap-4 pt-1">
-                <CoachInsights
-                  entries={entries}
-                  dailyInsight={dailyInsight}
-                  weeklyInsight={weeklyInsight}
-                  badges={badges}
-                  generatingWeekly={generatingWeekly}
-                  onGenerateWeekly={() => {
-                    generateWeeklyInsight(todayStr(), allEntries, (authUser as { primary_goal?: string } | null)?.primary_goal || goals?.goal).catch((e) => { Sentry.captureException(e, { tags: { feature: 'nutrition', op: 'generate_weekly_insight' } }) })
-                  }}
-                />
-                <WeeklyNutritionChart
-                  history={weeklyHistory}
-                  calorieGoal={goals.dailyCalories}
+            {weekOpened && (
+              <View className={cn('gap-6', !showWeek && 'hidden')}>
+                <PantryPlanSection userId={userId} goals={pantryGoals} />
+                <WeeklyMealPlan
+                  activePlan={weeklyPlan}
+                  planDays={weeklyPlanDays}
+                  isLoading={weeklyLoading}
+                  goals={goals}
+                  getDailyTotals={getDailyTotals}
+                  onGenerate={() => generateWeeklyPlan(goals).then(() => {})}
+                  onRegenerateDay={regenerateWeeklyDay}
+                  onLogMeal={logWeeklyMeal}
+                  onDeleteMeal={deleteWeeklyMeal}
+                  onArchive={archiveWeeklyPlan}
+                  onRefresh={refreshWeeklyPlan}
+                  hasPantry={pantryPlan.hasPantry}
+                  onGenerateFromPantry={() => pantryPlan.generateWeek(pantryGoals)}
                 />
               </View>
             )}
@@ -776,19 +596,74 @@ export default function NutritionTab() {
         )}
       </ScrollView>
 
-      {/* FAB: meal logger */}
-      <Pressable
-        onPress={() => { haptics.medium(); setLoggerVisible(true) }}
-        className="absolute bottom-8 right-5 size-14 rounded-full bg-lime-400 items-center justify-center shadow-lg active:bg-lime-300"
-        style={{ shadowColor: 'hsl(74 90% 45%)', shadowOpacity: 0.4, shadowRadius: 12, elevation: 8 }}
-      >
-        <Plus size={28} color="#1a2000" strokeWidth={2.5} />
-      </Pressable>
+      <DayDetailModal
+        visible={showDetail}
+        onClose={() => setShowDetail(false)}
+        consumed={dailyTotals.calories}
+        target={goals.dailyCalories}
+        quality={dailyQualityScore}
+        missedGoals={missedGoalsAlert}
+        stats={
+          <>
+            <WaterTracker
+              todayTotal={waterTotal}
+              goal={waterGoal}
+              onAdd={isToday ? addWater : undefined}
+              onSetGoal={setWaterGoal}
+              adding={waterAdding}
+            />
+            {isToday && spendData?.summary && spendData.summary.mealsWithCost > 0 && (
+              <SpendCard spend={spendData.summary} />
+            )}
+          </>
+        }
+        coach={
+          <>
+            <CoachInsights
+              entries={entries}
+              dailyInsight={dailyInsight}
+              weeklyInsight={weeklyInsight}
+              badges={badges}
+              generatingWeekly={generatingWeekly}
+              onGenerateWeekly={() => {
+                generateWeeklyInsight(todayStr(), allEntries, (authUser as { primary_goal?: string } | null)?.primary_goal || goals?.goal).catch((e) => { Sentry.captureException(e, { tags: { feature: 'nutrition', op: 'generate_weekly_insight' } }) })
+              }}
+            />
+            <WeeklyNutritionChart history={weeklyHistory} calorieGoal={goals.dailyCalories} />
+          </>
+        }
+        actions={
+          <>
+            <ChangeGoalCard
+              goals={goals}
+              pace={profileData.pace}
+              onAdjust={handleAdjustGoal}
+              onApply={handleApplyGoal}
+            />
+            {entries.length > 0 && (
+              <NutritionShareButton
+                date={selectedDate}
+                totals={dailyTotals}
+                goals={goals}
+                waterMl={waterTotal}
+                waterGoal={waterGoal}
+                qualityScore={dailyQualityScore}
+                mealCount={entries.length}
+                userName={(authUser?.display_name as string) || (authUser?.name as string) || 'Atleta'}
+                avatarUrl={authUser ? getUserAvatarUrl(authUser as any, '200x200') : null}
+                referralCode={(authUser?.referral_code as string) || null}
+                entries={entries}
+              />
+            )}
+          </>
+        }
+      />
 
       {/* Meal logger bottom sheet */}
       <MealLoggerSheet
         visible={loggerVisible}
-        onClose={() => { setLoggerVisible(false); setEditingEntry(null) }}
+        onClose={() => { setLoggerVisible(false); setEditingEntry(null); setLoggerMode(undefined) }}
+        initialMode={loggerMode}
         onAnalyze={handleAnalyze}
         onSave={handleSaveMobileEntry}
         onSaved={pantryDepletion.runMatch}
@@ -797,6 +672,8 @@ export default function NutritionTab() {
         goals={goals}
         getRecentEntries={getRecentEntries}
         editEntry={editingEntry}
+        frequentMeals={isToday ? frequentMeals : undefined}
+        onQuickAdd={handleQuickAddFrequent}
       />
       {/* Se presenta recién al CERRAR el logger: iOS no soporta dos Modals hermanos
           visibles a la vez, y así el sheet aparece después de la pantalla de éxito. */}

@@ -54,6 +54,9 @@ export interface MealLoggerSheetProps {
   getRecentEntries: (limit?: number) => Promise<NutritionEntry[]>
   /** When set, the sheet opens straight to the review step pre-filled with this entry's foods for editing. */
   editEntry?: NutritionEntry | null
+  /** Comidas habituales para repetir con un toque (solo mirando hoy). */
+  frequentMeals?: NutritionEntry[]
+  onQuickAdd?: (entry: NutritionEntry) => Promise<unknown>
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────

@@ -118,16 +118,24 @@ export function TodayStats({ items }: { items: { key: string; value: string; lab
 }
 
 /** El único botón grande de la pantalla: 56 pt. */
-export function PrimaryAction({ label, onPress, icon = true }: { label: string; onPress: () => void; icon?: boolean }) {
+export function PrimaryAction({ label, onPress, icon = true, disabled }: {
+  label: string
+  onPress: () => void
+  /** `true` = play; un nodo = ese icono; `false` = sin icono. */
+  icon?: boolean | ReactNode
+  disabled?: boolean
+}) {
   const colors = useThemeColors()
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      className="h-14 flex-row items-center justify-center gap-2.5 rounded-[10px] bg-foreground active:opacity-85"
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      className={cn('h-14 flex-row items-center justify-center gap-2.5 rounded-[10px] bg-foreground active:opacity-85', disabled && 'opacity-50')}
     >
-      {icon ? <Play size={18} color={colors.background} fill={colors.background} /> : null}
+      {icon === true ? <Play size={18} color={colors.background} fill={colors.background} /> : icon || null}
       <Text className="pt-[3px] font-bebas text-2xl tracking-[1px] text-background">{label}</Text>
     </Pressable>
   )
@@ -160,11 +168,13 @@ export function TextAction({ label, onPress, mono, className }: {
 }
 
 /** Fila pulsable de 56 pt con chevron: siguiente día, «Para ti», enlaces. */
-export function LinkRow({ kicker, title, hint, icon, onPress, bordered = true }: {
+export function LinkRow({ kicker, title, hint, icon, right, onPress, bordered = true }: {
   kicker?: string
   title: string
   hint?: string
   icon?: ReactNode
+  /** Sustituye al chevron (cifra, botón, chevron desplegable). */
+  right?: ReactNode
   onPress: () => void
   bordered?: boolean
 }) {
@@ -188,7 +198,7 @@ export function LinkRow({ kicker, title, hint, icon, onPress, bordered = true }:
         <Text className="font-sans-medium text-sm text-foreground" numberOfLines={1}>{title}</Text>
         {hint ? <Text className="text-xs text-muted-foreground" numberOfLines={1}>{hint}</Text> : null}
       </View>
-      <ChevronRight size={16} color={colors.mutedForeground} />
+      {right === undefined ? <ChevronRight size={16} color={colors.mutedForeground} /> : right}
     </Pressable>
   )
 }

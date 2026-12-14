@@ -7,10 +7,12 @@
 import { useMemo, useState } from 'react'
 import { View, Pressable } from 'react-native'
 import { useTranslation } from 'react-i18next'
+import { Target } from 'lucide-react-native'
 
 import { Text } from '@/components/ui/text'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { LinkRow } from '@/components/home/today-parts'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { previewNutritionGoal, type NutritionPace } from '@calistenia/core/lib/nutritionGoal'
@@ -55,28 +57,22 @@ export default function ChangeGoalCard({ goals, pace, onAdjust, onApply }: Chang
 
   const close = () => { setOpen(false); setSelectedGoal(null) }
 
+  if (!open) {
+    return (
+      <View className="border-t border-border">
+        <LinkRow
+          title={t('nutrition.changeGoal.cta')}
+          hint={`${t('nutrition.changeGoal.title')}: ${t(GOAL_LABEL_KEYS[goals.goal])}`}
+          icon={<Target size={16} color="#38bdf8" />}
+          onPress={() => { haptics.light(); setSelectedGoal(null); setOpen(true) }}
+        />
+      </View>
+    )
+  }
+
   return (
-    <Card className="mb-4">
+    <Card>
       <CardContent className="p-4">
-        {!open ? (
-          <View className="flex-row items-center justify-between gap-4">
-            <View className="flex-1">
-              <Text className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-1">
-                {t('nutrition.changeGoal.title')}
-              </Text>
-              <Text className="font-bebas text-2xl text-lime-400">
-                {t(GOAL_LABEL_KEYS[goals.goal])}
-              </Text>
-            </View>
-            <Button
-              variant="outline"
-              onPress={() => { haptics.light(); setSelectedGoal(null); setOpen(true) }}
-              className="h-9 shrink-0"
-            >
-              <Text className="font-mono text-[10px] tracking-widest uppercase">{t('nutrition.changeGoal.cta')}</Text>
-            </Button>
-          </View>
-        ) : (
           <View className="gap-4">
             <View className="flex-row items-center justify-between">
               <Text className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
@@ -167,7 +163,6 @@ export default function ChangeGoalCard({ goals, pace, onAdjust, onApply }: Chang
               </>
             )}
           </View>
-        )}
       </CardContent>
     </Card>
   )
