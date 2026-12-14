@@ -56,5 +56,6 @@ export function useThemeColors() {
     background: NAV_THEME[light ? 'light' : 'dark'].colors.background,
     mutedForeground: light ? 'hsl(0 0% 40%)' : 'hsl(0 0% 63.9%)',
     lime: light ? 'hsl(74 90% 38%)' : 'hsl(74 90% 57%)',
+    border: NAV_THEME[light ? 'light' : 'dark'].colors.border,
   }
 }

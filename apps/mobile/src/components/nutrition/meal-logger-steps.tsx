@@ -2,22 +2,27 @@
  * Step components for the MealLogger state machine. Each renders one `step` and reads
  * everything it needs from the injected `model` (see useMealLogger).
  */
-import { View, ScrollView, TextInput, Pressable } from 'react-native'
+import { useRef, useState } from 'react'
+import { View, ScrollView, TextInput, Pressable, Alert } from 'react-native'
 import { Image as ExpoImage } from 'expo-image'
 import { useTranslation } from 'react-i18next'
-import { X, Camera, Image as ImageIcon, PenLine, RefreshCw, Plus, Check } from 'lucide-react-native'
+import { X, Camera, Image as ImageIcon, PenLine, Plus, Check } from 'lucide-react-native'
 
 import { Text } from '@/components/ui/text'
 import { Loader } from '@/components/ui/loader'
 import { cn } from '@/lib/utils'
+import { haptics } from '@/lib/haptics'
+import { Sentry } from '@/lib/instrument'
+import { useThemeColors } from '@/lib/theme'
+import { LinkRow, PrimaryAction, TextAction } from '@/components/home/today-parts'
+import type { NutritionEntry } from '@calistenia/core/types'
 
-import { MAX_PHOTOS, MEAL_OPTIONS } from './meal-logger-shared'
+import { MAX_PHOTOS, MEAL_OPTIONS, type MealLoggerSheetProps } from './meal-logger-shared'
 import type { MealLoggerModel } from './use-meal-logger'
 import QualityBreakdownPanel from './QualityBreakdownPanel'
 import {
   MealTypeSelector,
   MealTimingRow,
-  InputMethodCard,
   RepeatMealView,
   FoodItemCard,
   DailyProgressBar,
@@ -29,8 +34,16 @@ type StepProps = { model: MealLoggerModel }
 
 // ── Capture ────────────────────────────────────────────────────────────────────
 
-export function CaptureStep({ model }: StepProps) {
+export function CaptureStep({ model, frequentMeals, onQuickAdd, startWriting }: StepProps & {
+  startWriting?: boolean
+  frequentMeals?: MealLoggerSheetProps['frequentMeals']
+  onQuickAdd?: MealLoggerSheetProps['onQuickAdd']
+}) {
   const { t } = useTranslation()
+  const colors = useThemeColors()
+  const [pickingType, setPickingType] = useState(false)
+  const [writing, setWriting] = useState(!!startWriting)
+  const addingRef = useRef(false)
 
   if (model.captureSubView === 'repeatMeal') {
     return (
@@ -48,47 +61,34 @@ export function CaptureStep({ model }: StepProps) {
     )
   }
 
+  // Un toque: se guarda como comida de ahora y se cierra la hoja.
+  const quickAdd = async (entry: NutritionEntry) => {
+    if (!onQuickAdd || addingRef.current) return
+    addingRef.current = true
+    haptics.medium()
+    try {
+      await onQuickAdd(entry)
+      haptics.success()
+      model.onClose()
+    } catch (e) {
+      Sentry.captureException(e, { tags: { feature: 'nutrition', op: 'quick_add_recent_entry' } })
+      haptics.error()
+      Alert.alert(t('nutrition.logger.saveError'))
+    } finally {
+      addingRef.current = false
+    }
+  }
+
+  const showText = writing || model.quickText.length > 0
+
   return (
     <>
-      {/* Meal type selector */}
-      <MealTypeSelector value={model.mealType} onChange={model.selectMealType} t={t} />
-
-      {/* Text analysis input */}
-      <View className="gap-2">
-        <TextInput
-          ref={model.quickTextInputRef}
-          value={model.quickText}
-          onChangeText={model.setQuickText}
-          placeholder={t('nutrition.logger.aiTextPlaceholder')}
-          placeholderTextColor="#52525b"
-          multiline
-          numberOfLines={3}
-          maxLength={500}
-          textAlignVertical="top"
-          className="px-4 py-3 rounded-xl border border-border bg-muted/30 text-foreground font-sans text-base leading-relaxed min-h-[72px]"
-          style={{ minHeight: 72 }}
-        />
-        {model.quickText.trim().length > 0 && (
-          <View className="flex-row gap-2">
-            <Pressable
-              onPress={model.handleAnalyzeText}
-              className="flex-1 h-12 bg-lime-400 items-center justify-center rounded-xl active:bg-lime-300"
-            >
-              <Text className="font-bebas text-base tracking-widest text-zinc-900">
-                ✨ {t('nutrition.logger.analyzeWithAI')}
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={model.createManualFoodsFromText}
-              className="h-12 px-4 items-center justify-center rounded-xl border border-border active:bg-muted"
-            >
-              <Text className="font-mono text-[10px] tracking-widest text-muted-foreground">
-                {t('nutrition.logger.manual')}
-              </Text>
-            </Pressable>
-          </View>
-        )}
-      </View>
+      {/* La comida ya viene elegida por la hora; cambiarla es la excepción */}
+      {pickingType ? (
+        <MealTypeSelector value={model.mealType} onChange={(v) => { model.selectMealType(v); setPickingType(false) }} t={t} />
+      ) : (
+        <TextAction mono label={t('nutrition.logger.otherMeal')} onPress={() => setPickingType(true)} className="self-end px-0" />
+      )}
 
       {/* Photo strip (when photos selected) */}
       {model.imageAssets.length > 0 ? (
@@ -161,18 +161,96 @@ export function CaptureStep({ model }: StepProps) {
           </Pressable>
         </View>
       ) : (
-        /* Input method grid */
-        <View className="flex-row flex-wrap gap-2">
-          <InputMethodCard icon={<Camera size={22} color="#71717a" />} label={t('nutrition.logger.camera')} onPress={model.handleCamera} />
-          <InputMethodCard icon={<ImageIcon size={22} color="#71717a" />} label={t('nutrition.logger.gallery')} onPress={model.handleGallery} />
-          <InputMethodCard icon={<PenLine size={22} color="#71717a" />} label={t('nutrition.logger.manual')} onPress={model.startManualEntry} />
-          <InputMethodCard icon={<RefreshCw size={22} color="#71717a" />} label={t('nutrition.logger.repeat')} onPress={model.loadRepeatMeal} />
+        <View className="gap-2">
+          <PrimaryAction label={t('nutrition.logger.takePhoto')} onPress={model.handleCamera} icon={<Camera size={18} color={colors.background} />} />
+          <View className="flex-row gap-2">
+            {[
+              { key: 'write', Icon: PenLine, label: t('nutrition.logger.write'), onPress: () => setWriting(true) },
+              { key: 'gallery', Icon: ImageIcon, label: t('nutrition.logger.gallery'), onPress: model.handleGallery },
+            ].map(({ key, Icon, label, onPress }) => (
+              <Pressable
+                key={key}
+                onPress={onPress}
+                accessibilityRole="button"
+                className="h-12 flex-1 flex-row items-center justify-center gap-2 rounded-[10px] border border-border active:bg-muted"
+              >
+                <Icon size={18} color={colors.lime} />
+                <Text className="font-mono text-[10px] uppercase tracking-[1px] text-foreground">{label}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      )}
+
+      {showText && model.imageAssets.length === 0 && (
+        <View className="gap-2">
+          <TextInput
+            autoFocus
+            ref={model.quickTextInputRef}
+            value={model.quickText}
+            onChangeText={model.setQuickText}
+            placeholder={t('nutrition.logger.aiTextPlaceholder')}
+            placeholderTextColor="#52525b"
+            multiline
+            numberOfLines={3}
+            maxLength={500}
+            textAlignVertical="top"
+            className="px-4 py-3 rounded-xl border border-border bg-muted/30 text-foreground font-sans text-base leading-relaxed min-h-[72px]"
+            style={{ minHeight: 72 }}
+          />
+          {model.quickText.trim().length === 0 ? (
+            <TextAction mono label={t('nutrition.logger.manual')} onPress={model.startManualEntry} className="self-center" />
+          ) : (
+            <View className="flex-row gap-2">
+              <Pressable
+                onPress={model.handleAnalyzeText}
+                className="flex-1 h-12 bg-lime-400 items-center justify-center rounded-xl active:bg-lime-300"
+              >
+                <Text className="font-bebas text-base tracking-widest text-zinc-900">
+                  ✨ {t('nutrition.logger.analyzeWithAI')}
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={model.createManualFoodsFromText}
+                className="h-12 px-4 items-center justify-center rounded-xl border border-border active:bg-muted"
+              >
+                <Text className="font-mono text-[10px] tracking-widest text-muted-foreground">
+                  {t('nutrition.logger.manual')}
+                </Text>
+              </Pressable>
+            </View>
+          )}
         </View>
       )}
 
       {model.error && (
         <View className="p-3 rounded-lg bg-red-500/10 border border-red-500/20">
           <Text className="text-sm text-red-400">{model.error}</Text>
+        </View>
+      )}
+
+      {model.imageAssets.length === 0 && (
+        <View>
+          {!!frequentMeals?.length && !!onQuickAdd && (
+            <View className="border-b border-border">
+              <Text className="mb-2 font-mono text-[10px] uppercase tracking-[2px] text-muted-foreground">
+                {t('nutrition.frequentMeals')}
+              </Text>
+              {frequentMeals.slice(0, 3).map((entry, i) => (
+                <View key={entry.id ?? i} className="border-t border-border">
+                  <LinkRow
+                    bordered={false}
+                    title={entry.foods.map(f => f.name).filter(Boolean).join(', ') || t('nutrition.noName')}
+                    hint={`${Math.round(entry.totalCalories)} kcal · ${Math.round(entry.totalProtein)} g P`}
+                    icon={<Plus size={16} color={colors.lime} />}
+                    right={null}
+                    onPress={() => { void quickAdd(entry) }}
+                  />
+                </View>
+              ))}
+            </View>
+          )}
+          <TextAction mono label={t('nutrition.logger.seeAll')} onPress={model.loadRepeatMeal} className="self-center" />
         </View>
       )}
     </>

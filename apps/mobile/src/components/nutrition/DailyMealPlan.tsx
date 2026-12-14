@@ -5,6 +5,9 @@
 import { useMemo, useState } from 'react'
 import { View, Pressable, ActivityIndicator } from 'react-native'
 import { useTranslation } from 'react-i18next'
+import { Sparkles } from 'lucide-react-native'
+import { PrimaryAction, TodayCard, TodayKicker, TodayTitle } from '@/components/home/today-parts'
+import { useThemeColors } from '@/lib/theme'
 import { Text } from '@/components/ui/text'
 import { Loader } from '@/components/ui/loader'
 import { cn } from '@/lib/utils'
@@ -35,6 +38,7 @@ const MEAL_ICONS: Record<string, string> = {
 
 export default function DailyMealPlan({ remaining, loggedMealTypes, onSaveMeal }: DailyMealPlanProps) {
   const { t } = useTranslation()
+  const colors = useThemeColors()
   const messages = useMemo(
     () => ({ timeout: t('nutrition.dailyPlan.timeout'), failed: t('nutrition.dailyPlan.error') }),
     [t],
@@ -53,62 +57,25 @@ export default function DailyMealPlan({ remaining, loggedMealTypes, onSaveMeal }
 
   return (
     <View className="gap-3">
-      {/* Header */}
-      <View className="flex-row items-center justify-between">
-        <View className="gap-0.5">
-          <Text className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            IA
-          </Text>
-          <Text className="font-bebas text-2xl leading-none text-foreground">
-            {t('nutrition.dailyPlan.title', 'PLAN DEL DÍA IA')}
-          </Text>
-        </View>
-
-        <Pressable
+      <TodayCard label={t('nutrition.dailyPlan.title')}>
+        <TodayKicker>{t('nutrition.dailyPlan.kcalLeft', { kcal: Math.round(remaining.calories) })}</TodayKicker>
+        <TodayTitle>{t('nutrition.dailyPlan.whatNow')}</TodayTitle>
+        <PrimaryAction
+          label={loading
+            ? t('nutrition.dailyPlan.generating')
+            : plan ? t('nutrition.dailyPlan.regenerate') : t('nutrition.dailyPlan.idea')}
           onPress={generate}
           disabled={loading}
-          className={cn(
-            'rounded-lg px-4 py-2 items-center justify-center',
-            loading ? 'bg-lime-400/50' : 'bg-lime-400 active:bg-lime-300',
-          )}
-        >
-          {loading ? (
-            <View className="flex-row items-center gap-2">
-              <ActivityIndicator size="small" color="#18181b" />
-              <Text className="font-bebas text-sm tracking-widest text-zinc-900">
-                {t('nutrition.dailyPlan.generating', 'Generando...')}
-              </Text>
-            </View>
-          ) : (
-            <Text className="font-bebas text-sm tracking-widest text-zinc-900">
-              {plan
-                ? t('nutrition.dailyPlan.regenerate', 'Regenerar')
-                : t('nutrition.dailyPlan.generate')}
-            </Text>
-          )}
-        </Pressable>
-      </View>
+          icon={loading
+            ? <ActivityIndicator size="small" color={colors.background} />
+            : <Sparkles size={18} color={colors.background} />}
+        />
+      </TodayCard>
 
       {/* Error */}
       {error && (
         <View className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3">
           <Text className="font-sans text-sm text-red-400">{error}</Text>
-        </View>
-      )}
-
-      {/* Empty state — no plan yet, not loading */}
-      {!plan && !loading && !error && (
-        <View className="rounded-xl border border-dashed border-lime-400/20 bg-card p-5 items-center gap-2">
-          <Text className="text-2xl">🍽️</Text>
-          <Text className="font-sans-medium text-sm text-foreground text-center">
-            {t('nutrition.dailyPlan.whatToEat', '¿Qué comer?')}
-          </Text>
-          <Text className="font-mono text-[11px] text-muted-foreground text-center leading-relaxed">
-            {t('nutrition.dailyPlan.remaining', 'Quedan')}{' '}
-            <Text className="text-lime-400">{Math.round(remaining.calories)} kcal</Text>
-            {'\n'}
-            {Math.round(remaining.protein)}g prot · {Math.round(remaining.carbs)}g carbs · {Math.round(remaining.fat)}g grasa
-          </Text>
         </View>
       )}
 

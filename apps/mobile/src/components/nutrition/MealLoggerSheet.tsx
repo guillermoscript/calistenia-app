@@ -53,7 +53,7 @@ export default function MealLoggerSheet(props: MealLoggerSheetProps) {
             )}
 
             <Text className="font-bebas text-xl tracking-widest text-foreground">
-              {t('nutrition.logger.title')}
+              {step === 'capture' && model.captureSubView === 'main' ? model.mealLabel.toUpperCase() : t('nutrition.logger.title')}
             </Text>
 
             <Pressable
@@ -80,7 +80,7 @@ export default function MealLoggerSheet(props: MealLoggerSheetProps) {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            {step === 'capture' && <CaptureStep model={model} />}
+            {step === 'capture' && <CaptureStep model={model} frequentMeals={props.frequentMeals} onQuickAdd={props.onQuickAdd} startWriting={props.initialMode === 'text'} />}
             {step === 'analyzing' && <AnalyzingStep model={model} />}
             {step === 'review' && <ReviewStep model={model} />}
             {step === 'saving' && <SavingStep />}

@@ -3,12 +3,16 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, AppState, Modal, Platform, Pressable, ScrollView, View } from 'react-native'
 import { KeyboardAvoidingView, KeyboardProvider } from 'react-native-keyboard-controller'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { ChevronRight, Clock3, Pencil, Trash2, X } from 'lucide-react-native'
+import { Check, ChevronRight, Clock3, Pencil, Target, Trash2, X } from 'lucide-react-native'
 import { useTranslation } from 'react-i18next'
 import { Text } from '@/components/ui/text'
 import { Kicker } from '@/components/ui/kicker'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { DisclosureChevron } from '@/components/ui/disclosure-chevron'
+import { LinkRow, PrimaryAction, TextAction, TodayCard, TodayKicker, TodayTitle } from '@/components/home/today-parts'
+import ProgressRing from '@/components/nutrition/ProgressRing'
+import { useThemeColors } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { subscribeFastingClock } from '@/lib/fasting-clock'
@@ -27,6 +31,10 @@ function useFastingNow() {
 
 function dateLabel(iso: string, language: string) {
   return new Date(iso).toLocaleString(language, { timeZone: getTimezone(), month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+}
+
+function timeLabel(iso: string, language: string) {
+  return new Date(iso).toLocaleTimeString(language, { timeZone: getTimezone(), hour: '2-digit', minute: '2-digit' })
 }
 
 export function FastingOverview({ fasting, onOpen }: Props & { onOpen: () => void }) {
@@ -153,6 +161,9 @@ export default function FastingPanel({ fasting }: Props) {
   const [saving, setSaving] = useState(false)
   const savingRef = useRef(false)
   const [historyLimit, setHistoryLimit] = useState(10)
+  const [section, setSection] = useState<'history' | 'preferences' | null>(null)
+  const colors = useThemeColors()
+  const toggle = (next: 'history' | 'preferences') => { haptics.light(); setSection(current => current === next ? null : next) }
   const active = fasting.activeSession
   const progress = active ? getFastingProgress(active, now) : null
   const summary = useMemo(() => getFastingSummary(fasting.sessions, now), [fasting.sessions, now])
@@ -190,7 +201,7 @@ export default function FastingPanel({ fasting }: Props) {
 
   const loadFailed = Boolean(fasting.error) && fasting.sessions.length === 0
   return (
-    <View className="gap-7 pb-4">
+    <View className="gap-4 pb-4">
       {fasting.isLoading ? (
         <View className="py-14 items-center gap-4"><ActivityIndicator color="#a3e635" /><Text className="text-muted-foreground">{t('fasting.loading')}</Text></View>
       ) : loadFailed ? (
@@ -200,63 +211,97 @@ export default function FastingPanel({ fasting }: Props) {
         </View>
       ) : <>
       {!!(error || fasting.error) && <View className="gap-3 rounded-lg border border-red-500/30 p-4"><Text accessibilityRole="alert" className="text-sm text-red-500">{t(error ?? getFastingErrorKey(fasting.error))}</Text><Button variant="outline" disabled={busy} onPress={() => { void mutate(fasting.refresh) }}><Text>{t('fasting.retry')}</Text></Button></View>}
-      <View className="rounded-xl border border-lime/30 bg-card p-5 gap-4">
-        <View className="flex-row items-center justify-between"><Kicker tone="lime">{t(active ? 'fasting.active' : 'fasting.ready')}</Kicker><Clock3 size={20} color="#a3e635" /></View>
-        {active && progress ? <>
-          <Text className="font-bebas text-6xl text-foreground" accessibilityLabel={`${t('fasting.elapsed')}: ${formatFastingDuration(progress.elapsedMs)}`}>{formatFastingDuration(progress.elapsedMs)}</Text>
-          <View className="h-1.5 overflow-hidden rounded-full bg-muted" accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(progress.progress * 100) }}><View className="h-full bg-lime" style={{ width: `${progress.progress * 100}%` }} /></View>
-          <View className="flex-row justify-between gap-3"><View className="flex-1 gap-1"><Kicker>{t('fasting.durationGoal')}</Kicker><Text className="font-mono text-sm">{t('fasting.goalHours', { hours: active.goalHours })}</Text></View><View className="flex-1 gap-1"><Kicker>{t('fasting.remainingLabel')}</Kicker><Text className="font-mono text-sm text-lime">{progress.goalReached ? t('fasting.goalReached') : formatFastingDuration(progress.remainingMs)}</Text></View></View>
-          <Text className="text-xs text-muted-foreground">{t('fasting.startedAt')}: {dateLabel(active.startedAt, i18n.language)}</Text>
-          <Text className="text-xs text-muted-foreground">{t('fasting.targetAt')}: {dateLabel(progress.targetAt, i18n.language)}</Text>
-          {progress.goalReached && <Text className="text-sm text-muted-foreground">{t('fasting.stillActive')}</Text>}
-          {!!active.notes && <Text className="text-sm text-muted-foreground">{active.notes}</Text>}
-          <Button size="lg" variant="limeSolid" disabled={busy} onPress={() => setEditor({ mode: 'finish', session: active })}><Text>{t('fasting.finish')}</Text></Button>
-          <View className="flex-row gap-2"><Button className="flex-1" variant="outline" disabled={busy} onPress={() => setEditor({ mode: 'edit', session: active })}><Text>{t('fasting.edit')}</Text></Button><Button className="flex-1" variant="danger" disabled={busy} onPress={() => deleteSession(active)}><Text>{t('fasting.delete')}</Text></Button></View>
-        </> : <>
-          <Text className="font-bebas text-4xl text-foreground">{t('fasting.noActive')}</Text>
-          <Text className="text-sm text-muted-foreground">{t('fasting.startDescription')}</Text>
-          <Button size="lg" variant="limeSolid" disabled={busy || !!fasting.error || !validGoal} onPress={() => { if (validGoal) void mutate(() => fasting.startFast({ goalHours: goalNumber })) }}><Text>{t('fasting.startNowWithGoal', { hours: validGoal ? goalNumber : fasting.settings.goalHours })}</Text></Button>
-          <Button size="lg" variant="outline" disabled={busy || !!fasting.error || !validGoal} onPress={() => setEditor({ mode: 'start' })}><Text>{t('fasting.startBackdated')}</Text></Button>
-        </>}
-      </View>
-
-      <View className="gap-4">
-        <Kicker>{t('fasting.preferences')}</Kicker>
-        <Text className="text-sm text-muted-foreground">{t('fasting.preferencesHint')}</Text>
-        <View className="flex-row flex-wrap gap-2">{FASTING_PRESETS.map(hours => <Button key={hours} className="min-w-16 h-11" variant={goalNumber === hours ? 'lime' : 'outline'} disabled={busy} accessibilityState={{ selected: goalNumber === hours }} onPress={() => setGoal(String(hours))}><Text className="font-mono text-xs">{t('fasting.goalHours', { hours })}</Text></Button>)}</View>
-        <View className="flex-row gap-3"><View className="flex-1 gap-2"><Kicker>{t('fasting.customHours')}</Kicker><Input accessibilityLabel={t('fasting.customHours')} value={goal} onChangeText={setGoal} keyboardType="decimal-pad" editable={!busy} className="font-mono h-12" /></View><View className="flex-1 gap-2"><Kicker>{t('fasting.weeklyGoal')}</Kicker><Input accessibilityLabel={t('fasting.weeklyGoal')} value={weeklyGoal} onChangeText={setWeeklyGoal} keyboardType="number-pad" maxLength={1} editable={!busy} className="font-mono h-12" /></View></View>
-        <Text className="text-xs text-muted-foreground">{t('fasting.settingsLimits')}</Text>
-        <Button variant="outline" size="lg" disabled={busy || (goalNumber === fasting.settings.goalHours && Number(weeklyGoal) === fasting.settings.weeklyGoal)} onPress={saveSettings}><Text>{t('fasting.savePreferences')}</Text></Button>
-        {(goalNumber >= 24 || (active?.goalHours ?? 0) >= 24) && <Text className="text-xs leading-5 text-muted-foreground">{t('fasting.extendedNotice')}</Text>}
-      </View>
-
-      <View className="gap-4 border-t border-border pt-5">
-        <Kicker>{t('fasting.progress')}</Kicker>
-        <View className="flex-row flex-wrap gap-y-5">{[
-          [t('fasting.thisWeek'), `${summary.weekCompleted}/${fasting.settings.weeklyGoal}`],
-          [t('fasting.thisMonth'), String(summary.monthCompleted)],
-          [t('fasting.completed'), String(summary.completedCount)],
-          [t('fasting.goalsReached'), String(summary.goalsReached)],
-        ].map(([label, value]) => <View key={label} className="w-1/2 gap-1"><Text className="font-bebas text-3xl text-foreground">{value}</Text><Kicker>{label}</Kicker></View>)}</View>
-        <View className="gap-1"><Text className="text-xs text-muted-foreground">{t('fasting.weekHours', { hours: summary.weekHours.toLocaleString(i18n.language, { maximumFractionDigits: 1 }) })}</Text><Text className="text-xs text-muted-foreground">{t('fasting.monthHours', { hours: summary.monthHours.toLocaleString(i18n.language, { maximumFractionDigits: 1 }) })}</Text></View>
-      </View>
-
-      <View className="gap-4 border-t border-border pt-5">
-        <View className="flex-row items-center justify-between gap-3"><Kicker>{t('fasting.history')}</Kicker><Button variant="lime" disabled={busy} onPress={() => setEditor({ mode: 'manual' })}><Text>{t('fasting.addPast')}</Text></Button></View>
-        {completed.length === 0 && <View className="py-5 gap-2"><Text className="font-sans-medium">{t('fasting.historyEmpty')}</Text><Text className="text-sm text-muted-foreground">{t('fasting.historyEmptyHint')}</Text></View>}
-        {completed.slice(0, historyLimit).map(session => {
-          const duration = Date.parse(session.endedAt!) - Date.parse(session.startedAt)
-          const reached = duration >= session.goalHours * 3600000
-          return <View key={session.id} className="gap-2 border-b border-border pb-4">
-            <View className="flex-row items-center gap-2"><Text className="flex-1 font-bebas text-2xl text-foreground">{formatFastingDuration(duration)}</Text><Button variant="ghost" size="icon" disabled={busy} accessibilityLabel={t('fasting.edit')} onPress={() => setEditor({ mode: 'edit', session })}><Pencil size={18} color="#a3e635" /></Button><Button variant="ghost" size="icon" disabled={busy} accessibilityLabel={t('fasting.delete')} onPress={() => deleteSession(session)}><Trash2 size={18} color="#ef4444" /></Button></View>
-            <Text className={cn('font-mono text-[10px]', reached ? 'text-lime' : 'text-muted-foreground')}>{t('fasting.goalHours', { hours: session.goalHours })} · {t(reached ? 'fasting.goalReached' : 'fasting.savedSession')}</Text>
-            <Text className="text-xs text-muted-foreground">{t('fasting.startedAt')}: {dateLabel(session.startedAt, i18n.language)}</Text>
-            <Text className="text-xs text-muted-foreground">{t('fasting.endedAt')}: {dateLabel(session.endedAt!, i18n.language)}</Text>
-            {!!session.notes && <Text className="text-sm text-muted-foreground">{session.notes}</Text>}
+      {active && progress ? (
+        <TodayCard label={t('fasting.active')}>
+          <TodayKicker>{t('fasting.active')}</TodayKicker>
+          <View className="items-center" accessibilityRole="progressbar" accessibilityLabel={`${t('fasting.elapsed')}: ${formatFastingDuration(progress.elapsedMs)}`} accessibilityValue={{ min: 0, max: 100, now: Math.round(progress.progress * 100) }}>
+            <ProgressRing progress={progress.progress} size={220}>
+              <Text className="font-bebas text-[40px] leading-none text-foreground">{formatFastingDuration(progress.elapsedMs)}</Text>
+              <Text className="mt-1 font-mono text-[10px] uppercase tracking-[1px] text-muted-foreground">{t('fasting.ofHours', { hours: active.goalHours })}</Text>
+            </ProgressRing>
           </View>
-        })}
-        {completed.length > historyLimit && <Button variant="outline" size="lg" onPress={() => setHistoryLimit(limit => limit + 10)}><Text>{t('fasting.showMore')}</Text></Button>}
+          <Text className="text-center font-mono text-[10px] uppercase tracking-[1px] text-foreground">
+            {progress.goalReached ? t('fasting.goalReached') : t('fasting.endsAt', { time: timeLabel(progress.targetAt, i18n.language) })}
+          </Text>
+          <Text className="text-center text-xs text-muted-foreground">{t('fasting.startedAt')}: {dateLabel(active.startedAt, i18n.language)}</Text>
+          {progress.goalReached && <Text className="text-center text-sm text-muted-foreground">{t('fasting.stillActive')}</Text>}
+          {!!active.notes && <Text className="text-sm text-muted-foreground">{active.notes}</Text>}
+          <PrimaryAction label={t('fasting.finish')} icon={false} disabled={busy} onPress={() => setEditor({ mode: 'finish', session: active })} />
+          <View className="flex-row justify-center">
+            <TextAction mono label={t('fasting.edit')} onPress={() => { if (!busy) setEditor({ mode: 'edit', session: active }) }} />
+            <TextAction mono label={t('fasting.delete')} onPress={() => { if (!busy) deleteSession(active) }} />
+          </View>
+        </TodayCard>
+      ) : (
+        <TodayCard label={t('fasting.ready')}>
+          <TodayKicker>{t('fasting.ready')}</TodayKicker>
+          <TodayTitle>{t('fasting.noActive')}</TodayTitle>
+          <View className="flex-row gap-2">
+            {FASTING_PRESETS.slice(0, 4).map(hours => <Button key={hours} className="h-11 flex-1 px-0" variant={goalNumber === hours ? 'lime' : 'outline'} disabled={busy} accessibilityState={{ selected: goalNumber === hours }} onPress={() => setGoal(String(hours))}><Text className="font-mono text-xs">{t('fasting.goalHours', { hours })}</Text></Button>)}
+          </View>
+          <PrimaryAction label={t('fasting.startNowWithGoal', { hours: validGoal ? goalNumber : fasting.settings.goalHours })} icon={false} disabled={busy || !!fasting.error || !validGoal} onPress={() => { if (validGoal) void mutate(() => fasting.startFast({ goalHours: goalNumber })) }} />
+          <TextAction mono label={t('fasting.startBackdated')} onPress={() => { if (!busy && !fasting.error && validGoal) setEditor({ mode: 'start' }) }} className="self-center" />
+          {goalNumber >= 24 && <Text className="text-xs leading-5 text-muted-foreground">{t('fasting.extendedNotice')}</Text>}
+        </TodayCard>
+      )}
+
+      <View className="border-t border-border">
+        <LinkRow
+          title={t('fasting.history')}
+          hint={t('fasting.historyHint', { done: summary.weekCompleted, goal: fasting.settings.weeklyGoal })}
+          icon={<Check size={16} color={colors.lime} />}
+          right={<DisclosureChevron open={section === 'history'} size={16} color={colors.mutedForeground} />}
+          onPress={() => toggle('history')}
+        />
+        <LinkRow
+          title={t('fasting.preferences')}
+          hint={t('fasting.preferencesSummary', { hours: fasting.settings.goalHours, weekly: fasting.settings.weeklyGoal })}
+          icon={<Target size={16} color="#38bdf8" />}
+          right={<DisclosureChevron open={section === 'preferences'} size={16} color={colors.mutedForeground} />}
+          onPress={() => toggle('preferences')}
+        />
       </View>
+
+      {section === 'preferences' && (
+        <View className="gap-4">
+          <Text className="text-sm text-muted-foreground">{t('fasting.preferencesHint')}</Text>
+          <View className="flex-row flex-wrap gap-2">{FASTING_PRESETS.map(hours => <Button key={hours} className="min-w-16 h-11" variant={goalNumber === hours ? 'lime' : 'outline'} disabled={busy} accessibilityState={{ selected: goalNumber === hours }} onPress={() => setGoal(String(hours))}><Text className="font-mono text-xs">{t('fasting.goalHours', { hours })}</Text></Button>)}</View>
+          <View className="flex-row gap-3"><View className="flex-1 gap-2"><Kicker>{t('fasting.customHours')}</Kicker><Input accessibilityLabel={t('fasting.customHours')} value={goal} onChangeText={setGoal} keyboardType="decimal-pad" editable={!busy} className="font-mono h-12" /></View><View className="flex-1 gap-2"><Kicker>{t('fasting.weeklyGoal')}</Kicker><Input accessibilityLabel={t('fasting.weeklyGoal')} value={weeklyGoal} onChangeText={setWeeklyGoal} keyboardType="number-pad" maxLength={1} editable={!busy} className="font-mono h-12" /></View></View>
+          <Text className="text-xs text-muted-foreground">{t('fasting.settingsLimits')}</Text>
+          <Button variant="outline" size="lg" disabled={busy || (goalNumber === fasting.settings.goalHours && Number(weeklyGoal) === fasting.settings.weeklyGoal)} onPress={saveSettings}><Text>{t('fasting.savePreferences')}</Text></Button>
+          {(goalNumber >= 24 || (active?.goalHours ?? 0) >= 24) && <Text className="text-xs leading-5 text-muted-foreground">{t('fasting.extendedNotice')}</Text>}
+        </View>
+      )}
+
+      {section === 'history' && <>
+        <View className="gap-4">
+          <Kicker>{t('fasting.progress')}</Kicker>
+          <View className="flex-row flex-wrap gap-y-5">{[
+            [t('fasting.thisWeek'), `${summary.weekCompleted}/${fasting.settings.weeklyGoal}`],
+            [t('fasting.thisMonth'), String(summary.monthCompleted)],
+            [t('fasting.completed'), String(summary.completedCount)],
+            [t('fasting.goalsReached'), String(summary.goalsReached)],
+          ].map(([label, value]) => <View key={label} className="w-1/2 gap-1"><Text className="font-bebas text-3xl text-foreground">{value}</Text><Kicker>{label}</Kicker></View>)}</View>
+          <View className="gap-1"><Text className="text-xs text-muted-foreground">{t('fasting.weekHours', { hours: summary.weekHours.toLocaleString(i18n.language, { maximumFractionDigits: 1 }) })}</Text><Text className="text-xs text-muted-foreground">{t('fasting.monthHours', { hours: summary.monthHours.toLocaleString(i18n.language, { maximumFractionDigits: 1 }) })}</Text></View>
+        </View>
+
+        <View className="gap-4 border-t border-border pt-5">
+          <View className="flex-row items-center justify-between gap-3"><Kicker>{t('fasting.history')}</Kicker><Button variant="lime" disabled={busy} onPress={() => setEditor({ mode: 'manual' })}><Text>{t('fasting.addPast')}</Text></Button></View>
+          {completed.length === 0 && <View className="py-5 gap-2"><Text className="font-sans-medium">{t('fasting.historyEmpty')}</Text><Text className="text-sm text-muted-foreground">{t('fasting.historyEmptyHint')}</Text></View>}
+          {completed.slice(0, historyLimit).map(session => {
+            const duration = Date.parse(session.endedAt!) - Date.parse(session.startedAt)
+            const reached = duration >= session.goalHours * 3600000
+            return <View key={session.id} className="gap-2 border-b border-border pb-4">
+              <View className="flex-row items-center gap-2"><Text className="flex-1 font-bebas text-2xl text-foreground">{formatFastingDuration(duration)}</Text><Button variant="ghost" size="icon" disabled={busy} accessibilityLabel={t('fasting.edit')} onPress={() => setEditor({ mode: 'edit', session })}><Pencil size={18} color="#a3e635" /></Button><Button variant="ghost" size="icon" disabled={busy} accessibilityLabel={t('fasting.delete')} onPress={() => deleteSession(session)}><Trash2 size={18} color="#ef4444" /></Button></View>
+              <Text className={cn('font-mono text-[10px]', reached ? 'text-lime' : 'text-muted-foreground')}>{t('fasting.goalHours', { hours: session.goalHours })} · {t(reached ? 'fasting.goalReached' : 'fasting.savedSession')}</Text>
+              <Text className="text-xs text-muted-foreground">{t('fasting.startedAt')}: {dateLabel(session.startedAt, i18n.language)}</Text>
+              <Text className="text-xs text-muted-foreground">{t('fasting.endedAt')}: {dateLabel(session.endedAt!, i18n.language)}</Text>
+              {!!session.notes && <Text className="text-sm text-muted-foreground">{session.notes}</Text>}
+            </View>
+          })}
+          {completed.length > historyLimit && <Button variant="outline" size="lg" onPress={() => setHistoryLimit(limit => limit + 10)}><Text>{t('fasting.showMore')}</Text></Button>}
+        </View>
+      </>}
       </>}
       {/* Posición estable: un fallo de refetch no desmonta ni borra el borrador. */}
       {editor && <FastingEditor key={`${editor.mode}:${editor.session?.id ?? 'new'}`} editor={editor} fasting={fasting} defaultHours={validGoal ? goalNumber : fasting.settings.goalHours} onClose={() => setEditor(null)} />}
