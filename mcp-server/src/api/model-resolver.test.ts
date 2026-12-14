@@ -99,7 +99,7 @@ describe("resolveModel", () => {
       defaultModelFree: "llama-3-8b",
       defaultModelPro: "",
     });
-    expect(resolveModel("free")).toMatchObject({ name: "gpt-5.4-mini", provider: "openai" });
+    expect(resolveModel("free")).toMatchObject({ name: "gpt-6-luna", provider: "openai" });
   });
 
   it("sin override, defaultProvider habilitado se prefiere sobre el orden de MODEL_MAP", async () => {
@@ -130,7 +130,7 @@ describe("resolveModel", () => {
       defaultModelFree: "",
       defaultModelPro: "",
     });
-    expect(resolveModel("free")).toMatchObject({ name: "gpt-5.4-mini", provider: "openai" });
+    expect(resolveModel("free")).toMatchObject({ name: "gpt-6-luna", provider: "openai" });
   });
 
   it("tier 'pro' usa su propio orden de candidatos (anthropic → openai → google)", async () => {
@@ -140,7 +140,7 @@ describe("resolveModel", () => {
       defaultModelFree: "",
       defaultModelPro: "",
     });
-    expect(resolveModel("pro")).toMatchObject({ name: "gpt-5.4", provider: "openai" });
+    expect(resolveModel("pro")).toMatchObject({ name: "gpt-6.2-sol", provider: "openai" });
   });
 
   it("lanza si ningún provider está habilitado", async () => {
