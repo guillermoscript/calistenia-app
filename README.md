@@ -120,6 +120,12 @@ A GitHub Action (`.github/workflows/build-mobile-apk.yml`) builds the release AP
 git tag mobile-v1.0.1 && git push origin mobile-v1.0.1
 ```
 
+#### Telemetry and external services (self-hosting)
+
+The web build reports errors to Sentry and usage analytics (with session replay) to OpenPanel, both run by this project. To build an instance that sends neither, set `VITE_DISABLE_TELEMETRY=1` (in `.env`, or as a Docker build arg).
+
+Also set `VITE_AI_API_URL` to your own AI API: if it is empty, production builds call the project's server.
+
 ### Deployment
 
 The web app + PocketBase ship as a single Docker image (multi-stage build) and deploy via Dokploy + GitHub Actions on push to `main`. PocketBase serves both the API (`/_/`) and the static frontend from one port (`8090`). See `Dockerfile` and `docker-compose.yml`.
