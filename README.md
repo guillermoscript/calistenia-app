@@ -129,6 +129,12 @@ The web app + PocketBase ship as a single Docker image (multi-stage build) and d
 docker compose up --build      # http://localhost:8090
 ```
 
+#### Sign-in providers (self-hosting)
+
+The web login page offers whatever the PocketBase `users` collection has enabled. To use your own identity provider (Authentik, Keycloak, Authelia…), open the admin UI → `users` collection → settings → **Options → OAuth2**, add the **OIDC** provider and register `https://<your-host>/api/oauth2-redirect` as the redirect URI. Its display name becomes the button label. Turn off **Identity/Password** for SSO-only access.
+
+Your provider must report the email as verified (`email_verified: true`), otherwise PocketBase creates the account without an email. The Android app's sign-in is not affected by this setting.
+
 </details>
 
 ## Contributing
