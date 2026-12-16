@@ -47,7 +47,8 @@ function consumeChallengeId(): string | null {
 
 export async function completeNewUserRegistration(
   user: AuthUser,
-  method: 'email' | 'google',
+  /** 'email' o el nombre del proveedor OAuth2 en PocketBase ('google', 'oidc'…). */
+  method: string,
 ): Promise<void> {
   op.identify({
     profileId: user.id,
@@ -136,6 +137,7 @@ interface UseAuthReturn {
   isAdmin: boolean
   isEditor: boolean
   signInWithGoogle: () => Promise<void>
+  signInWithOAuth2: (provider: string, displayName?: string) => Promise<void>
   signInWithEmail: (email: string, password: string) => Promise<void>
   signUpWithEmail: (email: string, password: string, displayName: string) => Promise<void>
   signOut: () => void
@@ -236,7 +238,7 @@ export function useAuth(): UseAuthReturn {
   }, [qc])
 
   // Track whether this is a new user (first OAuth login) to trigger post-registration side effects
-  const registrationMethod = useRef<'email' | 'google' | null>(null)
+  const registrationMethod = useRef<string | null>(null)
 
   // ── Post-registration: generate referral code + track referral ──────────
   useEffect(() => {
@@ -267,8 +269,8 @@ export function useAuth(): UseAuthReturn {
     joinFromInvite()
   }, [user, qc])
 
-  // ── signInWithGoogle ───────────────────────────────────────────────────
-  const signInWithGoogle = useCallback(async () => {
+  // ── signInWithOAuth2 ───────────────────────────────────────────────────
+  const signInWithOAuth2 = useCallback(async (provider: string, displayName?: string) => {
     setAuthError(null)
     setIsLoading(true)
     // #636 §4: solo existían los `*_completed`, así que la parte de ARRIBA del
@@ -276,28 +278,32 @@ export function useAuth(): UseAuthReturn {
     // ni cuánta se queda por el camino. El mensaje del error NO viaja: puede
     // llevar el correo dentro (§6).
     trackCanonicalEvent(CANONICAL_ANALYTICS_EVENTS.loginStarted, {
-      surface: 'auth', source: 'auth_screen', method: 'google',
+      surface: 'auth', source: 'auth_screen', method: provider,
     })
     try {
-      const result = await loginWithOAuth2('google')
+      const result = await loginWithOAuth2(provider)
       // If this is a newly created user (no referral_code yet), trigger post-registration
       if (result.record && !result.record.referral_code) {
-        registrationMethod.current = 'google'
+        registrationMethod.current = provider
       } else {
         discardCapturedReferralCode()
-        op.track('login_completed', { method: 'google' })
+        op.track('login_completed', { method: provider })
       }
     } catch (err: any) {
       if (err?.isAbort) return // user closed popup
       trackCanonicalEvent(CANONICAL_ANALYTICS_EVENTS.loginFailed, {
-        surface: 'auth', source: 'auth_screen', method: 'google',
+        surface: 'auth', source: 'auth_screen', method: provider,
         status: err?.status ?? 0,
       })
-      setAuthError(err?.message || i18n.t('auth.googleError'))
+      setAuthError(err?.message || (provider === 'google'
+        ? i18n.t('auth.googleError')
+        : i18n.t('auth.oauthError', { provider: displayName || provider })))
     } finally {
       setIsLoading(false)
     }
   }, [])
+
+  const signInWithGoogle = useCallback(() => signInWithOAuth2('google'), [signInWithOAuth2])
 
   // ── signInWithEmail ──────────────────────────────────────────────────────
   const signInWithEmail = useCallback(async (email: string, password: string) => {
@@ -371,5 +377,5 @@ export function useAuth(): UseAuthReturn {
   const isAdmin = userRole === 'admin'
   const isEditor = userRole === 'editor'
 
-  return { user, authReady, authError, isLoading, userRole, userTier, isAdmin, isEditor, signInWithGoogle, signInWithEmail, signUpWithEmail, signOut }
+  return { user, authReady, authError, isLoading, userRole, userTier, isAdmin, isEditor, signInWithGoogle, signInWithOAuth2, signInWithEmail, signUpWithEmail, signOut }
 }

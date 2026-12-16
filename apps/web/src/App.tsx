@@ -615,7 +615,7 @@ function AppInner() {
   const navigate = useNavigate()
   const location = useLocation()
   const { user, userId, authReady, authError, isLoading } = useAuthState()
-  const { signInWithGoogle, signInWithEmail, signUpWithEmail } = useAuthActions()
+  const { signInWithOAuth2, signInWithEmail, signUpWithEmail } = useAuthActions()
 
   useEffect(() => {
     if (user) setOnboardingDone(isOnboardingDone(user.id))
@@ -710,7 +710,7 @@ function AppInner() {
       const shareCode = location.pathname.replace('/shared/', '')
       return <div className="min-h-screen bg-background"><SharedProgramPage programId={shareCode} onBack={goToDashboard} onLogin={goToAuth} /></div>
     }
-    if (location.pathname === '/auth') return <AuthPage signInWithGoogle={signInWithGoogle} signInWithEmail={signInWithEmail} signUpWithEmail={signUpWithEmail} authError={authError} isLoading={isLoading} />
+    if (location.pathname === '/auth') return <AuthPage signInWithOAuth2={signInWithOAuth2} signInWithEmail={signInWithEmail} signUpWithEmail={signUpWithEmail} authError={authError} isLoading={isLoading} />
     return <MarketingUnmask><LandingPage onGetStarted={goToAuth} /></MarketingUnmask>
   }
 
