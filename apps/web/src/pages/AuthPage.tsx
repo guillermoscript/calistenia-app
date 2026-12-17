@@ -16,6 +16,7 @@ export default function AuthPage({ signInWithGoogle, signInWithEmail, signUpWith
   const { t } = useTranslation()
   const [searchParams] = useSearchParams()
   const initialMode = searchParams.get('mode') === 'signup' ? 'signup' : searchParams.get('ref') && searchParams.get('mode') !== 'login' ? 'signup' : 'login'
+  const showEmailForm = searchParams.get('email') === '1'
   const [mode, setMode] = useState<'login' | 'signup'>(initialMode)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -71,7 +72,9 @@ export default function AuthPage({ signInWithGoogle, signInWithEmail, signUpWith
         <div className="bg-[hsl(0_0%_6%)] border border-[hsl(0_0%_12%)] rounded-xl overflow-hidden">
           <div className="p-6 flex flex-col gap-4">
             <p className="text-center text-sm text-[hsl(0_0%_60%)]">
-              {mode === 'login' ? t('auth.loginSubtitle') : t('auth.signupSubtitle')}
+              {showEmailForm
+                ? (mode === 'login' ? t('auth.loginSubtitle') : t('auth.signupSubtitle'))
+                : t('auth.googleOnlySubtitle')}
             </p>
 
             {authError && (
@@ -85,7 +88,7 @@ export default function AuthPage({ signInWithGoogle, signInWithEmail, signUpWith
               type="button"
               onClick={signInWithGoogle}
               disabled={isLoading}
-              className="w-full h-11 flex items-center justify-center gap-2.5 rounded-lg border border-[hsl(0_0%_15%)] bg-[hsl(0_0%_4%)] text-sm text-[hsl(0_0%_80%)] hover:bg-[hsl(0_0%_8%)] hover:border-[hsl(0_0%_20%)] transition-colors disabled:opacity-50"
+              className="w-full h-11 flex items-center justify-center gap-2.5 rounded-lg border border-zinc-200 bg-white text-sm font-medium text-zinc-900 hover:bg-zinc-100 transition-colors disabled:opacity-50"
             >
               <svg width="18" height="18" viewBox="0 0 24 24">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
@@ -96,69 +99,73 @@ export default function AuthPage({ signInWithGoogle, signInWithEmail, signUpWith
               {isLoading ? t('auth.connecting') : t('auth.continueWithGoogle')}
             </button>
 
-            {/* Divider */}
-            <div className="flex items-center gap-3">
-              <div className="flex-1 h-px bg-[hsl(0_0%_12%)]" />
-              <span className="text-[10px] text-[hsl(0_0%_40%)] tracking-widest uppercase">{t('common.or')}</span>
-              <div className="flex-1 h-px bg-[hsl(0_0%_12%)]" />
-            </div>
+            {showEmailForm && (
+              <>
+                {/* Divider */}
+                <div className="flex items-center gap-3">
+                  <div className="flex-1 h-px bg-[hsl(0_0%_12%)]" />
+                  <span className="text-[10px] text-[hsl(0_0%_40%)] tracking-widest uppercase">{t('common.or')}</span>
+                  <div className="flex-1 h-px bg-[hsl(0_0%_12%)]" />
+                </div>
 
-            {/* Email/Password form */}
-            <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-              {mode === 'signup' && (
-                <input
-                  type="text"
-                  placeholder={t('auth.name')}
-                  value={displayName}
-                  onChange={e => setDisplayName(e.target.value)}
-                  className={inputCls}
-                  required
-                />
-              )}
-              <input
-                type="email"
-                placeholder={t('auth.email')}
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                className={inputCls}
-                required
-              />
-              <input
-                type="password"
-                placeholder={t('auth.password')}
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                className={inputCls}
-                required
-                minLength={8}
-              />
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full h-11 rounded-lg bg-[hsl(82_85%_55%)] text-black text-sm font-bold tracking-wide hover:bg-[hsl(82_85%_60%)] transition-colors disabled:opacity-50"
-              >
-                {isLoading ? t('common.loading') : mode === 'login' ? t('auth.login') : t('auth.createAccount')}
-              </button>
-            </form>
+                {/* Email/Password form (solo vía ?email=1 para E2E/admin) */}
+                <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+                  {mode === 'signup' && (
+                    <input
+                      type="text"
+                      placeholder={t('auth.name')}
+                      value={displayName}
+                      onChange={e => setDisplayName(e.target.value)}
+                      className={inputCls}
+                      required
+                    />
+                  )}
+                  <input
+                    type="email"
+                    placeholder={t('auth.email')}
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    className={inputCls}
+                    required
+                  />
+                  <input
+                    type="password"
+                    placeholder={t('auth.password')}
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    className={inputCls}
+                    required
+                    minLength={8}
+                  />
+                  <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="w-full h-11 rounded-lg bg-[hsl(82_85%_55%)] text-black text-sm font-bold tracking-wide hover:bg-[hsl(82_85%_60%)] transition-colors disabled:opacity-50"
+                  >
+                    {isLoading ? t('common.loading') : mode === 'login' ? t('auth.login') : t('auth.createAccount')}
+                  </button>
+                </form>
 
-            {/* Toggle mode */}
-            <p className="text-center text-xs text-[hsl(0_0%_50%)]">
-              {mode === 'login' ? (
-                <>
-                  {t('auth.noAccount')}{' '}
-                  <button type="button" onClick={() => setMode('signup')} className="text-[hsl(82_85%_55%)] hover:underline">
-                    {t('auth.register')}
-                  </button>
-                </>
-              ) : (
-                <>
-                  {t('auth.hasAccount')}{' '}
-                  <button type="button" onClick={() => setMode('login')} className="text-[hsl(82_85%_55%)] hover:underline">
-                    {t('auth.loginLink')}
-                  </button>
-                </>
-              )}
-            </p>
+                {/* Toggle mode */}
+                <p className="text-center text-xs text-[hsl(0_0%_50%)]">
+                  {mode === 'login' ? (
+                    <>
+                      {t('auth.noAccount')}{' '}
+                      <button type="button" onClick={() => setMode('signup')} className="text-[hsl(82_85%_55%)] hover:underline">
+                        {t('auth.register')}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      {t('auth.hasAccount')}{' '}
+                      <button type="button" onClick={() => setMode('login')} className="text-[hsl(82_85%_55%)] hover:underline">
+                        {t('auth.loginLink')}
+                      </button>
+                    </>
+                  )}
+                </p>
+              </>
+            )}
           </div>
         </div>
 

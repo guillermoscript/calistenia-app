@@ -48,4 +48,10 @@ describe('onboarding-state', () => {
     expect(storage.setItem).toHaveBeenNthCalledWith(1, 'calistenia_onboarding_done_a', 'true')
     expect(storage.setItem).toHaveBeenNthCalledWith(2, 'calistenia_onboarding_done_b', 'true')
   })
+
+  it('isOnboardingDone devuelve true si el registro de servidor tiene onboarding_done=true aunque localStorage esté vacío', () => {
+    vi.mocked(storage.getItem).mockReturnValue(null)
+    expect(isOnboardingDone('u1', { onboarding_done: true })).toBe(true)
+    expect(isOnboardingDone('u1', { onboarding_done: false })).toBe(false)
+  })
 })

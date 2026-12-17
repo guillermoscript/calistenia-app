@@ -2,7 +2,11 @@ import { storage } from '../platform'
 
 const key = (userId: string) => `calistenia_onboarding_done_${userId}`
 
-export function isOnboardingDone(userId: string): boolean {
+export function isOnboardingDone(
+  userId: string,
+  user?: { onboarding_done?: boolean } | null,
+): boolean {
+  if (user?.onboarding_done === true) return true
   return storage.getItem(key(userId)) === 'true'
 }
 

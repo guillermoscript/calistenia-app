@@ -274,6 +274,8 @@ export interface User {
   display_name?: string
   /** Código de invitación propio (#354). */
   referral_code?: string
+  /** Si el usuario completó o saltó el flujo de onboarding (persistido en PB). */
+  onboarding_done?: boolean
 }
 
 /**

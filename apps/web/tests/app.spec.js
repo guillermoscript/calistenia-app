@@ -24,15 +24,15 @@ async function startSession(page) {
 
 test.describe('Auth', () => {
 
-  test('muestra pantalla de login al entrar sin sesión', async ({ page }) => {
+  test('muestra pantalla de login solo con Google al entrar sin sesión', async ({ page }) => {
     await page.goto('/auth')
     await expect(page.getByText('CALISTENIA').first()).toBeVisible()
-    await expect(page.getByPlaceholder(/^email$/i)).toBeVisible()
-    await expect(page.getByRole('button', { name: /sign in|iniciar sesión/i })).toBeVisible()
+    await expect(page.getByRole('button', { name: /google/i })).toBeVisible()
+    await expect(page.getByPlaceholder(/^email$/i)).not.toBeVisible()
   })
 
   test('error con credenciales incorrectas', async ({ page }) => {
-    await page.goto('/auth')
+    await page.goto('/auth?email=1')
     await page.getByPlaceholder(/^email$/i).fill('noexiste@test.com')
     await page.getByPlaceholder(/^password$|^contraseña$/i).fill('wrongpassword')
     await page.getByRole('button', { name: /sign in|iniciar sesión/i }).click()

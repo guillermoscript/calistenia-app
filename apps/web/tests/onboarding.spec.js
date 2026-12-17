@@ -29,7 +29,7 @@ async function signup(page) {
   // después del `goto` el efecto ya ha corrido y el temporizador ya está en
   // marcha, y el prompt acaba apareciendo a mitad del wizard.
   await suppressOverlays(page)
-  await page.goto('/auth?mode=signup')
+  await page.goto('/auth?mode=signup&email=1')
 
   const nameField = page.getByPlaceholder(/^name$|^nombre$/i)
   await expect(nameField).toBeVisible({ timeout: 10000 })

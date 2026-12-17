@@ -13,6 +13,8 @@ import { op } from '../lib/analytics'
 import { parseDecimal } from '../lib/bmi'
 import { inferNutritionGoalType, ONBOARDING_ACTIVITY_TO_NUTRITION } from '../lib/nutritionGoal'
 import { seedAutoNutritionGoal } from '../lib/nutrition-profile'
+import { markOnboardingDone } from '../lib/onboarding-state'
+import { normalizeBasicsValues } from '../lib/onboarding-basics'
 import { upsertUserHealth } from './useUserHealth'
 import type { BasicsValues, GoalsValues, HealthValues, TrainingValues } from '../types/onboarding'
 
@@ -42,13 +44,14 @@ export function useOnboardingSubmit({ userId, captureException, onSaveError }: O
   const saveBasics = async (basics: BasicsValues): Promise<boolean> => {
     if (!userId) return false
     setSavingProfile(true)
+    const normalized = normalizeBasicsValues(basics)
     try {
       // Edad/sexo no van aquí: en `users` son PII borrada (1781800000) y viven
       // en `nutrition_goals`. Los persiste `seedNutritionGoal` al guardar las
       // metas, que es el primer punto del flujo con todos los datos a mano.
       await pb.collection('users').update(userId, {
-        weight: parseDecimal(basics.weight),
-        height: parseDecimal(basics.height),
+        weight: parseDecimal(normalized.weight),
+        height: parseDecimal(normalized.height),
       })
     } catch (e) {
       handleSaveFailed(e, 'profile')
@@ -72,19 +75,23 @@ export function useOnboardingSubmit({ userId, captureException, onSaveError }: O
    */
   const seedNutritionGoal = async (basics: BasicsValues, goals: GoalsValues): Promise<void> => {
     if (!userId) return
-    const weight = parseDecimal(basics.weight)
-    const height = parseDecimal(basics.height)
-    const age = parseInt(basics.age, 10)
-    const sex = basics.sex
+    const normalized = normalizeBasicsValues(basics)
+    const weight = parseDecimal(normalized.weight)
+    const height = parseDecimal(normalized.height)
+    const age = parseInt(normalized.age, 10)
+    const sex = normalized.sex
     if (!weight || !height || !age || (sex !== 'male' && sex !== 'female')) return
 
+    // #820 eliminó la pregunta de nivel de actividad del onboarding; sin ella,
+    // usar 'moderate' como default razonable permite sembrar el objetivo inicial
+    // (y conservar edad/sexo en `nutrition_goals`). Si el usuario ajusta su
+    // actividad después en Perfil, `shouldRecomputeAutoGoal` recalcula.
     const activityLevel = goals.activity_level
       ? ONBOARDING_ACTIVITY_TO_NUTRITION[goals.activity_level]
-      : undefined
+      : 'moderate'
     if (!activityLevel) return
 
-    const goalType = inferNutritionGoalType(weight, parseDecimal(goals.goal_weight) ?? undefined, goals.primary_goal)
-    if (!goalType) return
+    const goalType = inferNutritionGoalType(weight, parseDecimal(goals.goal_weight) ?? undefined, goals.primary_goal) ?? 'maintain'
 
     await seedAutoNutritionGoal(userId, {
       weight, height, age, sex,
@@ -167,6 +174,12 @@ export function useOnboardingSubmit({ userId, captureException, onSaveError }: O
     return true
   }
 
+  const completeOnboarding = () => {
+    if (!userId) return
+    markOnboardingDone(userId)
+    void pb.collection('users').update(userId, { onboarding_done: true }).catch(() => {})
+  }
+
   return {
     savingProfile,
     savingGoals,
@@ -178,5 +191,6 @@ export function useOnboardingSubmit({ userId, captureException, onSaveError }: O
     saveGoals,
     saveHealth,
     saveTraining,
+    completeOnboarding,
   }
 }

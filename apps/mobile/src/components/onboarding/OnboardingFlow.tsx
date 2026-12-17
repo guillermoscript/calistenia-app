@@ -25,6 +25,8 @@ import { useWorkoutReminders } from '@calistenia/core/hooks/useWorkoutReminders'
 import { CANONICAL_ANALYTICS_EVENTS, op, trackCanonicalEvent } from '@calistenia/core/lib/analytics'
 import { parseDecimal } from '@calistenia/core/lib/bmi'
 import { markOnboardingDone } from '@calistenia/core/lib/onboarding-state'
+import { pb } from '@calistenia/core/lib/pocketbase'
+import { estimateOnboardingNutrition } from '@calistenia/core/lib/onboarding-basics'
 import { estimateFirstWorkoutMinutes, normalizeFirstWorkoutLevel } from '@calistenia/core/lib/first-workout'
 import {
   DEFAULT_TRAINING_TIME_PRESET,
@@ -92,6 +94,7 @@ export function OnboardingFlow() {
   useEffect(() => {
     if (step === 0 && activeProgram && userId) {
       markOnboardingDone(userId)
+      void pb.collection('users').update(userId, { onboarding_done: true }).catch(() => {})
       router.replace('/(tabs)')
     }
   }, [activeProgram, userId, step]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -110,7 +113,7 @@ export function OnboardingFlow() {
   const {
     savingProfile, savingGoals, savingHealth, savingTraining,
     saveError, setSaveError,
-    saveBasics, saveGoals, saveHealth, saveTraining,
+    saveBasics, saveGoals, saveHealth, saveTraining, completeOnboarding,
   } = useOnboardingSubmit({
     userId,
     captureException: (e, stepName) =>
@@ -299,9 +302,7 @@ export function OnboardingFlow() {
   }
 
   const handleFinish = (destination: 'home' | 'measurements' | 'first_workout' = 'home') => {
-    if (userId) {
-      markOnboardingDone(userId)
-    }
+    completeOnboarding()
     op.track('onboarding_completed', {
       destination,
       first_measurement_cta: destination === 'measurements',
@@ -331,6 +332,7 @@ export function OnboardingFlow() {
 
   const firstName = displayName?.split(/[\s@]/)[0] ?? ''
   const currentWeightNum = parseDecimal(basics.weight)
+  const estimatedNutrition = estimateOnboardingNutrition(basics, goals)
 
   // Build MatchUserInput from current live user fields merged with in-progress values
   const matchUserInput: MatchUserInput = {
@@ -453,7 +455,7 @@ export function OnboardingFlow() {
               onPickForMe={handlePickForMe}
               onCreateProgram={() => {
                 // Igual que web (App.tsx): cerrar onboarding y abrir el editor (#224)
-                if (userId) markOnboardingDone(userId)
+                completeOnboarding()
                 op.track('onboarding_create_own_program')
                 router.replace('/program-editor')
               }}
@@ -480,6 +482,9 @@ export function OnboardingFlow() {
               goalWeightKg={parseDecimal(goals.goal_weight)}
               pace={goals.pace}
               program={programs.find((p) => p.id === selectedProgramId) ?? null}
+              primaryGoal={goals.primary_goal}
+              level={training.level}
+              estimatedNutrition={estimatedNutrition}
               onFinish={() => handleFinish()}
               onFirstMeasurement={() => handleFinish('measurements')}
               onStartFirstWorkout={() => handleFinish('first_workout')}

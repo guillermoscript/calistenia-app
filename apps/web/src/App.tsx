@@ -469,8 +469,9 @@ function AuthenticatedApp({
     if (!pbReady || !programsReady || !user) return
     if (recoveryCheckedRef.current === user.id) return
     recoveryCheckedRef.current = user.id
-    if (!isOnboardingDone(user.id) && activeProgram) {
+    if (!isOnboardingDone(user.id, user) && activeProgram) {
       markOnboardingDone(user.id)
+      void pb.collection('users').update(user.id, { onboarding_done: true }).catch(() => {})
       setOnboardingDone(true)
     }
   }, [pbReady, programsReady, user, activeProgram, setOnboardingDone])
@@ -618,7 +619,7 @@ function AppInner() {
   const { signInWithGoogle, signInWithEmail, signUpWithEmail } = useAuthActions()
 
   useEffect(() => {
-    if (user) setOnboardingDone(isOnboardingDone(user.id))
+    if (user) setOnboardingDone(isOnboardingDone(user.id, user))
     else setOnboardingDone(false)
   }, [user?.id]) // eslint-disable-line react-hooks/exhaustive-deps -- solo al cambiar de usuario; `user` entero re-dispararía en cada authRefresh
 
