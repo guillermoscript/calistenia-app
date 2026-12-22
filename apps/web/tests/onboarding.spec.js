@@ -204,6 +204,9 @@ test('el último paso del onboarding arranca el primer entreno en /session', asy
   // contador de series del entreno corto.
   await expect(page).toHaveURL(/\/session$/, { timeout: 15000 })
   await expect(page.getByText(/1\/6 (series|sets)/i).first()).toBeVisible({ timeout: 15000 })
+  // La sesión abre en el resumen: empezar y saltarse la cuenta atrás.
+  await page.getByRole('button', { name: /^(EMPEZAR|START)\b/ }).click()
+  await page.getByRole('button', { name: /^(EMPEZAR YA|START NOW)$/i }).click()
   await expect(page.getByRole('button', { name: /serie completada|completed set/i }).first()).toBeVisible({ timeout: 5000 })
 
   // El onboarding queda marcado y la intención pendiente se consumió.
