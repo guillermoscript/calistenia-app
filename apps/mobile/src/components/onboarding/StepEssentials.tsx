@@ -1,16 +1,22 @@
 import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import {
+  Dumbbell, Flame, HeartPulse, RefreshCw, Timer, Trophy, type LucideIcon,
+} from 'lucide-react-native'
 import { Text } from '@/components/ui/text'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
+import { Kicker } from '@/components/ui/kicker'
+import { COLORS } from '@/lib/theme'
+import { LIME } from '@/components/training/constants'
+import { RadioDot, Segmented } from './Choice'
 import type { PrimaryGoal } from '@calistenia/core/types/onboarding'
+import { StepHeader } from './StepHeader'
+import { StepFooter } from './StepFooter'
 
 /**
- * Paso «lo esencial» (#820), port nativo de la versión web. Fusiona los
- * antiguos StepGoals + StepTraining en objetivo + nivel; el resto de campos
- * finos vive ahora en Perfil > Entrenamiento, no en el camino crítico.
+ * Paso «lo esencial» (#820), port nativo de la versión web. Objetivo + nivel;
+ * el resto de campos finos vive en Perfil > Entrenamiento.
  */
 
 interface Props {
@@ -19,24 +25,22 @@ interface Props {
   level: string
   onLevelChange: (level: string) => void
   saving: boolean
-  onBack: () => void
   onContinue: () => void
   onSkip: () => void
 }
 
 export function StepEssentials({
-  primaryGoal, onPrimaryGoalChange, level, onLevelChange, saving,
-  onBack, onContinue, onSkip,
+  primaryGoal, onPrimaryGoalChange, level, onLevelChange, saving, onContinue, onSkip,
 }: Props) {
   const { t } = useTranslation()
 
-  const PRIMARY_GOALS: { value: PrimaryGoal; label: string }[] = [
-    { value: 'ganar_musculo', label: t('onboarding.primaryGoalMuscle') },
-    { value: 'perder_grasa', label: t('onboarding.primaryGoalFatLoss') },
-    { value: 'recomposicion', label: t('onboarding.primaryGoalRecomp') },
-    { value: 'resistencia', label: t('onboarding.primaryGoalEndurance') },
-    { value: 'habilidades', label: t('onboarding.primaryGoalSkills') },
-    { value: 'salud_general', label: t('onboarding.primaryGoalHealth') },
+  const PRIMARY_GOALS: { value: PrimaryGoal; label: string; desc: string; Icon: LucideIcon }[] = [
+    { value: 'ganar_musculo', label: t('onboarding.primaryGoalMuscle'), desc: t('onboarding.primaryGoalMuscleDesc'), Icon: Dumbbell },
+    { value: 'perder_grasa', label: t('onboarding.primaryGoalFatLoss'), desc: t('onboarding.primaryGoalFatLossDesc'), Icon: Flame },
+    { value: 'recomposicion', label: t('onboarding.primaryGoalRecomp'), desc: t('onboarding.primaryGoalRecompDesc'), Icon: RefreshCw },
+    { value: 'resistencia', label: t('onboarding.primaryGoalEndurance'), desc: t('onboarding.primaryGoalEnduranceDesc'), Icon: Timer },
+    { value: 'habilidades', label: t('onboarding.primaryGoalSkills'), desc: t('onboarding.primaryGoalSkillsDesc'), Icon: Trophy },
+    { value: 'salud_general', label: t('onboarding.primaryGoalHealth'), desc: t('onboarding.primaryGoalHealthDesc'), Icon: HeartPulse },
   ]
 
   const LEVELS = [
@@ -46,99 +50,40 @@ export function StepEssentials({
   ]
 
   return (
-    <View>
-      <View className="items-center mb-6">
-        <Text className="font-bebas text-3xl mb-1">{t('onboarding.essentialsTitle')}</Text>
-        <Text className="text-sm text-muted-foreground text-center">{t('onboarding.essentialsDesc')}</Text>
+    <View className="flex-1">
+      <StepHeader title={t('onboarding.essentialsTitle')} description={t('onboarding.essentialsDesc')} />
+
+      <View className="-mt-2">
+        {PRIMARY_GOALS.map(({ value, label, desc, Icon }) => {
+          const active = primaryGoal === value
+          return (
+            <Pressable
+              key={value}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              onPress={() => { haptics.selection(); onPrimaryGoalChange(value) }}
+              className="flex-row items-center gap-4 border-t border-border py-3 active:bg-lime/10"
+            >
+              <Icon size={22} color={active ? LIME : COLORS.mutedIcon} />
+              <View className="flex-1">
+                <Text className={cn('font-sans-medium text-[15px]', active ? 'text-lime' : 'text-foreground')}>{label}</Text>
+                <Text className="mt-0.5 text-xs text-muted-foreground">{desc}</Text>
+              </View>
+              <RadioDot active={active} />
+            </Pressable>
+          )
+        })}
       </View>
 
-      <Card className="mb-6">
-        <CardContent className="p-5 gap-5">
-          {/* Primary goal */}
-          <View className="gap-1.5">
-            <Text className="text-[11px] text-muted-foreground uppercase tracking-wide">
-              {t('onboarding.primaryGoal')}
-            </Text>
-            <View className="flex-row flex-wrap gap-2">
-              {PRIMARY_GOALS.map((opt) => (
-                <Pressable
-                  key={opt.value}
-                  onPress={() => { haptics.selection(); onPrimaryGoalChange(opt.value) }}
-                  className={cn(
-                    'flex-1 min-w-[45%] items-start rounded-md border px-3 py-2',
-                    primaryGoal === opt.value
-                      ? 'border-lime bg-lime/10'
-                      : 'border-border'
-                  )}
-                >
-                  <Text className={cn(
-                    'text-sm font-sans-medium',
-                    primaryGoal === opt.value ? 'text-lime' : 'text-foreground'
-                  )}>
-                    {opt.label}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-
-          {/* Level */}
-          <View className="gap-1.5">
-            <Text className="text-[11px] text-muted-foreground uppercase tracking-wide">
-              {t('onboarding.level')}
-            </Text>
-            <View className="gap-2">
-              {LEVELS.map((l) => (
-                <Pressable
-                  key={l.value}
-                  onPress={() => { haptics.selection(); onLevelChange(l.value) }}
-                  className={cn(
-                    'flex-row items-center gap-3 px-3.5 py-2.5 rounded-md border',
-                    level === l.value
-                      ? 'border-lime bg-lime/5'
-                      : 'border-border'
-                  )}
-                >
-                  <View className={cn(
-                    'w-3 h-3 rounded-full border-2 shrink-0',
-                    level === l.value ? 'border-lime bg-lime' : 'border-muted-foreground/40'
-                  )} />
-                  <View>
-                    <Text className={cn(
-                      'text-sm',
-                      level === l.value ? 'text-lime' : 'text-foreground'
-                    )}>
-                      {l.label}
-                    </Text>
-                    <Text className="text-xs text-muted-foreground">{l.desc}</Text>
-                  </View>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-        </CardContent>
-      </Card>
-
-      <View className="flex-row gap-3">
-        <Button variant="outline" onPress={onBack} className="flex-1 h-11">
-          <Text className="font-mono text-xs tracking-wide">{t('onboarding.back')}</Text>
-        </Button>
-        <Button
-          onPress={onContinue}
-          disabled={saving}
-          className="flex-1 h-11 bg-lime active:bg-lime/90"
-        >
-          <Text className="font-bebas text-lg tracking-wide text-lime-foreground">
-            {saving ? t('onboarding.saving') : t('onboarding.continueBtn')}
-          </Text>
-        </Button>
-      </View>
-
-      <Pressable onPress={onSkip} className="mt-4 active:opacity-60">
-        <Text className="text-xs text-muted-foreground text-center">
-          {t('onboarding.skipForNow')}
+      <View className="gap-2.5 border-t border-border pt-3.5">
+        <Kicker>{t('onboarding.yourLevel')}</Kicker>
+        <Segmented options={LEVELS} value={level} onChange={onLevelChange} />
+        <Text className="text-xs text-muted-foreground">
+          {LEVELS.find((l) => l.value === level)?.desc} {t('onboarding.essentialsLevelWhy')}
         </Text>
-      </Pressable>
+      </View>
+
+      <StepFooter onContinue={onContinue} saving={saving} disabled={!primaryGoal} onSkip={onSkip} />
     </View>
   )
 }

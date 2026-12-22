@@ -1,8 +1,14 @@
 import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { Image } from 'expo-image'
+import { Moon, Sun, Sunrise, Sunset, type LucideIcon } from 'lucide-react-native'
+import { Kicker } from '@/components/ui/kicker'
+import { COLORS } from '@/lib/theme'
+import { LIME } from '@/components/training/constants'
+import { RadioDot } from './Choice'
 import { Text } from '@/components/ui/text'
+import { StepHeader } from './StepHeader'
+import { StepFooter } from './StepFooter'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import {
@@ -13,10 +19,13 @@ import {
 
 export type { TrainingTimePresetId }
 
+const PRESET_ICONS: Record<TrainingTimePresetId, LucideIcon> = {
+  morning: Sunrise, midday: Sun, afternoon: Sunset, evening: Moon,
+}
+
 interface Props {
   preset: TrainingTimePresetId
   onChange: (preset: TrainingTimePresetId) => void
-  onBack: () => void
   onContinue: () => void
   onSkip: () => void
   saving: boolean
@@ -29,75 +38,65 @@ interface Props {
  * descubría entrando a Ajustes, y casi nadie volvía a ver la app un segundo día.
  */
 export function StepReminder({
-  preset, onChange, onBack, onContinue, onSkip, saving, permissionDenied,
+  preset, onChange, onContinue, onSkip, saving, permissionDenied,
 }: Props) {
   const { t } = useTranslation()
 
   return (
-    <View>
-      <View className="items-center mb-6">
-        <Text className="font-bebas text-3xl mb-1">{t('onboarding.reminderTitle')}</Text>
-        <Text className="text-sm text-muted-foreground text-center">{t('onboarding.reminderSubtitle')}</Text>
+    <View className="flex-1">
+      <StepHeader title={t('onboarding.reminderTitle')} description={t('onboarding.reminderSubtitle')} />
+
+      <View className="-mt-1 border-b border-border">
+        {TRAINING_TIME_PRESETS.map((p) => {
+          const active = preset === p.id
+          const Icon = PRESET_ICONS[p.id]
+          return (
+            <Pressable
+              key={p.id}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              onPress={() => { haptics.selection(); onChange(p.id) }}
+              className="h-[68px] flex-row items-center gap-4 border-t border-border active:bg-lime/10"
+            >
+              <Icon size={22} color={active ? LIME : COLORS.mutedIcon} />
+              <Text className={cn('flex-1 font-sans-medium text-[15px]', active ? 'text-lime' : 'text-foreground')}>
+                {t(p.labelKey)}
+              </Text>
+              <Text className={cn('font-bebas text-2xl tracking-wide', active ? 'text-foreground' : 'text-muted-foreground')}>
+                {formatReminderTime(p.hour, p.minute)}
+              </Text>
+              <RadioDot active={active} />
+            </Pressable>
+          )
+        })}
       </View>
 
-      <Card className="mb-6">
-        <CardContent className="p-5">
-          <View className="flex-row flex-wrap gap-3">
-            {TRAINING_TIME_PRESETS.map((p) => (
-              <Pressable
-                key={p.id}
-                onPress={() => { haptics.selection(); onChange(p.id) }}
-                className={cn(
-                  'w-[47%] grow items-center gap-1 rounded-md border px-3 py-4',
-                  preset === p.id ? 'border-lime bg-lime/5' : 'border-border'
-                )}
-              >
-                <Text className={cn(
-                  'text-sm font-sans-medium',
-                  preset === p.id ? 'text-lime' : 'text-foreground'
-                )}>
-                  {t(p.labelKey)}
-                </Text>
-                <Text className={cn(
-                  'font-mono text-xs tracking-wide',
-                  preset === p.id ? 'text-lime/80' : 'text-muted-foreground'
-                )}>
-                  {formatReminderTime(p.hour, p.minute)}
-                </Text>
-              </Pressable>
-            ))}
+      <View className="mt-7 gap-2.5">
+        <Kicker>{t('onboarding.reminderExample')}</Kicker>
+        <View className="flex-row items-center gap-3 rounded-[18px] bg-muted p-3.5">
+          <View className="size-10 items-center justify-center rounded-[10px] bg-black">
+            <Image source={require('../../../assets/images/splash-icon.png')} style={{ width: 44, height: 44 }} contentFit="contain" />
           </View>
-        </CardContent>
-      </Card>
+          <View className="flex-1">
+            <Text className="font-sans-bold text-[13px] text-foreground">{t('onboarding.reminderExampleTitle')}</Text>
+            <Text className="mt-0.5 text-xs text-muted-foreground">{t('onboarding.reminderExampleBody')}</Text>
+          </View>
+        </View>
+      </View>
 
       {permissionDenied ? (
-        <View className="mb-4 rounded-md border border-border bg-card px-3 py-2">
-          <Text className="text-xs text-muted-foreground text-center">
-            {t('onboarding.reminderPermissionDenied')}
-          </Text>
-        </View>
+        <Text className="mt-4 text-center text-xs text-muted-foreground">
+          {t('onboarding.reminderPermissionDenied')}
+        </Text>
       ) : null}
 
-      <View className="flex-row gap-3">
-        <Button variant="outline" onPress={onBack} className="flex-1 h-11">
-          <Text className="font-mono text-xs tracking-wide">{t('onboarding.back')}</Text>
-        </Button>
-        <Button
-          onPress={onContinue}
-          disabled={saving}
-          className="flex-1 h-11 bg-lime active:bg-lime/90"
-        >
-          <Text className="font-bebas text-lg tracking-wide text-lime-foreground">
-            {saving ? t('onboarding.saving') : t('onboarding.reminderContinue')}
-          </Text>
-        </Button>
-      </View>
-
-      <Pressable onPress={onSkip} className="mt-4 active:opacity-60">
-        <Text className="text-xs text-muted-foreground text-center">
-          {t('onboarding.reminderSkip')}
-        </Text>
-      </Pressable>
+      <StepFooter
+        onContinue={onContinue}
+        saving={saving}
+        continueLabel={t('onboarding.reminderContinue')}
+        onSkip={onSkip}
+        skipLabel={t('onboarding.reminderSkip')}
+      />
     </View>
   )
 }

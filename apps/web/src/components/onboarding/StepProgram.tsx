@@ -1,17 +1,11 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Card, CardContent } from '../ui/card'
-import { Button } from '../ui/button'
-import { Badge } from '../ui/badge'
 import { cn } from '../../lib/utils'
+import { StepFooter } from './StepFooter'
+import { StepHeader } from './StepHeader'
+import { KICKER, RadioDot } from './Choice'
 import type { ProgramMeta } from '@calistenia/core/types'
 import { matchUserToPrograms, type MatchUserInput } from '@calistenia/core/lib/matchPrograms'
-
-const DIFFICULTY_STYLES: Record<string, string> = {
-  beginner: 'text-emerald-400 border-emerald-400/30',
-  intermediate: 'text-amber-400 border-amber-400/30',
-  advanced: 'text-red-400 border-red-400/30',
-}
 
 interface Props {
   programs: ProgramMeta[]
@@ -20,11 +14,10 @@ interface Props {
   userId?: string
   /** Full user signals used by matchUserToPrograms. */
   user: MatchUserInput
-  /** #803: programa de quien te invitó; va el primero, con insignia. */
+  /** #803: programa de quien te invitó; va el primero, destacado. */
   invitedProgramId?: string | null
   onSelectProgram: (programId: string) => void
   onCreateProgram: () => void
-  onBack: () => void
   onContinue: () => void
   /** Atajo «elígelo por mí» (#820): selecciona y avanza en un solo toque. */
   onPickForMe: (programId: string) => Promise<void>
@@ -32,12 +25,13 @@ interface Props {
 
 export function StepProgram({
   programs, selectedProgramId, selecting, userId, user, invitedProgramId,
-  onSelectProgram, onCreateProgram, onBack, onContinue, onPickForMe,
+  onSelectProgram, onCreateProgram, onContinue, onPickForMe,
 }: Props) {
   const { t } = useTranslation()
   const [pickingForMe, setPickingForMe] = useState(false)
 
   const { primary, secondary, penalties } = matchUserToPrograms(user, programs)
+  const invited = invitedProgramId ? programs.find(p => p.id === invitedProgramId) ?? null : null
 
   // Build the full ordered list:
   //   1. primary (FOR YOU) if non-null
@@ -50,25 +44,27 @@ export function StepProgram({
     if (!a.is_official && b.is_official) return 1
     return a.name.localeCompare(b.name)
   }
-  const invited = invitedProgramId ? programs.find(p => p.id === invitedProgramId) ?? null : null
   const pinnedIds = new Set<string>([
     ...(invited ? [invited.id] : []),
     ...(primary ? [primary.id] : []),
     ...(secondary ? [secondary.id] : []),
   ])
   const rest = programs.filter(p => !pinnedIds.has(p.id)).sort(featuredSort)
-  const ordered: Array<{ program: ProgramMeta; tier: 'invited' | 'primary' | 'secondary' | 'other' }> = [
-    ...(invited ? [{ program: invited, tier: 'invited' as const }] : []),
-    ...(primary ? [{ program: primary, tier: 'primary' as const }] : []),
-    ...(secondary ? [{ program: secondary, tier: 'secondary' as const }] : []),
+  const ordered: Array<{ program: ProgramMeta; tier: 'primary' | 'secondary' | 'other' }> = [
+    ...(invited ? [{ program: invited, tier: 'other' as const }] : []),
+    ...(primary && primary.id !== invited?.id ? [{ program: primary, tier: 'primary' as const }] : []),
+    ...(secondary && secondary.id !== invited?.id ? [{ program: secondary, tier: 'secondary' as const }] : []),
     ...rest.map(p => ({ program: p, tier: 'other' as const })),
   ]
 
-  // Atajo de un toque (#820): el recomendado de la celda nivel×objetivo, o el
-  // primero de la lista si no hay match (p.ej. sin nivel declarado).
-  const recommended = primary ?? secondary ?? ordered[0]?.program ?? null
+  // El recomendado (#820) llega preseleccionado: el CTA lo elige y avanza en un
+  // toque. Es el de la celda nivel×objetivo, o el primero si no hay match.
+  const recommended = invited ?? primary ?? secondary ?? ordered[0]?.program ?? null
+  const chosenId = selectedProgramId ?? recommended?.id ?? null
+  const others = ordered.filter(o => o.program.id !== recommended?.id)
 
-  const handlePickForMe = async () => {
+  const handleStart = async () => {
+    if (selectedProgramId) return onContinue()
     if (!recommended || pickingForMe) return
     setPickingForMe(true)
     try {
@@ -78,166 +74,100 @@ export function StepProgram({
     }
   }
 
+  const penaltyText = (id: string) => (penalties.get(id) || [])
+    .map(p => t(`programs.penalty.${p === 'high_frequency' ? 'highFrequency' : p === 'equipment_missing' ? 'equipmentMissing' : 'healthFlag'}`))
+    .join(' · ')
+
   return (
-    <div className="animate-[fadeUp_0.5s_ease]">
-      <div className="text-center mb-4">
-        <div className="font-bebas text-3xl mb-1">{t('onboarding.chooseProgramTitle')}</div>
-        <div className="text-sm text-muted-foreground">{t('onboarding.chooseProgramDesc')}</div>
-      </div>
-
-      {recommended && (
-        <Button
-          variant="limeSolid"
-          onClick={handlePickForMe}
-          disabled={pickingForMe || selecting}
-          className="w-full h-11 mb-3 font-bebas text-lg tracking-wide"
-        >
-          {pickingForMe ? t('onboarding.saving') : t('onboarding.pickForMe')}
-        </Button>
-      )}
-
-      <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-amber-400/5 border border-amber-400/20 mb-4">
-        <span className="text-amber-400 text-sm">★</span>
-        <span className="text-xs text-muted-foreground" dangerouslySetInnerHTML={{ __html: t('onboarding.recommendedHint') }} />
-      </div>
+    <div className="flex flex-1 animate-[fadeUp_0.5s_ease] flex-col">
+      <StepHeader title={t('onboarding.chooseProgramTitle')} description={t('onboarding.chooseProgramDesc')} />
 
       {user.primary_goal === 'resistencia' && (
-        <div className="px-3 py-2 rounded-lg bg-card border border-border mb-4">
-          <span className="text-xs text-muted-foreground">{t('onboarding.enduranceNotice')}</span>
-        </div>
+        <p className="mb-4 text-xs text-muted-foreground">{t('onboarding.enduranceNotice')}</p>
       )}
 
-      <div className="space-y-3 mb-6 max-h-[50vh] overflow-y-auto pr-1">
-        {ordered.map(({ program, tier }) => {
-          const isSelected = selectedProgramId === program.id
-          const isOwn = program.created_by === userId
-          const programPenalties = penalties.get(program.id) || []
-          return (
-            <Card
-              key={program.id}
-              className={cn(
-                'cursor-pointer transition-all duration-200 border-2',
-                isSelected
-                  ? 'border-[hsl(var(--lime))] bg-[hsl(var(--lime))]/5'
-                  : tier === 'invited'
-                    ? 'border-[hsl(var(--lime))]/40 bg-[hsl(var(--lime))]/[0.04] hover:border-[hsl(var(--lime))]/60'
-                  : tier === 'primary'
-                    ? 'border-[hsl(var(--lime))]/30 bg-[hsl(var(--lime))]/[0.03] hover:border-[hsl(var(--lime))]/50'
-                    : tier === 'secondary'
-                      ? 'border-sky-400/30 bg-sky-400/[0.03] hover:border-sky-400/50'
-                      : program.is_featured
-                        ? 'border-amber-400/20 bg-amber-400/[0.03] hover:border-amber-400/40'
-                        : 'border-transparent hover:border-muted-foreground/20'
-              )}
-              onClick={() => onSelectProgram(program.id)}
-            >
-              <CardContent className="p-4 flex items-center gap-3">
-                <div className={cn(
-                  'size-10 rounded-lg flex items-center justify-center shrink-0 text-lg font-bebas',
-                  isSelected ? 'bg-[hsl(var(--lime))] text-background' : 'bg-muted text-muted-foreground'
-                )}>
-                  {isSelected ? '✓' : program.name[0]?.toUpperCase()}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className={cn('font-medium text-sm', isSelected && 'text-[hsl(var(--lime))]')}>
-                      {program.name}
-                    </span>
-                    {tier === 'invited' && (
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 text-[hsl(var(--lime))] border-[hsl(var(--lime))]/50 bg-[hsl(var(--lime))]/10">
-                        {t('onboarding.invitedProgram')}
-                      </Badge>
-                    )}
-                    {tier === 'primary' && (
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 text-[hsl(var(--lime))] border-[hsl(var(--lime))]/50 bg-[hsl(var(--lime))]/10">
-                        {t('onboarding.forYou')}
-                      </Badge>
-                    )}
-                    {tier === 'secondary' && (
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 text-sky-400 border-sky-400/50 bg-sky-400/10">
-                        {t('onboarding.alsoForYou')}
-                      </Badge>
-                    )}
-                    {program.is_featured && tier !== 'primary' && tier !== 'secondary' && (
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 text-amber-400 border-amber-400/30">
-                        {t('onboarding.recommended')}
-                      </Badge>
-                    )}
-                    {program.is_official && !program.is_featured && tier !== 'primary' && tier !== 'secondary' && (
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 text-emerald-400 border-emerald-400/30">
-                        {t('onboarding.official')}
-                      </Badge>
-                    )}
-                    {isOwn && !program.is_official && (
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 text-sky-500 border-sky-500/30">
-                        {t('onboarding.yours')}
-                      </Badge>
-                    )}
-                    {!isOwn && !program.is_official && program.created_by_name && (
-                      <span className="text-[9px] text-muted-foreground">
-                        {t('onboarding.by', { name: program.created_by_name })}
-                      </span>
-                    )}
-                  </div>
-                  {program.description && (
-                    <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
-                      {program.description}
-                    </div>
-                  )}
-                  <div className="flex items-center gap-2 mt-1 flex-wrap">
-                    <span className="text-[10px] text-muted-foreground">
-                      {program.duration_weeks} {t('onboarding.weeks')}
-                    </span>
-                    {program.difficulty && (
-                      <Badge variant="outline" className={cn('text-[8px] px-1.5 py-0', DIFFICULTY_STYLES[program.difficulty] || '')}>
-                        {t(`difficulty.${program.difficulty}`).toUpperCase()}
-                      </Badge>
-                    )}
-                    {programPenalties.map(p => (
-                      <Badge
-                        key={p}
-                        variant="outline"
-                        className="text-[8px] px-1.5 py-0 text-amber-500 border-amber-500/40 bg-amber-500/10"
-                      >
-                        {t(`programs.penalty.${p === 'high_frequency' ? 'highFrequency' : p === 'equipment_missing' ? 'equipmentMissing' : 'healthFlag'}`)}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )
-        })}
-      </div>
+      {recommended && (
+        <button
+          type="button"
+          onClick={() => onSelectProgram(recommended.id)}
+          aria-pressed={chosenId === recommended.id}
+          className={cn(
+            'w-full rounded-[18px] border p-5 text-left transition-colors',
+            chosenId === recommended.id ? 'border-lime bg-lime/5' : 'border-border',
+          )}
+        >
+          <span className="flex items-center justify-between">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-lime">
+              {invited ? t('onboarding.invitedProgram') : primary || secondary ? t('onboarding.pickedForYou') : t('onboarding.suggested')}
+            </span>
+            <RadioDot active={chosenId === recommended.id} />
+          </span>
+          <span className="mt-3.5 block font-bebas text-[40px] leading-none tracking-wide">{recommended.name}</span>
+          {recommended.description && (
+            <span className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-muted-foreground">{recommended.description}</span>
+          )}
+          <span className="mt-4 flex gap-7 border-t border-border pt-3.5">
+            <span>
+              <span className="block font-bebas text-[26px] leading-none">{recommended.duration_weeks}</span>
+              <span className={KICKER}>{t('onboarding.weeksShort')}</span>
+            </span>
+            {recommended.difficulty && (
+              <span>
+                <span className="block font-bebas text-[26px] uppercase leading-none">{t(`difficulty.${recommended.difficulty}`)}</span>
+                <span className={KICKER}>{t('onboarding.levelShort')}</span>
+              </span>
+            )}
+          </span>
+          {penaltyText(recommended.id) && (
+            <span className="mt-3 block text-xs text-amber-500">{penaltyText(recommended.id)}</span>
+          )}
+        </button>
+      )}
 
-      <Card
-        className="cursor-pointer border-2 border-dashed border-muted-foreground/20 hover:border-sky-500/40 transition-all"
+      {others.length > 0 && <p className={cn(KICKER, 'mb-2 mt-6')}>{t('onboarding.otherPrograms')}</p>}
+      {others.map(({ program, tier }) => {
+        const active = chosenId === program.id
+        const meta = [
+          `${program.duration_weeks} ${t('onboarding.weeks')}`,
+          program.difficulty ? t(`difficulty.${program.difficulty}`) : null,
+          tier === 'primary' ? t('onboarding.forYou') : null,
+          tier === 'secondary' ? t('onboarding.alsoForYou') : null,
+          program.created_by === userId && !program.is_official ? t('onboarding.yours') : null,
+          program.created_by !== userId && !program.is_official && program.created_by_name
+            ? t('onboarding.by', { name: program.created_by_name }) : null,
+        ].filter(Boolean).join(' · ')
+        return (
+          <button
+            key={program.id}
+            type="button"
+            onClick={() => onSelectProgram(program.id)}
+            aria-pressed={active}
+            className="flex w-full items-center gap-3.5 border-t border-border py-3.5 text-left"
+          >
+            <span className="min-w-0 flex-1">
+              <span className={cn('block font-bebas text-[22px] leading-tight tracking-wide', active && 'text-lime')}>{program.name}</span>
+              <span className={cn(KICKER, 'mt-0.5 block')}>{meta}</span>
+              {penaltyText(program.id) && <span className="mt-0.5 block text-xs text-amber-500">{penaltyText(program.id)}</span>}
+            </span>
+            <RadioDot active={active} />
+          </button>
+        )
+      })}
+
+      <button
+        type="button"
         onClick={onCreateProgram}
+        className="h-12 w-full border-t border-border text-left text-[13px] font-medium text-lime"
       >
-        <CardContent className="p-4 text-center">
-          <div className="text-sm text-muted-foreground">
-            <span className="text-sky-500 font-medium">{t('onboarding.createOwn')}</span>
-          </div>
-        </CardContent>
-      </Card>
+        {t('onboarding.createOwn')}
+      </button>
 
-      <div className="flex gap-3 mt-6">
-        <Button
-          variant="outline"
-          onClick={onBack}
-          className="flex-1 h-11 font-mono text-xs tracking-wide"
-        >
-          {t('onboarding.back')}
-        </Button>
-        <Button
-          variant="limeSolid"
-          onClick={onContinue}
-          disabled={!selectedProgramId || selecting}
-          className="flex-1 h-11 font-bebas text-lg tracking-wide disabled:opacity-40"
-        >
-          {selecting ? t('onboarding.saving') : t('onboarding.continueBtn')}
-        </Button>
-      </div>
+      <StepFooter
+        onContinue={handleStart}
+        saving={selecting || pickingForMe}
+        disabled={!chosenId}
+        continueLabel={t('onboarding.startProgram')}
+      />
     </div>
   )
 }
