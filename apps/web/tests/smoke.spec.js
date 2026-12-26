@@ -61,7 +61,10 @@ test('signup → primera sesión completada y persistida en PocketBase', async (
     page.locator('[aria-label*="Descartar" i], [aria-label*="Discard" i]'),
   ).toBeVisible({ timeout: 8000 })
   await dismissOverlays(page)
-  await expect(page.getByText(/(SERIE|SET) \d+\/\d+/).first()).toBeVisible({ timeout: 5000 })
+  // La sesión nueva arranca en el resumen: empezar y saltarse la cuenta atrás.
+  await page.getByRole('button', { name: /^(EMPEZAR|START)\b/ }).click()
+  await page.getByRole('button', { name: /^(EMPEZAR YA|START NOW)$/i }).click()
+  await expect(page.getByText(/(Serie|Set) \d+ (de|of) \d+/).first()).toBeVisible({ timeout: 5000 })
 
   // 4. Completar todos los sets hasta la pantalla de nota
   const reached = await completeAllSets(page)

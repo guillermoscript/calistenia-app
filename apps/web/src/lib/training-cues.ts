@@ -5,6 +5,7 @@
  * solo emiten `TrainingCue` y cada plataforma decide cómo suena. Aquí la háptica es
  * `navigator.vibrate` en vez de expo-haptics.
  */
+import { getCuePrefs } from './cue-prefs'
 import type { TrainingCue } from '@calistenia/core/lib/countdown'
 
 import * as sounds from './sounds'
@@ -40,6 +41,26 @@ export const restCues: TrainingCueHandler = (cue) => {
     case 'complete':
       sounds.playGetReady()
       sounds.vibrate([200, 100, 200])
+      break
+    default:
+      break
+  }
+}
+
+/**
+ * Cuenta de «prepárate» al arrancar la sesión (`SessionIntro`): tic en los
+ * últimos 3 s y un pitido largo y más agudo al llegar a cero.
+ */
+export const introCues: TrainingCueHandler = (cue) => {
+  switch (cue) {
+    case 'tick':
+      // Con voz, el número lo dice la pantalla (la señal no lo trae): aquí solo vibra.
+      if (!(getCuePrefs().voice && sounds.canSpeak())) sounds.playCountdownTick()
+      sounds.vibrate([50])
+      break
+    case 'complete':
+      sounds.playGo()
+      sounds.vibrate([200])
       break
     default:
       break

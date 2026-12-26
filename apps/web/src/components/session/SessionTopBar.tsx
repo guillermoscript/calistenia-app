@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next'
+import { ChevronDown } from 'lucide-react'
+import { CueIconButtons } from './CueToggles'
 import type { SectionTransitionType, SessionPhase } from '@calistenia/core/lib/session-machine'
 
 interface SessionTopBarProps {
@@ -14,6 +16,8 @@ interface SessionTopBarProps {
   stepTotal: number
   onBack: () => void
   onDiscard: () => void
+  /** Abre la rutina completa (hecho / en curso / pendiente). Sin él, el contador no es un botón. */
+  onOpenRoutine?: () => void
   /** Sale solo mientras se está en el calentamiento y se puede saltar. */
   onSkipWarmup?: () => void
   /** Sale solo mientras se está en el enfriamiento y se puede saltar. */
@@ -31,6 +35,7 @@ export default function SessionTopBar({
   stepTotal,
   onBack,
   onDiscard,
+  onOpenRoutine,
   onSkipWarmup,
   onSkipCooldown,
 }: SessionTopBarProps) {
@@ -48,7 +53,7 @@ export default function SessionTopBar({
           <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
         </button>
 
-        <div className="text-center min-w-0 flex-1 px-2">
+        <div className="text-center min-w-0 flex-1 px-1">
           {phase === 'exercise' && exerciseName && (
             <div className="font-mono text-[10px] text-muted-foreground/60 tracking-[2px] truncate">
               {exerciseName.toUpperCase()}
@@ -65,10 +70,24 @@ export default function SessionTopBar({
           {phase === 'note' && (
             <div className="font-mono text-[10px] text-lime tracking-[3px]">{t('dashboard.completed')}</div>
           )}
-          <div className="font-mono text-[9px] text-muted-foreground/40 tracking-wide tabular-nums">
-            {exerciseIndex}/{exerciseTotal} · {stepIndex}/{stepTotal} {t('common.sets')}
-          </div>
+          {onOpenRoutine && (phase === 'exercise' || phase === 'rest') ? (
+            <button
+              type="button"
+              onClick={onOpenRoutine}
+              aria-label={t('session.routineOpen')}
+              className="inline-flex items-center gap-1 min-h-[28px] px-2 rounded-md font-mono text-[10px] text-foreground/70 tracking-wide tabular-nums hover:text-foreground focus-visible:ring-2 focus-visible:ring-lime/40"
+            >
+              {exerciseIndex}/{exerciseTotal} · {stepIndex}/{stepTotal} {t('common.sets')}
+              <ChevronDown className="size-3" aria-hidden />
+            </button>
+          ) : (
+            <div className="font-mono text-[9px] text-muted-foreground/40 tracking-wide tabular-nums">
+              {exerciseIndex}/{exerciseTotal} · {stepIndex}/{stepTotal} {t('common.sets')}
+            </div>
+          )}
         </div>
+
+        <CueIconButtons />
 
         <button
           onClick={onDiscard}
