@@ -13,6 +13,7 @@ import { X, MapPin, Check } from 'lucide-react-native'
 import { Text } from '@/components/ui/text'
 import { Kicker } from '@/components/ui/kicker'
 import { Button } from '@/components/ui/button'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { useAuthUser } from '@/lib/use-auth-user'
@@ -175,10 +176,9 @@ export default function CardioScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top', 'bottom']}>
-      <ScrollView
+      <FormScrollView
         ref={scrollRef}
         contentContainerClassName="px-4 pb-10 gap-4"
-        keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         refreshControl={
           isIdle && !savedSession
@@ -571,7 +571,7 @@ export default function CardioScreen() {
             </Button>
           </View>
         )}
-      </ScrollView>
+      </FormScrollView>
     </SafeAreaView>
   )
 }

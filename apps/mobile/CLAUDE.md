@@ -29,6 +29,14 @@ Bottom sheets nativos: usa un `<Modal animationType="slide">` nativo
 edge-to-edge los insets del sheet JS de gorhom colapsan a 0 y chocan con la
 barra de navegación de Android; la ventana del Modal nativo queda por encima.
 
+Teclado: con edge-to-edge la ventana NO se encoge sola. Toda pantalla o modal con
+campos de texto usa `FormScrollView` (`src/components/ui/form-scroll-view.tsx`), con
+`FormFooter` si lleva botones fijos abajo; para columnas con la entrada al pie (chat),
+`KeyboardSpacer`; para hojas ancladas abajo, el `KeyboardAvoidingView` de
+`react-native-keyboard-controller` (nunca el de `react-native`). Un solo
+`KeyboardProvider`, el de `_layout.tsx`: uno anidado en un `<Modal>` deja al raíz en
+pausa al cerrarse y el teclado vuelve a tapar campos en toda la app.
+
 ## Mapa de directorios (`apps/mobile/src/`)
 
 - `app/` — rutas de expo-router (file-based). Grupo `(tabs)/` con las 5 pestañas

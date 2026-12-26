@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native'
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
-import { KeyboardProvider } from 'react-native-keyboard-controller'
 import { useRouter } from 'expo-router'
 import * as ImagePicker from 'expo-image-picker'
 import { ArrowLeft, Camera, ChefHat, Images, ReceiptText, ShoppingCart } from 'lucide-react-native'
@@ -324,11 +323,6 @@ export default function PantryScreen() {
         </Pressable>
       </View>
 
-      {/* KeyboardProvider LOCAL: en MIUI el provider del root (montado al arrancar) pierde
-          el callback de insets de la ventana principal; montarlo al abrir la pantalla lo
-          re-registra (mismo idiom que los sheets en Modal). El KeyboardSpacer del fondo
-          encoge TODO el contenido al abrir el teclado (KAV manual vía Reanimated). */}
-      <KeyboardProvider>
       <View className="flex-1">
         <View className="flex-1">
           <PantryTable
@@ -376,7 +370,6 @@ export default function PantryScreen() {
         )}
         <KeyboardSpacer offset={insets.bottom} />
       </View>
-      </KeyboardProvider>
 
       <PantryConfirmSheet
         visible={parseResult != null}

@@ -5,8 +5,6 @@ import {
   FlatList,
   ScrollView,
   Pressable,
-  KeyboardAvoidingView,
-  Platform,
   Alert,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -16,6 +14,7 @@ import { X, Plus, RotateCcw, Trash2 } from 'lucide-react-native'
 import { Text } from '@/components/ui/text'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { cn } from '@/lib/utils'
 import { COLORS } from '@/lib/theme'
 import { haptics } from '@/lib/haptics'
@@ -160,28 +159,15 @@ export default function FreeSessionScreen() {
       </View>
 
       {mode === 'ai' ? (
-        <KeyboardAvoidingView
-          className="flex-1"
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
-        >
-          <AISessionTab />
-        </KeyboardAvoidingView>
+        <AISessionTab />
       ) : mode === 'circuit' ? (
-        <KeyboardAvoidingView
+        <FormScrollView
           className="flex-1"
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
+          contentContainerClassName="px-4 pb-10"
+          keyboardDismissMode="on-drag"
         >
-          <ScrollView
-            className="flex-1"
-            contentContainerClassName="px-4 pb-10"
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="on-drag"
-          >
-            <CircuitBuilder onStart={handleCircuitStart} />
-          </ScrollView>
-        </KeyboardAvoidingView>
+          <CircuitBuilder onStart={handleCircuitStart} />
+        </FormScrollView>
       ) : view === 'pick' ? (
         <PickView
           locale={locale}
