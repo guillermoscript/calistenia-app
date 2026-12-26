@@ -6,11 +6,11 @@ const TEST_NAME = 'PW Tester'
 async function register(page) {
   const email = `pw_${Date.now()}_${Math.random().toString(36).slice(2, 7)}@test.com`
   await page.goto('/auth?mode=signup')
-  const nameField = page.getByPlaceholder(/^name$|^nombre$/i)
+  const nameField = page.getByLabel(/^(name|nombre)$/i)
   await expect(nameField).toBeVisible({ timeout: 10000 })
   await nameField.fill(TEST_NAME)
-  await page.getByPlaceholder(/^email$/i).fill(email)
-  await page.getByPlaceholder(/^password$|^contraseña$/i).fill(TEST_PASS)
+  await page.getByLabel(/^(email|correo.*)$/i).fill(email)
+  await page.getByLabel(/^(password|contraseña)$/i).fill(TEST_PASS)
   await page.getByRole('button', { name: /create account|crear cuenta/i }).click()
   // Skip onboarding if it appears
   const skipBtn = page.getByText(/ya conozco la app|skip|saltar/i)
