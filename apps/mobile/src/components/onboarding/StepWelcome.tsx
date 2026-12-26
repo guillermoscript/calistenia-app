@@ -8,6 +8,8 @@ import { haptics } from '@/lib/haptics'
 import { cn } from '@/lib/utils'
 import { DISCOVERY_SOURCES, type DiscoverySourceId } from '@calistenia/core/lib/discovery-source'
 import { DISCOVERY_SOURCE_ICONS } from '@/lib/discovery-icons'
+import { COLORS } from '@/lib/theme'
+import { LIME } from '@/components/training/constants'
 import { StepFooter } from './StepFooter'
 
 interface Props {
@@ -23,53 +25,66 @@ interface Props {
 export function StepWelcome({
   firstName, needsProfile, discoverySource, onDiscoverySourceChange, onStart, onSkipAll,
 }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const currentLang = i18n.language.startsWith('en') ? 'en' : 'es'
 
   // Con perfil ya hecho el flujo salta directo a elegir programa: no se
-  // promete el paso de «lo básico» si no va a ocurrir.
+  // prometen preguntas que no van a ocurrir.
   const steps = [
-    ...(needsProfile ? [t('onboarding.welcomeStep1')] : []),
-    t('onboarding.welcomeStep2'),
-    t('onboarding.welcomeStep3'),
+    ...(needsProfile ? [
+      { title: t('onboarding.welcomeStep1'), desc: t('onboarding.welcomeStep1Desc') },
+      { title: t('onboarding.welcomeStep2'), desc: t('onboarding.welcomeStep2Desc') },
+    ] : [
+      { title: t('onboarding.chooseProgramTitle'), desc: t('onboarding.welcomeStep2Desc') },
+    ]),
+    { title: t('onboarding.welcomeStep3'), desc: t('onboarding.welcomeStep3Desc') },
   ]
 
   return (
-    <Animated.View entering={FadeInDown.duration(450)}>
-      <View className="mb-6 flex-row items-center gap-2.5">
-        <Image
-          source={require('../../../assets/images/splash-icon.png')}
-          style={{ width: 32, height: 32 }}
-          contentFit="contain"
-        />
-        <Text className="font-bebas text-2xl tracking-[4px] text-foreground">CALISTENIA</Text>
+    <Animated.View entering={FadeInDown.duration(450)} className="flex-1">
+      <View className="h-11 flex-row justify-end">
+        <Pressable
+          onPress={() => { haptics.light(); i18n.changeLanguage(currentLang === 'es' ? 'en' : 'es') }}
+          accessibilityRole="button"
+          accessibilityLabel={currentLang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+          className="h-11 justify-center px-1.5 active:opacity-60"
+        >
+          <Text className="font-mono text-[11px] uppercase tracking-[2px] text-muted-foreground">
+            {currentLang === 'es' ? 'EN' : 'ES'}
+          </Text>
+        </Pressable>
       </View>
 
-      <Kicker tone="lime" className="mb-2">{t('onboarding.welcomeKicker')}</Kicker>
-      <Text className="font-bebas text-[42px] leading-[42px] tracking-wide text-foreground">
-        {firstName ? t('onboarding.welcomeMsg', { name: firstName }) : t('onboarding.welcomeDefault')}
-      </Text>
-      <Text className="mt-3 text-sm leading-5 text-muted-foreground">{t('onboarding.welcomeHeadline')}</Text>
+      <Image
+        source={require('../../../assets/images/splash-icon.png')}
+        style={{ width: 160, height: 160, alignSelf: 'center', marginTop: -48, marginBottom: -20 }}
+        contentFit="contain"
+      />
+
+      <Kicker tone="lime" className="mb-2">
+        {firstName ? t('onboarding.welcomeHello', { name: firstName }) : t('onboarding.welcomeHelloDefault')}
+      </Kicker>
+      <Text className="font-bebas text-5xl leading-[50px] tracking-wide text-foreground">{t('onboarding.welcomeTitle')}</Text>
+      <Text className="mt-2.5 text-sm leading-5 text-muted-foreground">{t('onboarding.welcomeLead')}</Text>
 
       <View className="mt-5">
-        {steps.map((label, i) => (
-          <View key={label} className="flex-row items-center gap-4 py-2.5">
-            <View className="size-8 items-center justify-center rounded-full border border-lime/40 bg-lime/10">
-              <Text className="font-mono text-xs text-lime">{i + 1}</Text>
+        {steps.map((s, i) => (
+          <View key={s.title} className="flex-row items-center gap-[18px] border-t border-border py-2.5">
+            <Text className="w-5 font-bebas text-[28px] leading-[30px] text-lime">{i + 1}</Text>
+            <View className="flex-1">
+              <Text className="font-sans-medium text-[15px] text-foreground">{s.title}</Text>
+              <Text className="mt-0.5 text-xs text-muted-foreground">{s.desc}</Text>
             </View>
-            <Text className="text-sm font-sans-medium text-foreground">{label}</Text>
           </View>
         ))}
       </View>
 
       {/* Una sola pregunta, opcional, antes del CTA: aquí todavía la contesta
           casi todo el mundo; al final del onboarding llega menos de la mitad. */}
-      <View className="mt-5">
-        <View className="mb-2.5 flex-row items-baseline justify-between">
-          <Text className="text-sm font-sans-medium text-foreground">{t('onboarding.discoveryTitle')}</Text>
-          <Text className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
-            {t('onboarding.discoveryOptional')}
-          </Text>
-        </View>
+      <View className="border-t border-border pt-3.5">
+        <Kicker className="mb-2.5">
+          {t('onboarding.discoveryTitle')} · {t('onboarding.discoveryOptional')}
+        </Kicker>
         <View className="flex-row flex-wrap gap-2">
           {DISCOVERY_SOURCES.map((option) => {
             const active = discoverySource === option.id
@@ -80,15 +95,14 @@ export function StepWelcome({
                 accessibilityRole="button"
                 accessibilityState={{ selected: active }}
                 onPress={() => { haptics.selection(); onDiscoverySourceChange(active ? null : option.id) }}
+                hitSlop={4}
                 className={cn(
-                  'flex-row items-center gap-1.5 rounded-full border px-3.5 py-2 active:opacity-70',
+                  'min-h-9 flex-row items-center gap-1.5 rounded-full border px-3 active:opacity-70',
                   active ? 'border-lime bg-lime/10' : 'border-border',
                 )}
               >
-                <Icon size={13} color={active ? 'hsl(74 90% 57%)' : 'rgba(255,255,255,0.55)'} />
-                <Text className={cn('text-xs', active ? 'text-foreground' : 'text-muted-foreground')}>
-                  {t(option.labelKey)}
-                </Text>
+                <Icon size={13} color={active ? LIME : COLORS.mutedIcon} />
+                <Text className={cn('text-xs', active ? 'text-lime' : 'text-muted-foreground')}>{t(option.labelKey)}</Text>
               </Pressable>
             )
           })}

@@ -14,7 +14,7 @@
  * markOnboardingDone immediately and go to tabs.
  */
 import { useEffect, useRef, useState } from 'react'
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native'
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { useRouter } from 'expo-router'
 import Animated, { FadeInRight } from 'react-native-reanimated'
@@ -69,8 +69,7 @@ const EMPTY_TRAINING: TrainingValues = {
 
 export function OnboardingFlow() {
   const router = useRouter()
-  const { t, i18n } = useTranslation()
-  const currentLang = i18n.language.startsWith('en') ? 'en' : 'es'
+  const { t } = useTranslation()
   const user = useAuthUser()
   const userId = user?.id
   const displayName: string =
@@ -141,6 +140,12 @@ export function OnboardingFlow() {
   const reminderStep = needsProfile ? 5 : 2
   const personalizingStep = needsProfile ? 6 : 3
   const totalSteps = needsProfile ? 7 : 4
+
+  // Solo cuentan las pantallas que preguntan algo.
+  const questionSteps = needsProfile
+    ? [profileStep, essentialsStep, healthStep, programStep, reminderStep]
+    : [programStep, reminderStep]
+  const questionNumber = questionSteps.indexOf(step) + 1
 
   const stepNameFor = (s: number): string => {
     if (s === 0) return 'welcome'
@@ -364,44 +369,17 @@ export function OnboardingFlow() {
       className="flex-1"
     >
       <ScrollView
-        contentContainerClassName="flex-grow p-6"
+        contentContainerClassName="flex-grow px-6 pb-4 pt-4"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <OnboardingProgress
-          step={step}
-          totalSteps={totalSteps}
-          onBack={backTarget === null ? null : () => goToStep(backTarget)}
-          right={(
-            /* Selector de idioma: visible durante todo el onboarding */
-            <View className="flex-row gap-2">
-              {([['es', 'ES'], ['en', 'EN']] as const).map(([code, label]) => (
-                <Pressable
-                  key={code}
-                  onPress={() => {
-                    haptics.light()
-                    i18n.changeLanguage(code)
-                  }}
-                  className={
-                    currentLang === code
-                      ? 'h-8 items-center justify-center rounded-md border border-lime/40 bg-lime/10 px-3'
-                      : 'h-8 items-center justify-center rounded-md border border-border px-3'
-                  }
-                >
-                  <Text
-                    className={
-                      currentLang === code
-                        ? 'font-mono text-[11px] tracking-wide text-lime'
-                        : 'font-mono text-[11px] tracking-wide text-muted-foreground'
-                    }
-                  >
-                    {label}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          )}
-        />
+        {questionNumber > 0 ? (
+          <OnboardingProgress
+            current={questionNumber}
+            total={questionSteps.length}
+            onBack={backTarget === null ? null : () => goToStep(backTarget)}
+          />
+        ) : null}
 
         {saveError ? (
           <View className="mb-3 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2">

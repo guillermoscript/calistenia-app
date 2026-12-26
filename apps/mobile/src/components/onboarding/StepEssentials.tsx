@@ -6,6 +6,10 @@ import {
 import { Text } from '@/components/ui/text'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
+import { Kicker } from '@/components/ui/kicker'
+import { COLORS } from '@/lib/theme'
+import { LIME } from '@/components/training/constants'
+import { RadioDot, Segmented } from './Choice'
 import type { PrimaryGoal } from '@calistenia/core/types/onboarding'
 import { StepHeader } from './StepHeader'
 import { StepFooter } from './StepFooter'
@@ -46,75 +50,37 @@ export function StepEssentials({
   ]
 
   return (
-    <View>
+    <View className="flex-1">
       <StepHeader title={t('onboarding.essentialsTitle')} description={t('onboarding.essentialsDesc')} />
 
-      <View className="gap-6">
-        <View className="gap-2">
-          <Text className="font-mono text-[10px] uppercase tracking-[2px] text-muted-foreground">
-            {t('onboarding.primaryGoal')}
-          </Text>
-          <View className="flex-row flex-wrap gap-2">
-            {PRIMARY_GOALS.map(({ value, label, desc, Icon }) => {
-              const active = primaryGoal === value
-              return (
-                <Pressable
-                  key={value}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: active }}
-                  onPress={() => { haptics.selection(); onPrimaryGoalChange(value) }}
-                  className={cn(
-                    'min-w-[47%] flex-1 gap-1.5 rounded-md border p-3',
-                    active ? 'border-lime bg-lime/10' : 'border-border active:bg-lime/10',
-                  )}
-                >
-                  <Icon size={20} color="currentColor" className={active ? 'text-lime' : 'text-muted-foreground'} />
-                  <Text className={cn('text-sm font-sans-medium', active ? 'text-lime' : 'text-foreground')}>{label}</Text>
-                  <Text className="text-xs leading-4 text-muted-foreground">{desc}</Text>
-                </Pressable>
-              )
-            })}
-          </View>
-        </View>
+      <View className="-mt-2">
+        {PRIMARY_GOALS.map(({ value, label, desc, Icon }) => {
+          const active = primaryGoal === value
+          return (
+            <Pressable
+              key={value}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              onPress={() => { haptics.selection(); onPrimaryGoalChange(value) }}
+              className="flex-row items-center gap-4 border-t border-border py-3 active:bg-lime/10"
+            >
+              <Icon size={22} color={active ? LIME : COLORS.mutedIcon} />
+              <View className="flex-1">
+                <Text className={cn('font-sans-medium text-[15px]', active ? 'text-lime' : 'text-foreground')}>{label}</Text>
+                <Text className="mt-0.5 text-xs text-muted-foreground">{desc}</Text>
+              </View>
+              <RadioDot active={active} />
+            </Pressable>
+          )
+        })}
+      </View>
 
-        <View className="gap-2">
-          <View className="flex-row items-baseline justify-between gap-3">
-            <Text className="font-mono text-[10px] uppercase tracking-[2px] text-muted-foreground">
-              {t('onboarding.level')}
-            </Text>
-            <Text className="shrink text-right text-[11px] text-muted-foreground">
-              {t('onboarding.essentialsLevelWhy')}
-            </Text>
-          </View>
-          <View className="gap-2">
-            {LEVELS.map((l) => {
-              const active = level === l.value
-              return (
-                <Pressable
-                  key={l.value}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: active }}
-                  onPress={() => { haptics.selection(); onLevelChange(l.value) }}
-                  className={cn(
-                    'flex-row items-center gap-3 rounded-md border px-3.5 py-3',
-                    active ? 'border-lime bg-lime/10' : 'border-border active:bg-lime/10',
-                  )}
-                >
-                  <View
-                    className={cn(
-                      'size-4 shrink-0 rounded-full border-2',
-                      active ? 'border-lime bg-lime' : 'border-muted-foreground/40',
-                    )}
-                  />
-                  <View className="flex-1">
-                    <Text className={cn('text-sm font-sans-medium', active ? 'text-lime' : 'text-foreground')}>{l.label}</Text>
-                    <Text className="text-xs text-muted-foreground">{l.desc}</Text>
-                  </View>
-                </Pressable>
-              )
-            })}
-          </View>
-        </View>
+      <View className="gap-2.5 border-t border-border pt-3.5">
+        <Kicker>{t('onboarding.yourLevel')}</Kicker>
+        <Segmented options={LEVELS} value={level} onChange={onLevelChange} />
+        <Text className="text-xs text-muted-foreground">
+          {LEVELS.find((l) => l.value === level)?.desc} {t('onboarding.essentialsLevelWhy')}
+        </Text>
       </View>
 
       <StepFooter onContinue={onContinue} saving={saving} disabled={!primaryGoal} onSkip={onSkip} />

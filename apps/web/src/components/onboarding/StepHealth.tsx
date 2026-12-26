@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { Check } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { StepHeader } from './StepHeader'
 import { StepFooter } from './StepFooter'
+import { KICKER } from './Choice'
 
 import { CONDITION_IDS, INJURY_IDS, type ConditionId, type InjuryId, type HealthValues } from '@calistenia/core/types/onboarding'
 
@@ -24,7 +24,7 @@ function Chip({ active, label, onClick }: { active: boolean; label: string; onCl
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'rounded-full border px-3.5 py-2 text-sm transition-colors',
+        'min-h-11 rounded-full border px-4 text-[13px] transition-colors',
         active
           ? 'border-lime bg-lime/10 text-lime'
           : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground'
@@ -59,43 +59,38 @@ export function StepHealth({ values, onChange, saving, onContinue, onSkipAsNone 
     onChange({ ...values, injuries: next })
   }
 
+  // Sin nada marcado, el propio CTA dice que se sigue «sin nada»: un solo botón.
+  const nothing = values.medical_conditions.length === 0 && values.injuries.length === 0
+
   return (
-    <div className="animate-[fadeUp_0.5s_ease]">
+    <div className="flex flex-1 animate-[fadeUp_0.5s_ease] flex-col">
       <StepHeader title={t('onboarding.healthTitle')} description={t('onboarding.healthDesc')} />
 
-      {/* Atajo destacado: la mayoría no tiene nada que declarar y sigue. */}
-      <button
-        type="button"
-        onClick={onSkipAsNone}
-        disabled={saving}
-        className="mb-7 flex h-14 w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/5 text-sm font-medium text-emerald-400 transition-colors hover:bg-emerald-500/10 disabled:opacity-50"
-      >
-        <Check className="size-4" aria-hidden /> {t('onboarding.noIssuesLabel')}
-      </button>
+      <section aria-labelledby="ob-conditions">
+        <h2 id="ob-conditions" className={cn(KICKER, 'mb-3')}>{t('onboarding.medicalConditions')}</h2>
+        <div className="flex flex-wrap gap-2">
+          {CONDITION_IDS.map(id => (
+            <Chip key={id} active={values.medical_conditions.includes(id)} label={t(`onboarding.conditions.${id}`)} onClick={() => toggleCondition(id)} />
+          ))}
+        </div>
+      </section>
 
-      <div className="flex flex-col gap-6">
-        <section aria-labelledby="ob-conditions">
-          <h2 id="ob-conditions" className="mb-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('onboarding.medicalConditions')}</h2>
-          <div className="flex flex-wrap gap-2">
-            {CONDITION_IDS.map(id => (
-              <Chip key={id} active={values.medical_conditions.includes(id)} label={t(`onboarding.conditions.${id}`)} onClick={() => toggleCondition(id)} />
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="ob-injuries">
-          <h2 id="ob-injuries" className="mb-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('onboarding.injuriesLabel')}</h2>
-          <div className="flex flex-wrap gap-2">
-            {INJURY_IDS.map(id => (
-              <Chip key={id} active={values.injuries.includes(id)} label={t(`onboarding.injuries.${id}`)} onClick={() => toggleInjury(id)} />
-            ))}
-          </div>
-        </section>
-      </div>
+      <section aria-labelledby="ob-injuries" className="mt-6 border-t border-border pt-5">
+        <h2 id="ob-injuries" className={cn(KICKER, 'mb-3')}>{t('onboarding.injuriesLabel')}</h2>
+        <div className="flex flex-wrap gap-2">
+          {INJURY_IDS.map(id => (
+            <Chip key={id} active={values.injuries.includes(id)} label={t(`onboarding.injuries.${id}`)} onClick={() => toggleInjury(id)} />
+          ))}
+        </div>
+      </section>
 
       <p className="mt-6 text-[11px] leading-snug text-muted-foreground">{t('onboarding.healthDisclaimer')}</p>
 
-      <StepFooter onContinue={onContinue} saving={saving} />
+      <StepFooter
+        onContinue={nothing ? onSkipAsNone : onContinue}
+        saving={saving}
+        continueLabel={nothing ? t('onboarding.noneContinue') : undefined}
+      />
     </div>
   )
 }

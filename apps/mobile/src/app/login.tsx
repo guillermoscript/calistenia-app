@@ -24,6 +24,7 @@ import {
 
 import { Sentry } from '@/lib/instrument'
 import { haptics } from '@/lib/haptics'
+import { COLORS } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -46,7 +47,7 @@ function Field({
   return (
     <View className="gap-1.5">
       <View className="flex-row items-baseline justify-between">
-        <Text className="font-mono text-[10px] uppercase tracking-[2px] text-muted-foreground">{label}</Text>
+        <Kicker className={cn(error && 'text-destructive')}>{label}</Kicker>
         {trailing}
       </View>
       {children}
@@ -192,9 +193,13 @@ export default function LoginScreen() {
   const strengthLabel =
     strength === 3 ? t('auth.strength.strong') : strength === 2 ? t('auth.strength.good') : t('auth.strength.weak')
   const busy = isLoading || googleLoading || resetState === 'sending'
-  const inputCls = (f: FieldName) => cn('h-12 rounded-md', shown(f) && 'border-destructive')
+  // Campos de una sola línea inferior: la estructura la dan las reglas, no las cajas.
+  const inputCls = (f: FieldName) => cn(
+    'h-11 rounded-none border-0 border-b bg-transparent px-0 shadow-none dark:bg-transparent',
+    shown(f) ? 'border-destructive' : 'border-border',
+  )
 
-  const title = mode === 'reset' ? t('auth.resetTitle') : mode === 'signup' ? t('auth.signupTitle') : t('auth.loginTitle')
+  const title = mode === 'reset' ? t('auth.resetTitle') : mode === 'signup' ? t('auth.signupHeadline') : t('auth.loginTitle')
   const lead = mode === 'reset' ? t('auth.resetLead') : mode === 'signup' ? t('auth.signupLead') : t('auth.loginLead')
   const submitLabel =
     mode === 'login' ? t('auth.login') : mode === 'signup' ? t('auth.createAccount') : t('auth.resetSend')
@@ -205,20 +210,20 @@ export default function LoginScreen() {
   return (
     <SafeAreaView className="bg-background flex-1">
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="flex-1">
-        <ScrollView contentContainerClassName="flex-grow justify-center px-6 py-8" keyboardShouldPersistTaps="handled">
-          <Animated.View entering={FadeInDown.duration(450)}>
-            <View className="mb-6 flex-row items-center justify-center gap-2.5">
+        <ScrollView contentContainerClassName="flex-grow px-6 pb-5 pt-4" keyboardShouldPersistTaps="handled">
+          <Animated.View entering={FadeInDown.duration(450)} className="flex-1">
+            <View className="h-11 flex-row items-center gap-2">
               <Image
                 source={require('../../assets/images/splash-icon.png')}
-                style={{ width: 32, height: 32 }}
+                style={{ width: 52, height: 52, marginLeft: -10 }}
                 contentFit="contain"
               />
-              <Text className="font-bebas text-2xl tracking-[4px] text-foreground">CALISTENIA</Text>
+              <Text className="font-bebas text-[22px] tracking-[3px] text-foreground">CALISTENIA</Text>
             </View>
 
-            <View className="mb-6 items-center">
-              <Text className="font-bebas text-[40px] leading-[40px] tracking-wide text-foreground">{title}</Text>
-              <Text className="mt-2 text-center text-sm text-muted-foreground">{lead}</Text>
+            <View className="mb-6 mt-7">
+              <Text className="font-bebas text-[54px] leading-[56px] tracking-wide text-foreground">{title}</Text>
+              <Text className="mt-2.5 text-sm leading-5 text-muted-foreground">{lead}</Text>
             </View>
 
             {error ? (
@@ -232,17 +237,17 @@ export default function LoginScreen() {
                 <Pressable
                   onPress={handleGoogleLogin}
                   disabled={busy}
-                  className="h-12 w-full flex-row items-center justify-center gap-3 rounded-md border border-zinc-200 bg-white active:opacity-80 disabled:opacity-50"
+                  className="h-[52px] w-full flex-row items-center justify-center gap-3 rounded-[14px] border border-border active:bg-lime/10 disabled:opacity-50"
                 >
                   <GoogleIcon size={18} />
-                  <Text className="text-sm text-zinc-900">
+                  <Text className="font-sans-medium text-[15px] text-foreground">
                     {googleLoading ? t('auth.connecting') : t('auth.continueWithGoogle')}
                   </Text>
                 </Pressable>
 
                 <View className="my-5 flex-row items-center gap-3">
                   <View className="bg-border h-px flex-1" />
-                  <Kicker>{t('common.or')}</Kicker>
+                  <Kicker>{t('auth.orEmail')}</Kicker>
                   <View className="bg-border h-px flex-1" />
                 </View>
               </>
@@ -326,8 +331,8 @@ export default function LoginScreen() {
                         className="absolute right-0 h-12 w-12 items-center justify-center"
                       >
                         {showPassword
-                          ? <EyeOff size={18} color="currentColor" className="text-muted-foreground" />
-                          : <Eye size={18} color="currentColor" className="text-muted-foreground" />}
+                          ? <EyeOff size={18} color={COLORS.mutedIcon} />
+                          : <Eye size={18} color={COLORS.mutedIcon} />}
                       </Pressable>
                     </View>
                     {mode === 'signup' && password.length > 0 ? (
@@ -341,41 +346,32 @@ export default function LoginScreen() {
                 ) : null}
 
                 <Button
-                  className="mt-1 h-12 bg-lime active:bg-lime/90"
+                  className="mt-3 h-14 rounded-[14px] bg-lime active:bg-lime/90"
                   onPress={mode === 'reset' ? handleReset : handleEmailSubmit}
                   disabled={busy}
                 >
-                  <Text className="font-bebas text-xl tracking-wide text-lime-foreground">
+                  <Text className="font-bebas text-[22px] uppercase tracking-wider text-lime-foreground">
                     {busy ? t('common.loading') : submitLabel}
                   </Text>
                 </Button>
               </View>
             )}
 
+            <View className="mt-auto pt-4">
             {mode === 'signup' ? (
-              <>
-                <Text className="mt-4 text-center text-[11px] leading-4 text-muted-foreground">
-                  {t('auth.consentPrefix')}{' '}
-                  <Text className="text-[11px] text-foreground/80 underline" onPress={() => openLegal('terms')}>
-                    {t('auth.terms')}
-                  </Text>{' '}
-                  {t('common.and')}{' '}
-                  <Text className="text-[11px] text-foreground/80 underline" onPress={() => openLegal('privacy')}>
-                    {t('auth.privacy')}
-                  </Text>.
-                </Text>
-                <View className="mt-5 gap-1.5 border-t border-border pt-4">
-                  {(['auth.perk1', 'auth.perk2', 'auth.perk3'] as const).map((key) => (
-                    <View key={key} className="flex-row items-center gap-2.5">
-                      <Check size={14} color="currentColor" className="text-lime" />
-                      <Text className="text-xs text-muted-foreground">{t(key)}</Text>
-                    </View>
-                  ))}
-                </View>
-              </>
+              <Text className="mb-3.5 text-center text-[11px] leading-4 text-muted-foreground">
+                {t('auth.consentPrefix')}{' '}
+                <Text className="text-[11px] text-foreground/80 underline" onPress={() => openLegal('terms')}>
+                  {t('auth.terms')}
+                </Text>{' '}
+                {t('common.and')}{' '}
+                <Text className="text-[11px] text-foreground/80 underline" onPress={() => openLegal('privacy')}>
+                  {t('auth.privacy')}
+                </Text>.
+              </Text>
             ) : null}
 
-            <View className="mt-6 flex-row flex-wrap justify-center gap-1">
+            <View className="flex-row flex-wrap justify-center gap-1">
               {mode === 'login' ? (
                 <>
                   <Text className="text-sm text-muted-foreground">{t('auth.noAccount')}</Text>
@@ -397,6 +393,7 @@ export default function LoginScreen() {
                   {t('auth.backToLogin')}
                 </Text>
               ) : null}
+            </View>
             </View>
           </Animated.View>
         </ScrollView>

@@ -45,7 +45,6 @@
   "common.daysAgo": "Hace {{count}} días",
   "common.week": "Semana",
   "common.month": "Mes",
-
   "nav.dashboard": "Dashboard",
   "nav.workout": "Entrenar",
   "nav.nutrition": "Nutrición",
@@ -110,12 +109,10 @@
   "breadcrumb.sharedProgram": "Programa Compartido",
   "breadcrumb.routine": "Rutina",
   "breadcrumb.logWorkout": "Registrar Entreno",
-
   "meal.desayuno": "Desayuno",
   "meal.almuerzo": "Almuerzo",
   "meal.cena": "Cena",
   "meal.snack": "Snack",
-
   "equipment.ninguno": "Sin equipo",
   "equipment.barra_dominadas": "Barra de dominadas",
   "equipment.paralelas": "Paralelas",
@@ -139,7 +136,6 @@
   "equipment.cuerda": "Cuerda",
   "equipment.rodillo": "Rodillo de espuma",
   "equipment.otro": "Otro",
-
   "muscleGroup.pecho": "Pecho",
   "muscleGroup.hombros": "Hombros",
   "muscleGroup.triceps": "Tríceps",
@@ -155,7 +151,6 @@
   "muscleGroup.cadera": "Cadera",
   "muscleGroup.cuello": "Cuello",
   "muscleGroup.cardio": "Cardio",
-
   "exerciseLibrary.showMore": "Mostrar más ({{count}})",
   "exerciseDetail.variants": "Variantes",
   "exerciseDetail.variantsEasier": "Más fáciles",
@@ -163,15 +158,12 @@
   "exerciseDetail.variantsHarder": "Más difíciles",
   "exerciseDetail.related": "Relacionados",
   "exerciseDetail.createChallenge": "CREAR RETO",
-
   "difficulty.beginner": "Principiante",
   "difficulty.intermediate": "Intermedio",
   "difficulty.advanced": "Avanzado",
-
   "cardio.running": "Carrera",
   "cardio.walking": "Caminata",
   "cardio.cycling": "Ciclismo",
-
   "foodCategory.proteinas": "Proteínas",
   "foodCategory.carbohidratos": "Carbohidratos",
   "foodCategory.frutas": "Frutas",
@@ -182,12 +174,10 @@
   "foodCategory.bebidas": "Bebidas",
   "foodCategory.procesados": "Procesados",
   "foodCategory.otros": "Otros",
-
   "phase.1": "Base & Activación",
   "phase.2": "Fuerza Fundamental",
   "phase.3": "Intensidad & Skills",
   "phase.4": "Peak & Consolidación",
-
   "day.lun": "Lunes",
   "day.mar": "Martes",
   "day.mie": "Miércoles",
@@ -195,7 +185,6 @@
   "day.vie": "Viernes",
   "day.sab": "Sábado",
   "day.dom": "Domingo",
-
   "day.inSentence.lun": "lunes",
   "day.inSentence.mar": "martes",
   "day.inSentence.mie": "miércoles",
@@ -203,7 +192,6 @@
   "day.inSentence.vie": "viernes",
   "day.inSentence.sab": "sábado",
   "day.inSentence.dom": "domingo",
-
   "dayFocus.lun": "Empuje + Core",
   "dayFocus.mar": "Tirón + Movilidad",
   "dayFocus.mie": "Lumbar + Stretching",
@@ -211,7 +199,6 @@
   "dayFocus.vie": "Full Body + Core",
   "dayFocus.sab": "Caminata activa",
   "dayFocus.dom": "Descanso total",
-
   "reminder.meal.desayuno": "Hora del desayuno",
   "reminder.meal.almuerzo": "Hora del almuerzo",
   "reminder.meal.cena": "Hora de cenar",
@@ -221,7 +208,6 @@
   "reminder.workout.body": "Tu entrenamiento te espera. No pierdas la racha!",
   "reminder.pause.title": "Pausa Activa",
   "reminder.pause.body": "Levántate, estira y muévete — tu cuerpo lo agradece",
-
   "reminders.permissionNeeded": "Necesitas permitir notificaciones para recibir recordatorios.",
   "reminders.pushNotAvailable": "Las notificaciones funcionarán mientras la app esté abierta. Para alertas con la app cerrada, instala la app desde el menú del navegador.",
   "reminders.updateError": "No se pudo actualizar. Intenta de nuevo.",
@@ -229,20 +215,16 @@
   "reminders.saveError": "No se pudo guardar. Intenta de nuevo.",
   "reminders.saveErrorOffline": "Sin conexión: el recordatorio no se guardó. Los recordatorios se envían desde el servidor, así que necesitan guardarse online.",
   "reminders.saveErrorAuth": "Inicia sesión para guardar recordatorios.",
-
   "referrals.shareTitle": "Entrena conmigo en Calistenia App",
   "referrals.shareText": "Te invito a entrenar juntos. Usa mi link para registrarte:",
   "referrals.copyLink": "Copiar link",
   "reminder.meal.body": "No te saltes esta comida — tu cuerpo lo necesita",
-
   "toast.newVersion": "Nueva versión disponible",
   "toast.newVersionDesc": "Actualiza para obtener las últimas mejoras.",
   "toast.update": "Actualizar",
-
   "priority.high": "Alta",
   "priority.med": "Media",
   "priority.low": "Baja",
-
   "dayType.push": "Empuje",
   "dayType.pull": "Tirón",
   "dayType.lumbar": "Lumbar",
@@ -253,7 +235,6 @@
   "dayType.yoga": "Yoga",
   "dayType.rest": "Descanso",
   "dayType.circuit": "Circuito / HIIT",
-
   "auth.tagline": "Entrena con propósito",
   "auth.loginSubtitle": "Inicia sesión para continuar",
   "auth.signupSubtitle": "Crea tu cuenta",
@@ -270,7 +251,6 @@
   "auth.loginLink": "Inicia sesión",
   "auth.privacy": "Privacidad",
   "auth.terms": "Condiciones",
-
   "profile.accountLabel": "Cuenta",
   "profile.title": "PERFIL",
   "profile.changePhoto": "Toca para cambiar foto",
@@ -374,7 +354,6 @@
   "discover.category.community": "Comunidad",
   "discover.category.extras": "Extras",
   "profile.whatsappShare": "💪 Sígueme en Calistenia App y entrenemos juntos!",
-
   "landing.enter": "Comenzar",
   "landing.tagline": "Entrena con propósito",
   "landing.heroTitle1": "Empieza desde cero.",
@@ -519,7 +498,6 @@
   "landing.beyondStat4": "Día 18 de 30",
   "landing.beyondStat5": "completó Día 12 · Fase 2",
   "landing.beyondStat6": "Sin señal · Sesión guardada",
-
   "dashboard.greeting.morning": "Buenos días",
   "dashboard.greeting.afternoon": "Buenas tardes",
   "dashboard.greeting.evening": "Buenas noches",
@@ -618,7 +596,6 @@
   "dashboard.goal.lsit": "L-sit",
   "dashboard.goal.pistol": "Pistol Squat",
   "dashboard.goal.handstand": "Handstand libre",
-
   "workout.phase": "Fase",
   "workout.trainingDay": "Día de Entrenamiento",
   "workout.selectDayHint": "Selecciona cualquier día para entrenar. No importa el día real — elige el tipo de entrenamiento que quieras. Punto verde = hoy.",
@@ -641,9 +618,7 @@
   "workout.trainAnyway": "Entrenar de todas formas → {{day}}",
   "workout.chooseWorkout": "Elige tu entrenamiento",
   "workout.chooseWorkoutHint": "Selecciona un día de la semana para ver los ejercicios",
-
   "weekPlan.title": "SEMANA DE ENTRENAMIENTO — F{{phase}}",
-
   "exercise.priorityHigh": "PRIORITARIO",
   "exercise.priorityMed": "IMPORTANTE",
   "exercise.priorityLow": "COMPLEMENTARIO",
@@ -679,11 +654,9 @@
   "exercise.musclesWorked": "Músculos trabajados",
   "exercise.repsAriaLabel": "Repeticiones",
   "exercise.sequenceLabel": "secuencia",
-
   "water.today": "Agua Hoy",
   "water.hydration": "Hidratacion",
   "water.goalReached": "META ALCANZADA",
-
   "sleep.title": "Sueño",
   "sleep.howDidYouSleep": "¿Cómo dormiste?",
   "sleep.tapToRegister": "Toca para registrar",
@@ -692,7 +665,6 @@
   "sleep.quality.3": "Regular",
   "sleep.quality.4": "Bien",
   "sleep.quality.5": "Excelente",
-
   "nutrition.title": "NUTRICIÓN",
   "nutrition.kcalLeft": "kcal quedan",
   "nutrition.kcalOver": "kcal de más",
@@ -757,7 +729,6 @@
   "nutrition.photoOf": "Foto de {{meal}}",
   "nutrition.photo": "Foto {{number}}",
   "nutrition.consumedOf": "{{consumed}} de {{target}} calorías consumidas",
-
   "nutrition.phaseChange": "Entraste a Fase {{phase}} de entrenamiento",
   "nutrition.phaseChangeDesc": "Tu nivel de actividad puede haber cambiado. ¿Quieres recalcular tus macros?",
   "nutrition.ignore": "Ignorar",
@@ -765,7 +736,6 @@
   "nutrition.missedGoalsTitle": "Llevas días sin alcanzar tu meta",
   "nutrition.missedGoalsDesc": "Tu ingesta estuvo por debajo del 70%. Usa el Plan del día o revisa tus metas.",
   "nutrition.suggestionsAndHistory": "Sugerencias e historial",
-
   "nutrition.setup.title": "OBJETIVOS NUTRICIONALES",
   "nutrition.setup.subtitle": "Configuración",
   "nutrition.setup.step": "Paso {{current}} de {{total}}",
@@ -792,7 +762,6 @@
   "nutrition.setup.previous": "ANTERIOR",
   "nutrition.setup.next": "SIGUIENTE",
   "nutrition.setup.save": "GUARDAR OBJETIVOS",
-
   "nutrition.activity.sedentary": "Sedentario",
   "nutrition.activity.sedentaryDesc": "Trabajo de oficina, poco movimiento",
   "nutrition.activity.light": "Ligero",
@@ -803,7 +772,6 @@
   "nutrition.activity.activeDesc": "5-6 entrenamientos/semana",
   "nutrition.activity.veryActive": "Muy activo",
   "nutrition.activity.veryActiveDesc": "Entrenamientos diarios intensos",
-
   "nutrition.goal.muscleGain": "Ganar Músculo",
   "nutrition.goal.muscleGainDesc": "Superávit calórico",
   "nutrition.goal.fatLoss": "Perder Grasa",
@@ -812,7 +780,6 @@
   "nutrition.goal.recompDesc": "Ganar músculo y perder grasa",
   "nutrition.goal.maintain": "Mantener",
   "nutrition.goal.maintainDesc": "Mantener peso actual",
-
   "nutrition.changeGoal.cta": "Cambiar objetivo",
   "nutrition.changeGoal.title": "Tu objetivo",
   "nutrition.changeGoal.pickPrompt": "Elige tu nuevo objetivo",
@@ -820,7 +787,6 @@
   "nutrition.changeGoal.current": "Actual",
   "nutrition.changeGoal.apply": "Aplicar",
   "nutrition.changeGoal.adjust": "Ajustar",
-
   "nutrition.suggestions": "Sugerencias",
   "nutrition.suggestions.excess": "Exceso detectado",
   "nutrition.suggestions.excessDesc": "Te pasaste en: {{items}}. Ajusta tu próxima comida para compensar.",
@@ -834,7 +800,6 @@
   "nutrition.suggestions.overProtein": "proteína",
   "nutrition.suggestions.overCarbs": "carbos",
   "nutrition.suggestions.overFat": "grasa",
-
   "nutrition.weeklyChart.title": "HISTORIAL SEMANAL",
   "nutrition.weeklyChart.weekLabel": "Semana",
   "nutrition.weeklyChart.daysOnGoal": "días en meta",
@@ -845,7 +810,6 @@
   "nutrition.weeklyChart.caption": "Historial nutricional semanal",
   "nutrition.weeklyChart.goal": "Meta",
   "nutrition.weeklyChart.over": "Excedido",
-
   "nutrition.dailyPlan.title": "PLAN DEL DÍA",
   "nutrition.dailyPlan.aiLabel": "IA",
   "nutrition.dailyPlan.generating": "GENERANDO",
@@ -863,7 +827,6 @@
   "nutrition.dailyPlan.logged": "Registrado",
   "nutrition.dailyPlan.log": "Registrar",
   "nutrition.dailyPlan.noSuggestions": "No se generaron sugerencias. Inténtalo de nuevo.",
-
   "nutrition.summary.title": "Resumen del dia",
   "nutrition.summary.share": "COMPARTIR RESUMEN",
   "nutrition.summary.sectionLabel": "N U T R I C I O N   D E L   D I A",
@@ -872,7 +835,6 @@
   "nutrition.summary.moreMeals": "+{{count}} más",
   "nutrition.summary.variantSummary": "RESUMEN",
   "nutrition.summary.variantMeals": "CON COMIDAS",
-
   "nutrition.logger.title": "Registrar Comida",
   "nutrition.logger.subtitle": "Toma una foto de tu comida para analizar los macros",
   "nutrition.logger.suggestion": "Sugerencia",
@@ -932,7 +894,6 @@
   "nutrition.logger.photos": "fotos",
   "nutrition.logger.dontWait": "No esperar — avisame cuando termine",
   "nutrition.logger.cancel": "Cancelar",
-
   "nutrition.edit.title": "EDITAR COMIDA",
   "nutrition.edit.foodNamePlaceholder": "Nombre del alimento",
   "nutrition.edit.addFood": "+ AGREGAR ALIMENTO",
@@ -940,11 +901,9 @@
   "nutrition.edit.saveError": "Error al guardar cambios",
   "nutrition.edit.saving": "GUARDANDO...",
   "nutrition.edit.saveChanges": "GUARDAR CAMBIOS",
-
   "nutrition.progress.configureGoals": "Configura tus metas para ver el progreso",
   "nutrition.progress.dayProgress": "Progreso del día",
   "nutrition.progress.includesThisMeal": "(incluye esta comida)",
-
   "nutrition.dailyScore": "Score del día",
   "nutrition.dailyScoreHint": "Promedio ponderado de tus comidas",
   "nutrition.scoreCriteriaTitle": "Cómo se calcula el score",
@@ -958,12 +917,10 @@
   "nutrition.criteriaD.example": "Baja calidad nutricional o mal horario. Ej: pizza congelada a las 11pm",
   "nutrition.criteriaE.label": "Malo",
   "nutrition.criteriaE.example": "Comida chatarra, ultraprocesada. Ej: Doritos con refresco de cena",
-
   "water.other": "Otro",
   "water.readOnly": "Solo lectura — navega a hoy para registrar agua",
   "water.dailyGoal": "Meta diaria:",
   "water.goalLabel": "Meta: {{goal}} ml · click para cambiar",
-
   "cardio.title": "CARDIO",
   "cardio.gpsTracking": "Seguimiento GPS",
   "cardio.activityType": "Tipo de actividad",
@@ -1045,7 +1002,6 @@
   "cardio.widget.startFirst": "Empieza tu primera sesión",
   "cardio.widget.sessions": "sesiones",
   "cardio.kilometers": "KILÓMETROS",
-
   "circuit.title": "Circuitos & HIIT",
   "circuit.pageTitle": "Circuitos & HIIT",
   "circuit.presets": "Plantillas",
@@ -1106,7 +1062,6 @@
   "circuit.exercises": "ejercicios",
   "circuit.addExercisesPrompt": "Agrega ejercicios para empezar",
   "circuit.noExercisesYet": "Aún no hay ejercicios",
-
   "friends.section": "Social",
   "friends.title": "AMIGOS",
   "friends.searchPlaceholder": "Buscar amigos...",
@@ -1161,7 +1116,6 @@
   "friends.suggestedHint": "Han entrenado hace poco. Sigue a alguien para ver su actividad y comparar el ranking.",
   "friends.suggestedSessions": "{{n}} entrenos",
   "friends.suggestedStreak": "racha de {{n}}",
-
   "blocks.blockBtn": "BLOQUEAR",
   "blocks.unblockBtn": "DESBLOQUEAR",
   "blocks.blockedState": "BLOQUEADO",
@@ -1193,7 +1147,6 @@
   "blocks.menuUnblock": "Desbloquear usuario",
   "blocks.blockedNote": "No verán la actividad del otro ni pueden interactuar.",
   "blocks.menuKicker": "OPCIONES",
-
   "reports.menuReport": "Denunciar usuario",
   "reports.commentAction": "Denunciar",
   "reports.pickerKicker": "DENUNCIA",
@@ -1206,14 +1159,11 @@
   "reports.success": "Gracias por avisar. La revisaremos pronto.",
   "reports.error": "No se pudo enviar la denuncia",
   "reports.cancel": "Cancelar",
-
   "badges.unlockedKicker": "LOGRO DESBLOQUEADO",
   "badges.next": "Siguiente",
   "badges.close": "¡Vamos!",
-
   "feed.recentActivity": "Actividad reciente",
   "feed.completed": "completó",
-
   "notif.section": "Social",
   "notif.title": "NOTIFICACIONES",
   "notif.markAllRead": "Marcar todas como leídas",
@@ -1306,7 +1256,6 @@
   "notifSettings.friend_workouts": "Cuando un amigo entrena",
   "notifSettings.friend_streaks": "Rachas de tus amigos",
   "notifSettings.friend_achievements": "Logros de tus amigos",
-
   "challenges.section": "Social",
   "challenges.title": "RETOS",
   "challenges.create": "+ CREAR",
@@ -1323,7 +1272,6 @@
   "challenges.emptyBodyActive": "Elige uno de los retos de abajo y tu próximo entrenamiento ya cuenta.",
   "challenges.emptyBodyPast": "Cuando termine un reto en el que participes, se quedará aquí con su clasificación final.",
   "challenges.notFound": "Este reto ya no existe o no puedes verlo.",
-
   "featuredChallenge.kicker": "Reto destacado",
   "featuredChallenge.join": "Unirse",
   "featuredChallenge.continue": "Continuar",
@@ -1332,7 +1280,6 @@
   "featuredChallenge.daysLeft": "Quedan {{count}} días",
   "featuredChallenge.lastDay": "Termina hoy",
   "featuredChallenge.ended": "Reto terminado",
-
   "leaderboard.section": "Competencia",
   "leaderboard.title": "RANKING",
   "leaderboard.sessions": "Sesiones",
@@ -1377,7 +1324,6 @@
   "notifications.unreadCount": "{{count}} sin leer",
   "notifications.markAllShort": "Marcar todo",
   "health.emptyToday": "Sin datos todavía hoy. Pulsa «Sincronizar» después de que tu reloj suba sus datos a Health Connect.",
-
   "calendar.section": "Planificación",
   "calendar.title": "CALENDARIO",
   "calendar.todayBtn": "HOY",
@@ -1411,7 +1357,6 @@
   "calendar.running": "Correr",
   "calendar.walking": "Caminar",
   "calendar.cycling": "Ciclismo",
-
   "month.0": "Enero",
   "month.1": "Febrero",
   "month.2": "Marzo",
@@ -1424,7 +1369,6 @@
   "month.9": "Octubre",
   "month.10": "Noviembre",
   "month.11": "Diciembre",
-
   "dayShort.0": "Lun",
   "dayShort.1": "Mar",
   "dayShort.2": "Mié",
@@ -1432,7 +1376,6 @@
   "dayShort.4": "Vie",
   "dayShort.5": "Sáb",
   "dayShort.6": "Dom",
-
   "sleep.register": "Registrar sueño",
   "sleep.howSleptLastNight": "¿Cómo dormiste anoche?",
   "sleep.lastNight": "Anoche",
@@ -1451,7 +1394,6 @@
   "sleep.editEntry": "Editar registro",
   "sleep.subtitle": "Registra y analiza tus patrones de sueño",
   "sleep.loadingData": "Cargando datos de sueño...",
-
   "lumbar.section": "Protocolo Lumbar",
   "lumbar.title": "LUMBAR & POSTURA",
   "lumbar.subtitle": "Tu arma principal contra el dolor de espalda como programador. Control de jornada laboral con pausas activas automáticas.",
@@ -1466,7 +1408,6 @@
   "lumbar.next5min": "próx 5min",
   "lumbar.notificationHint": "Al iniciar se pedirá permiso de notificaciones para las pausas activas.",
   "lumbar.tutorial": "▶ TUTORIAL",
-
   "lumbar.sleep.section": "Sueno y Dolor de Espalda",
   "lumbar.sleep.lastNight": "Anoche",
   "lumbar.sleep.noEntry": "No hay registro de sueno de anoche",
@@ -1482,7 +1423,6 @@
   "lumbar.sleep.painScore": "Dolor",
   "lumbar.sleep.sleepQuality": "Sueno",
   "lumbar.sleep.goToSleep": "Ir a pagina de sueno",
-
   "admin.section": "Administración",
   "admin.title": "PANEL ADMIN",
   "admin.overview": "Resumen",
@@ -1510,7 +1450,6 @@
   "admin.unpublishConfirm": "Esto quitará el programa de la sección oficial. ¿Continuar?",
   "admin.exercisesProgram": "Ejercicios (programa)",
   "admin.exercisesCatalog": "Catálogo ejercicios",
-
   "editor.section": "Panel editor",
   "editor.title": "MIS PROGRAMAS OFICIALES",
   "editor.newProgram": "+ NUEVO PROGRAMA OFICIAL",
@@ -1521,7 +1460,6 @@
   "editor.createFirst": "CREAR TU PRIMER PROGRAMA",
   "editor.weeks": "semanas",
   "editor.edit": "EDITAR",
-
   "programs.title": "PROGRAMAS",
   "programs.available_one": "{{count}} programa disponible",
   "programs.available_other": "{{count}} programas disponibles",
@@ -1570,7 +1508,6 @@
   "programs.moreOptions": "Más opciones",
   "programs.switchSuccess": "Programa cambiado correctamente",
   "programs.switchError": "Error al cambiar de programa. Intenta de nuevo.",
-
   "programEditor.editorTitle": "EDITOR DE PROGRAMA",
   "programEditor.newProgram": "NUEVO PROGRAMA",
   "programEditor.unsaved": "SIN GUARDAR",
@@ -1685,13 +1622,11 @@
   "programs.createOwnHint": "Diseña tus fases, días y ejercicios",
   "programEditor.addPhase": "AGREGAR FASE",
   "programEditor.stepOf": "Paso {{n}} de {{total}}",
-
   "programDetail.yesterday": "ayer",
   "programDetail.daysAgo": "hace {{count}} días",
   "programDetail.weeksAgo": "hace {{count}} sem",
   "programDetail.monthsAgo_one": "hace {{count}} mes",
   "programDetail.monthsAgo_other": "hace {{count}} meses",
-
   "reminders.section": "Recordatorios",
   "reminders.title": "RECORDATORIOS",
   "reminders.mealType": "COMIDA",
@@ -1700,7 +1635,6 @@
   "reminders.newMeal": "Nuevo recordatorio de comida",
   "reminders.newWorkout": "Nuevo recordatorio de ejercicio",
   "reminders.newPause": "Nuevas pausas activas",
-
   "onboarding.saveError": "No se pudo guardar. Revisa tu conexión e intenta de nuevo.",
   "onboarding.welcomeMsg": "{{name}}, bienvenido a tu entrenamiento",
   "onboarding.welcomeDefault": "Bienvenido a tu entrenamiento",
@@ -1711,7 +1645,7 @@
   "onboarding.startBtn": "EMPEZAR",
   "onboarding.chooseProgramBtn": "ELEGIR PROGRAMA",
   "onboarding.skipAll": "Ya conozco la app, saltar",
-  "onboarding.aboutYou": "CUÉNTANOS DE TI",
+  "onboarding.aboutYou": "SOBRE TI",
   "onboarding.aboutYouDesc": "Esto nos ayuda a personalizar tu experiencia. Todo es opcional.",
   "onboarding.weight": "Peso (kg)",
   "onboarding.height": "Altura (cm)",
@@ -1719,8 +1653,8 @@
   "onboarding.sex": "Sexo",
   "onboarding.male": "Hombre",
   "onboarding.female": "Mujer",
-  "onboarding.essentialsTitle": "TU OBJETIVO",
-  "onboarding.essentialsDesc": "Lo justo para armar tu plan. El resto lo ajustas cuando quieras desde tu perfil.",
+  "onboarding.essentialsTitle": "¿PARA QUÉ ENTRENAS?",
+  "onboarding.essentialsDesc": "Elige lo que más te importa ahora.",
   "onboarding.goalsTitle": "TUS METAS",
   "onboarding.goalsDesc": "Ajustamos tus calorías y tu plan según lo que quieras lograr.",
   "onboarding.goalWeight": "Peso objetivo (kg)",
@@ -1765,8 +1699,8 @@
   "onboarding.whtrHigh": "Riesgo alto",
   "onboarding.bmiOrientative": "El IMC es orientativo: no distingue músculo de grasa.",
   "onboarding.enduranceNotice": "Aún no tenemos programas específicos de resistencia. Te recomendamos un programa general de base y puedes sumar sesiones de cardio con GPS desde la app.",
-  "onboarding.healthTitle": "SALUD",
-  "onboarding.healthDesc": "Nos ayuda a filtrar ejercicios que puedan lastimarte.",
+  "onboarding.healthTitle": "¿ALGO QUE DEBAMOS EVITAR?",
+  "onboarding.healthDesc": "Marca lo que aplique. Dejamos fuera los ejercicios que puedan lastimarte.",
   "onboarding.noIssuesLabel": "No tengo condiciones ni lesiones",
   "onboarding.medicalConditions": "Condiciones médicas",
   "onboarding.conditions.heart": "Corazón",
@@ -1887,8 +1821,8 @@
   "onboarding.saving": "GUARDANDO...",
   "onboarding.continueBtn": "CONTINUAR",
   "onboarding.skipForNow": "Omitir por ahora",
-  "onboarding.chooseProgramTitle": "ELIGE TU PROGRAMA",
-  "onboarding.chooseProgramDesc": "Un programa es tu plan semanal: tiene ejercicios para cada día y fases que suben de dificultad.",
+  "onboarding.chooseProgramTitle": "TU PROGRAMA",
+  "onboarding.chooseProgramDesc": "Elegimos uno según tu objetivo y nivel. Puedes cambiarlo cuando quieras.",
   "onboarding.recommendedHint": "Los programas <strong>RECOMENDADOS</strong> son los mejores para empezar.",
   "onboarding.pickForMe": "Elígelo por mí",
   "onboarding.recommended": "RECOMENDADO",
@@ -1918,8 +1852,8 @@
   "onboarding.dayLabel": "Día",
   "onboarding.exercises": "Ejercicios",
   "onboarding.progress": "Progreso",
-  "onboarding.reminderTitle": "¿A qué hora sueles entrenar?",
-  "onboarding.reminderSubtitle": "Te avisamos a esa hora los días que entrenas. Lo cambias cuando quieras desde Recordatorios.",
+  "onboarding.reminderTitle": "¿CUÁNDO ENTRENAS?",
+  "onboarding.reminderSubtitle": "Un aviso a esa hora, solo los días de entreno.",
   "onboarding.reminderMorning": "Mañana",
   "onboarding.reminderMidday": "Mediodía",
   "onboarding.reminderAfternoon": "Tarde",
@@ -1936,9 +1870,7 @@
   "onboarding.discoveryFriend": "Me la recomendaron",
   "onboarding.discoveryGithub": "GitHub",
   "onboarding.discoveryOther": "Otro sitio",
-
   "widgets.weeklyRanking": "Ranking semanal",
-
   "exerciseLibrary.title": "EJERCICIOS",
   "exerciseLibrary.exerciseCount": "{{count}} ejercicio",
   "exerciseLibrary.exerciseCount_other": "{{count}} ejercicios",
@@ -1965,10 +1897,6 @@
   "exerciseLibrary.category.mobility": "Movilidad",
   "exerciseLibrary.category.skills": "Skill",
   "exerciseLibrary.category.yoga": "Yoga",
-  "exerciseLibrary.category.lumbar": "Lumbar",
-  "exerciseLibrary.category.movilidad": "Movilidad",
-  "exerciseLibrary.category.skill": "Skill",
-
   "exerciseDetail.notFound": "Ejercicio no encontrado",
   "exerciseDetail.notFoundDesc": "No se encontró un ejercicio con el identificador \"{{id}}\"",
   "exerciseDetail.backToLibrary": "Volver a la biblioteca",
@@ -1981,8 +1909,6 @@
   "exerciseDetail.category.full": "Full Body",
   "exerciseDetail.category.movilidad": "Movilidad",
   "exerciseDetail.category.skill": "Skill",
-  "exerciseDetail.category.yoga": "Yoga",
-  "exerciseDetail.category.cardio": "Cardio",
   "exerciseDetail.tab.description": "Descripción",
   "exerciseDetail.tab.muscles": "Músculos",
   "exerciseDetail.tab.equipment": "Material",
@@ -1997,7 +1923,6 @@
   "exercise.priority.med": "Importante",
   "exercise.priority.low": "Complementario",
   "exercise.completedBadge": "✓ COMPLETADO",
-
   "progress.title": "PROGRESO",
   "progress.noData": "Aún no hay datos",
   "progress.noDataDesc": "Completa tu primer entrenamiento y anota las series para ver tu progreso aquí.",
@@ -2064,7 +1989,6 @@
   "progress.noChartsDataDesc": "Anota series en tus entrenamientos para ver tus gráficas.",
   "progress.goTrain": "Ir a entrenar",
   "progress.freeSession": "Sesión Libre",
-
   "freeProgress.history": "Historial",
   "freeProgress.title": "SESIONES LIBRES",
   "freeProgress.sessionCount": "{{count}} sesión",
@@ -2072,7 +1996,6 @@
   "freeProgress.noSessions": "Sin sesiones libres",
   "freeProgress.noSessionsDesc": "Cuando completes una sesión libre, aquí verás tu progreso independiente del programa.",
   "freeProgress.exercises": "Ejercicios",
-
   "session.phase": "Fase {{phase}}",
   "session.set": "Serie",
   "session.weight": "Peso",
@@ -2083,7 +2006,6 @@
   "session.notFound": "Sesión no encontrada",
   "session.noSetsRecorded": "Sesión completada sin series registradas",
   "session.timedExercises": "Ejercicios cronometrados",
-
   "logWorkout.title": "Registrar Entreno Pasado",
   "logWorkout.dateLabel": "Fecha",
   "logWorkout.typeLabel": "Tipo de sesión",
@@ -2108,7 +2030,6 @@
   "logWorkout.rpePlaceholder": "RPE (opc.)",
   "logWorkout.exercisesSection": "Ejercicios",
   "logWorkout.noExercisesHint": "Añade ejercicios para registrar tu entreno",
-
   "freeSession.freeSessionTitle": "Sesión Libre",
   "freeSession.sessionInProgress": "Sesión en curso",
   "freeSession.tapToResume": "Toca para retomar tu sesión",
@@ -2194,7 +2115,6 @@
   "freeSession.searchExercisePlaceholder": "Buscar ejercicio…",
   "freeSession.catalogAvailable": "{{count}} ejercicios disponibles",
   "freeSession.buildYourOwn": "Arma tu propio entreno",
-
   "progress.summary.freePerWeek": "Libres / semana",
   "progress.summary.sessionsPerWeek": "Sesiones / semana",
   "progress.summary.vsLastWeek": "vs semana pasada",
@@ -2203,14 +2123,12 @@
   "progress.summary.vsLastMonth": "vs mes pasado",
   "progress.summary.freeSets": "Series libres",
   "progress.summary.setsPerWeek": "Series / semana",
-
   "progress.exerciseChart.sessionCount": "{{count}} sesión",
   "progress.exerciseChart.sessionCount_other": "{{count}} sesiones",
   "progress.exerciseChart.program": "Programa",
   "progress.exerciseChart.free": "Libre",
   "progress.exerciseChart.date": "Fecha",
   "progress.exerciseChart.maxReps": "Max Reps",
-
   "progress.weight.title": "Peso Corporal",
   "progress.weight.weightKg": "Peso (kg)",
   "progress.weight.date": "Fecha",
@@ -2221,7 +2139,6 @@
   "progress.weight.trend": "Tendencia",
   "progress.weight.weightLabel": "Peso",
   "progress.weight.emptyState": "Registra tu peso para ver tu progreso",
-
   "progress.bodyMeasurements.title": "Medidas Corporales",
   "progress.bodyMeasurements.recordCount": "{{count}} registros",
   "progress.bodyMeasurements.noRecords": "Sin registros",
@@ -2249,7 +2166,6 @@
   "progress.bodyMeasurements.thighRight": "Muslo der",
   "progress.bodyMeasurements.thighRightShort": "Mu.D",
   "progress.bodyMeasurements.rowDesc": "Cinta métrica y % de grasa",
-
   "progress.bodyFat.title": "% Grasa Corporal",
   "progress.bodyFat.kicker": "Composición corporal",
   "progress.bodyFat.sinceLast": "vs anterior",
@@ -2264,7 +2180,6 @@
   "progress.bodyFat.bfFit": "En forma",
   "progress.bodyFat.bfAverage": "Promedio",
   "progress.bodyFat.bfObese": "Alto",
-
   "progress.muscleVolume.title": "Volumen Muscular",
   "progress.muscleVolume.sets": "series",
   "progress.muscleVolume.chest": "Pecho",
@@ -2275,7 +2190,6 @@
   "progress.muscleVolume.legs": "Piernas",
   "progress.muscleVolume.lumbar": "Lumbar",
   "progress.muscleVolume.other": "Otro",
-
   "progress.bodyPhotos.title": "Fotos de Progreso",
   "progress.bodyPhotos.fileTooLarge": "La foto es demasiado grande (máx. 10 MB)",
   "progress.bodyPhotos.cancel": "Cancelar",
@@ -2315,7 +2229,6 @@
   "progress.bodyPhotos.weeks": "semanas",
   "progress.bodyPhotos.sameDay": "Mismo día",
   "progress.bodyPhotos.shareError": "No se pudo compartir",
-
   "progress.phasePhotos.timelineTitle": "Tu transformación",
   "progress.phasePhotos.phase": "Fase {{phase}}",
   "progress.phasePhotos.startVsNow": "Inicio vs Ahora",
@@ -2342,17 +2255,14 @@
   "progress.phasePhotos.savedTitle": "Checkpoint guardado",
   "progress.phasePhotos.firstCheckpoint": "Primer checkpoint registrado. Vas a ver tu progreso fase a fase.",
   "progress.phasePhotos.comparisonSaved": "Tu progreso queda registrado.",
-
   "progress.photoComparator.title": "Comparar Fotos",
   "progress.photoComparator.front": "Frente",
   "progress.photoComparator.side": "Lado",
   "progress.photoComparator.back": "Espalda",
   "progress.photoComparator.before": "Antes",
   "progress.photoComparator.after": "Después",
-
   "progress.export.sessions": "Exportar sesiones",
   "progress.export.weight": "Exportar peso",
-
   "progress.oneRepMax.title": "Calculadora 1RM",
   "progress.oneRepMax.emptyState": "No hay ejercicios con peso registrado",
   "progress.oneRepMax.manualCalculator": "Calculadora manual",
@@ -2361,11 +2271,9 @@
   "progress.oneRepMax.close": "Cerrar",
   "progress.oneRepMax.totalWeight": "Peso total (kg)",
   "progress.oneRepMax.reps": "Repeticiones",
-
   "progress.volumeLoad.title": "Carga de Volumen",
   "progress.volumeLoad.thisWeek": "Esta semana",
   "progress.volumeLoad.addWeightHint": "Añade peso a tus series para calcular la carga",
-
   "progress.weightProgression.title": "Progresión de Peso (Lastre)",
   "progress.weightProgression.start": "Inicio",
   "progress.weightProgression.current": "Actual",
@@ -2410,7 +2318,6 @@
   "progress.more.weight": "Peso y medidas",
   "progress.more.weightLast": "{{kg}} kg · {{date}}",
   "progress.more.weightEmpty": "Sin registros todavía",
-
   "lumbar.emergency.name": "Protocolo de Emergencia",
   "lumbar.emergency.desc": "Usa esto cuando sientas dolor agudo. No entrenes, solo haz esto.",
   "lumbar.emergency.ex0.reps": "2 min",
@@ -2426,7 +2333,6 @@
   "lumbar.emergency.ex4.name": "Hip Flexor Stretch profundo",
   "lumbar.emergency.ex4.reps": "2 min/lado",
   "lumbar.emergency.ex4.note": "Elimina la tracción anterior sobre la lumbar.",
-
   "lumbar.morning.name": "Rutina Mañanera (Pre-trabajo)",
   "lumbar.morning.desc": "Antes de sentarte a trabajar. 10 minutos que cambian tu día.",
   "lumbar.morning.ex0.name": "Cat-Cow Calentamiento",
@@ -2440,7 +2346,6 @@
   "lumbar.morning.ex3.note": "Prepara todo el cuerpo para el trabajo sedentario.",
   "lumbar.morning.ex4.reps": "10/lado",
   "lumbar.morning.ex4.note": "Moviliza la zona torácica antes de encorvarte.",
-
   "lumbar.pausa25.name": "Pausa Activa 2 min (cada 25 min)",
   "lumbar.pausa25.desc": "El sistema automático de pausas te avisará. Máximo impacto en mínimo tiempo.",
   "lumbar.pausa25.ex0.name": "Pararse y moverse",
@@ -2451,7 +2356,6 @@
   "lumbar.pausa25.ex2.name": "Rotación torácica de pie",
   "lumbar.pausa25.ex2.reps": "5/lado",
   "lumbar.pausa25.ex2.note": "Manos en la cabeza, rota el torso solo. Rápido y efectivo.",
-
   "lumbar.pausa60.name": "Pausa Activa 5 min (cada hora)",
   "lumbar.pausa60.desc": "La pausa más importante de tu jornada laboral.",
   "lumbar.pausa60.ex0.note": "Reactiva los glúteos dormidos. Fundamental.",
@@ -2463,7 +2367,6 @@
   "lumbar.pausa60.ex3.reps": "30s/lado",
   "lumbar.pausa60.ex3.note": "El cuello también se tensa con el trabajo.",
   "lumbar.pausa60.ex4.note": "Regresa los hombros a su posición correcta.",
-
   "lumbar.cause1.title": "Psoas Apretado",
   "lumbar.cause1.desc": "Sentarse 8h acorta el psoas. Tira la lumbar hacia adelante.",
   "lumbar.cause1.fix": "Hip Flexor Stretch",
@@ -2474,7 +2377,6 @@
   "lumbar.cause3.desc": "Sin movilidad torácica, la lumbar rota en su lugar y se lesiona.",
   "lumbar.cause3.fix": "Thoracic Rotation",
   "lumbar.fixLabel": "Fix",
-
   "programs.shareText": "Mira este programa de calistenia: {{name}}",
   "programs.linkCopied": "Enlace copiado al portapapeles",
   "programs.copyThisLink": "Copia este enlace:",
@@ -2497,7 +2399,6 @@
   "programs.confirmSwitchTitle": "CONFIRMAR CAMBIO DE PROGRAMA",
   "programs.selectProgram": "SELECCIONA PROGRAMA",
   "programs.catalogEyebrow": "CATÁLOGO DE PROGRAMAS",
-
   "common.processing": "Procesando...",
   "offline.message": "Sin conexion — los datos se guardan localmente",
   "auth.googleError": "Error al iniciar sesión con Google",
@@ -2506,7 +2407,6 @@
   "wger.noResults": "No se encontraron ejercicios en wger",
   "wger.searchError": "Error al buscar en wger",
   "cardioSession.geoNotAvailable": "Geolocalización no disponible",
-
   "lumbarCheck.label": "CHEQUEO MATUTINO",
   "lumbarCheck.title": "¿Cómo estás hoy?",
   "lumbarCheck.subtitle": "30 segundos · Solo una vez al día",
@@ -2528,7 +2428,6 @@
   "lumbarCheck.saving": "GUARDANDO...",
   "lumbarCheck.save": "GUARDAR ✓",
   "lumbarCheck.skipToday": "SALTAR POR HOY",
-
   "session.resting": "Descansando",
   "session.skipRest": "SALTAR DESCANSO →",
   "liveSession.logSet": "SERIE HECHA",
@@ -2540,7 +2439,6 @@
   "session.closeSetEditor": "Cerrar editor de serie",
   "session.editCustomSet": "Editar serie personalizada",
   "session.editBtn": "✏ EDITAR",
-
   "motivation.quote0": "El único mal entrenamiento es el que no hiciste.",
   "motivation.author0": "Desconocido",
   "motivation.quote1": "El éxito es la suma de pequeños esfuerzos repetidos día tras día.",
@@ -2581,7 +2479,6 @@
   "motivation.author18": "Muhammad Ali",
   "motivation.quote19": "No se trata de ser el mejor. Se trata de ser mejor que ayer.",
   "motivation.author19": "Desconocido",
-
   "media.noMedia": "Sin media disponible",
   "media.searchYouTube": "Buscar en YouTube",
   "media.searchGoogle": "Buscar en Google",
@@ -2619,7 +2516,6 @@
   "profile.noActiveProgram": "Sin programa activo",
   "nutrition.analysisError": "Error al iniciar el análisis",
   "nutrition.analysisErrorDesc": "Revisa tu conexión e intenta de nuevo",
-
   "bgJobs.analyzeMealDone": "Comida analizada",
   "bgJobs.lookupFoodDone": "Alimento encontrado",
   "bgJobs.mealPlanDone": "Plan listo",
@@ -2635,7 +2531,6 @@
   "bgJobs.viewResult": "Ver resultado",
   "bgJobs.analysisFailed": "No se pudo completar el análisis",
   "bgJobs.tryAgainWithPhoto": "Intenta de nuevo con otra foto",
-
   "sleep.bedtime": "Hora de dormir",
   "sleep.wakeTime": "Hora de despertar",
   "sleep.awakenings": "Despertares nocturnos",
@@ -2678,7 +2573,6 @@
   "sleep.inBed": "En cama",
   "sleep.awakeFor": "Despierto",
   "sleep.avgAwakeTime": "Tiempo despierto prom.",
-
   "day.shortSun": "Dom",
   "day.shortMon": "Lun",
   "day.shortTue": "Mar",
@@ -2686,7 +2580,6 @@
   "day.shortThu": "Jue",
   "day.shortFri": "Vie",
   "day.shortSat": "Sáb",
-
   "share.invite": "Invitar",
   "share.inviteTitle": "Entrena conmigo en Calistenia App",
   "share.inviteText": "💪 Te invito a entrenar juntos en Calistenia App!",
@@ -2710,7 +2603,6 @@
   "share.referralTitle": "{{name}} te invita a entrenar",
   "share.referralText": "💪 {{name}} te invitó a entrenar juntos en Calistenia App. Únete y gana puntos!",
   "share.appText": "💪 Entrena calistenia con rutinas personalizadas, seguimiento de progreso y nutrición. ¡Pruébala gratis!",
-
   "referrals.noReferrals": "Aún no tienes referidos. ¡Invita amigos para ganar puntos!",
   "referrals.sourceChallenge": "Challenge",
   "referrals.sourceInvite": "Invitación",
@@ -2757,7 +2649,6 @@
   "referrals.statLevel": "Nivel",
   "referrals.invitesYouToTrain": "te invita a entrenar juntos",
   "referrals.shareLinkHelp": "Comparte este link con tus amigos. Tú ganas {{referrerPoints}} pts y ellos {{referredPoints}} pts al registrarse.",
-
   "timer.rest": "Descanso",
   "timer.completed": "COMPLETADO",
   "timer.getReady": "Prepárate",
@@ -2768,7 +2659,6 @@
   "timer.reset": "Reiniciar timer",
   "timer.addSeconds": "Añadir {{secs}} segundos",
   "timer.removeSeconds": "Quitar {{secs}} segundos",
-
   "reminders.workoutReminders": "Recordatorios de entrenamiento",
   "reminders.emptyTitle": "Sin recordatorios",
   "reminders.emptyBody": "Programa alertas para no saltarte comidas, entrenamientos o pausas activas durante el trabajo.",
@@ -2786,7 +2676,6 @@
   "reminders.blockedBody": "Los recordatorios están guardados pero no recibirás alertas. Ve a Configuración de tu dispositivo → Notificaciones y permite esta app.",
   "reminders.toggleOnLabel": "Activar",
   "reminders.toggleOffLabel": "Desactivar",
-
   "progression.title": "PROGRESIÓN",
   "progression.skills": "Skills",
   "progression.description": "Cadena de ejercicios de menor a mayor dificultad",
@@ -2796,7 +2685,6 @@
   "progression.in": "en",
   "progression.sessions": "sesiones",
   "progression.consecutiveToAdvance": "consecutivas para avanzar",
-
   "whatsNew.title": "Novedades",
   "whatsNew.continue": "Continuar",
   "whatsNew.kicker": "Novedades",
@@ -2804,13 +2692,11 @@
   "whatsNew.details": "Detalles técnicos",
   "whatsNew.historyKicker": "Historial",
   "whatsNew.seeOlder": "Ver versiones anteriores",
-
   "barcode.permissionDenied": "Permiso de cámara denegado. Actívalo en los ajustes del navegador.",
   "barcode.noCameraFound": "No se encontró ninguna cámara en este dispositivo.",
   "barcode.cameraStartError": "No se pudo iniciar la cámara. Intenta cerrar otras apps que la usen.",
   "barcode.closeScanner": "Cerrar escáner",
   "barcode.aimAtBarcode": "Apunta al código de barras",
-
   "nutrition.searchResults": "Resultados de búsqueda",
   "nutrition.calculatingMacros": "Calculando macros...",
   "nutrition.calculatingMacrosFor": "Calculando macros de \"{{name}}\"...",
@@ -2819,7 +2705,6 @@
   "nutrition.retry": "Reintentar",
   "nutrition.searchWithAI": "Buscar con IA",
   "nutrition.chooseFromGallery": "Elegir de galería",
-
   "challenge.exercise": "Ejercicio",
   "challenge.dailyGoalPlaceholder": "Ej: 50",
   "challenge.dailyGoal": "Meta diaria",
@@ -2846,7 +2731,6 @@
   "challenge.daysLeft": "{{count}} días restantes",
   "challenge.startsTomorrow": "Empieza mañana",
   "challenge.startsInDays": "Empieza en {{count}} días",
-
   "notify.restStart": "Descanso — {{time}}",
   "notify.nextExercise": "Siguiente: {{name}}",
   "notify.restAndPrepare": "Descansa y prepárate",
@@ -2863,20 +2747,16 @@
   "notify.friendWorkout": "💪 {{name}} entrenó",
   "notify.prBeaten": "🏆 {{name}} te superó",
   "notify.yours": "tu",
-
   "session.session": "Sesión",
   "session.activeSession": "Sesión en curso",
   "session.activeBubbleLabel": "{{title}} activa — {{count}} ejercicios — toca para volver",
   "session.exerciseCount": "EJERCICIO",
   "session.exerciseCount_other": "EJERCICIOS",
-
   "cardio.noRouteData": "Sin datos de ruta",
-
   "workday.pause2min": "Pausa Activa — 2 min",
   "workday.pause2minBody": "Levántate · Hip Flexor · Rotación torácica",
   "workday.pause5min": "Pausa Activa — 5 min",
   "workday.pause5minBody": "Glute Bridge · Cat-Cow · Thoracic Rotation",
-
   "session.weightPlaceholder": "Lastre kg",
   "session.rpeTitle": "Esfuerzo percibido (1-10)",
   "session.optionalNote": "Nota opcional",
@@ -2898,55 +2778,6 @@
   "session.logSetAriaLabel": "Registrar serie completada con {{reps}}",
   "session.completedTitle": "SESIÓN COMPLETADA",
   "session.goToDashboard": "IR AL DASHBOARD",
-  "session.introReady": "LISTO PARA ENTRENAR",
-  "session.introExercises": "ejercicios",
-  "session.introFirstUp": "EMPIEZAS CON",
-  "session.introThen": "DESPUÉS",
-  "session.introStart": "EMPEZAR",
-  "session.introHint": "Cuenta atrás de {{seconds}} s · suena en los últimos 3",
-  "session.introGetReady": "PREPÁRATE",
-  "session.introSkip": "EMPEZAR YA",
-  "session.cueSound": "Sonido",
-  "session.cueVibrate": "Vibración",
-  "session.cueScreen": "Pantalla",
-  "session.cueMoreSettings": "Más ajustes de aviso",
-  "session.cueSettingsTitle": "AVISOS",
-  "session.cueSettingsHint": "Ajustes de sonido y destello de la cuenta atrás",
-  "session.cueFlash": "Destello de pantalla",
-  "session.cueFlashHint": "La pantalla late con cada tic, sin depender del audio",
-  "session.cueTestSound": "PROBAR SONIDO",
-  "session.cueSaved": "Todo se guarda para tus próximas sesiones",
-  "session.introSummary": "{{exercises}} ejercicios · {{sets}} series",
-  "session.introRoutine": "TU RUTINA · TOCA PARA VER EL DETALLE",
-  "session.introStartHere": "Empiezas aquí",
-  "session.introTimed": "Por tiempo",
-  "session.introNext": "Después",
-  "session.introRestLine": "Descanso {{seconds}} s entre series.",
-  "session.introCountdownLabel": "Cuenta atrás",
-  "session.introNoCountdown": "Sin cuenta",
-  "session.introHintNone": "Empieza al instante",
-  "session.routineTitle": "RUTINA",
-  "session.routineHint": "Toca un ejercicio para saltar a él",
-  "session.routineOpen": "Ver toda la rutina",
-  "session.helpTitle": "¿No sabes cómo se hace?",
-  "session.helpVideo": "Ver vídeo",
-  "session.helpPhotos": "Fotos",
-  "session.logRowReps": "Repeticiones",
-  "session.logRowLast": "Última vez: {{value}}",
-  "session.logRowNoLast": "Sin registro previo",
-  "session.logRowSame": "igual que la última vez",
-  "session.logRowVsLast": "{{delta}} vs última vez",
-  "session.logRowRepsLess": "Una repetición menos",
-  "session.logRowRepsMore": "Una repetición más",
-  "session.logRowWeight": "Lastre",
-  "session.logRowWeightHint": "Peso extra",
-  "session.logRowNoWeight": "sin lastre",
-  "session.logRowWeightLess": "Menos lastre",
-  "session.logRowWeightMore": "Más lastre",
-  "session.logRowEffort": "Esfuerzo",
-  "session.logRowEffortHint": "RPE · opcional (10 = máximo)",
-  "session.logAddNote": "+ Añadir nota",
-  "session.logButton": "REGISTRAR SERIE · {{label}}",
   "session.restLabel": "DESCANSO",
   "session.continueTraining": "CONTINUAR ENTRENANDO",
   "session.exerciseListTitle": "Ejercicios",
@@ -2962,12 +2793,10 @@
   "session.shareTitle": "Compartir sesión",
   "session.nextWorkoutDay": "Vuelve el {{day}}: tu próximo entreno te espera.",
   "session.nextWorkoutDayWithTime": "Vuelve el {{day}} a las {{time}}: tu próximo entreno te espera.",
-
   "day.saturday": "Sábado",
   "day.sunday": "Domingo",
   "day.activeWalk": "Caminata activa",
   "day.totalRest": "Descanso total",
-
   "programEditor.defaultPhase1": "Base & Activación",
   "programEditor.defaultPhase2": "Fuerza Fundamental",
   "programEditor.defaultPhase3": "Intensidad & Skills",
@@ -2978,7 +2807,6 @@
   "programEditor.dayFocusLumbar": "Lumbar + Estiramientos",
   "programEditor.dayFocusLegs": "Piernas + Glúteos",
   "programEditor.dayFocusFull": "Cuerpo completo + Core",
-
   "programEditor.nameRequired": "El nombre del programa es obligatorio",
   "programEditor.minOneWeek": "La duración debe ser al menos 1 semana",
   "programEditor.phaseNeedsName": "La fase {{n}} necesita un nombre",
@@ -2994,7 +2822,6 @@
   "programEditor.loadError": "Error al cargar el programa",
   "programEditor.next": "SIGUIENTE →",
   "programEditor.back": "← ATRÁS",
-
   "programEditor.copy.dayCta": "COPIAR A…",
   "programEditor.copy.phaseCta": "COPIAR FASE A…",
   "programEditor.copy.dayTitle": "Copiar {{day}} a…",
@@ -3013,17 +2840,14 @@
   "programEditor.copy.donePhase": "Copiado a {{target}}",
   "programEditor.reorder.hint": "Arrastra para reordenar dentro de la sección",
   "programEditor.reorder.handle": "Reordenar {{name}}",
-
   "wger.fetchError": "No se pudo obtener info del ejercicio",
   "wger.importCta": "IMPORTAR →",
   "wger.importing": "IMPORTANDO...",
   "wger.imported": "✓ IMPORTADO",
   "wger.importAndAdd": "IMPORTAR + AGREGAR",
   "wger.import": "IMPORTAR",
-
   "barcode.notFound": "No encontramos ese código de barras. Prueba escribiendo el nombre del producto.",
   "barcode.connectionError": "No se pudo conectar. Revisa tu conexión e intenta de nuevo.",
-
   "profile.currentStreak": "Racha actual",
   "profile.bestStreak": "Mejor racha",
   "profile.weeks": "semanas",
@@ -3072,10 +2896,8 @@
   "profile.streakWeeksValue_one": "{{count}} sem",
   "profile.streakWeeksValue_other": "{{count}} sem",
   "profile.thisWeek": "Esta semana",
-
   "nutrition.analyzingBackground": "Analizando en segundo plano",
   "nutrition.analyzingBackgroundDesc": "Recibirás una notificación cuando termine",
-
   "challenge.metric.most_sessions": "Sesiones",
   "challenge.metric.most_pullups": "Pull-ups",
   "challenge.metric.most_pushups": "Push-ups",
@@ -3176,7 +2998,6 @@
   "challenge.inviteByWhatsApp": "INVITAR POR WHATSAPP",
   "challenge.findFriends": "BUSCAR AMIGOS",
   "challenge.followSomeoneFirst": "Sigue a alguien primero para poder invitarlos",
-
   "communityProgram.nav": "Programas",
   "communityProgram.kicker": "COMUNIDAD",
   "communityProgram.title": "Programas",
@@ -3214,7 +3035,6 @@
   "communityProgram.milestoneUnavailable": "Este hito no está disponible.",
   "communityProgram.joinChallenge": "Unirme al reto",
   "communityProgram.openChallenge": "Ver reto",
-
   "communityProgram.30dias.title": "30 días de calistenia",
   "communityProgram.30dias.description": "12 entrenamientos repartidos en cuatro semanas. Tres por semana, sin prisa y sin saltarte ninguna.",
   "communityProgram.30dias.week1.title": "Semana 1 · Arrancar",
@@ -3225,13 +3045,11 @@
   "communityProgram.30dias.week3.description": "Tres más. Esta es la semana que separa a quien sigue de quien lo deja.",
   "communityProgram.30dias.week4.title": "Semana 4 · Cerrar",
   "communityProgram.30dias.week4.description": "Los tres últimos para completar los 12 entrenamientos.",
-
   "pr.newRecord": "NUEVO RECORD PERSONAL",
   "pr.celebration": "Nuevo PR!",
   "pr.share": "Compartir PR",
   "pr.reps": "{{count}} reps",
   "pr.seconds": "{{count}} s",
-
   "streak.milestone.title": "¡Racha de {{weeks}} semanas!",
   "streak.milestone.subtitle4": "Un mes sin fallar una semana.",
   "streak.milestone.subtitle8": "Dos meses de constancia.",
@@ -3242,7 +3060,6 @@
   "streak.milestone.shareText": "Llevo {{weeks}} semanas entrenando seguidas en Calistenia App!",
   "streak.milestone.unit": "SEMANAS DE RACHA",
   "streak.milestone.body": "¡{{weeks}} semanas seguidas entrenando! Sigue así 💪",
-
   "postWorkout.kicker": "Y AHORA QUÉ",
   "postWorkout.share": "COMPARTIR RESULTADO",
   "postWorkout.shareHint": "Enseña tu sesión",
@@ -3266,7 +3083,6 @@
   "referral.prompt.kickerFirst": "PRIMER ENTRENO",
   "referral.prompt.questionFirst": "Primer entreno hecho. Entrena con alguien: invítale con tu enlace y empezará en tu mismo programa.",
   "onboarding.invitedProgram": "COMO TU AMIGO",
-
   "blog.title": "Blog",
   "blog.subtitle": "Consejos, tutoriales y guías para tu entrenamiento de calistenia",
   "blog.allCategories": "Todos",
@@ -3286,7 +3102,6 @@
   "blog.category.consejos": "Consejos",
   "blog.category.actualizaciones": "Actualizaciones",
   "blog.readingTime": "{{count}} min de lectura",
-
   "nutrition.tabs.daily": "DÍA",
   "nutrition.tabs.weekly": "PLAN SEMANAL",
   "nutrition.tabs.today": "HOY",
@@ -3307,7 +3122,6 @@
   "nutrition.coach.feedback": "Feedback",
   "nutrition.coach.badges": "Logros recientes",
   "nutrition.coach.noData": "Registra comidas para recibir feedback del coach.",
-
   "nutrition.weeklyPlan.title": "PLAN SEMANAL",
   "nutrition.weeklyPlan.aiLabel": "IA",
   "nutrition.weeklyPlan.generate": "GENERAR PLAN SEMANAL",
@@ -3332,7 +3146,6 @@
   "nutrition.weeklyPlan.pending": "Pendiente",
   "nutrition.weeklyPlan.iAteThis": "COMÍ ESTO",
   "nutrition.weeklyPlan.deleteMeal": "Eliminar",
-
   "nutrition.spend.kicker": "Gasto",
   "nutrition.spend.today": "Hoy",
   "nutrition.spend.week": "Semana",
@@ -3341,7 +3154,6 @@
   "nutrition.coachNotEnoughWeekly": "No hay suficientes datos para el resumen semanal",
   "nutrition.coachStreakDays": "Racha: {{count}} días seguidos",
   "nutrition.coachDailyScore": "Score del día",
-
   "weekday.short.mon": "Lun",
   "weekday.short.tue": "Mar",
   "weekday.short.wed": "Mie",
@@ -3349,11 +3161,9 @@
   "weekday.short.fri": "Vie",
   "weekday.short.sat": "Sáb",
   "weekday.short.sun": "Dom",
-
   "bgJobs.weeklyPlanDone": "Plan semanal listo",
   "bgJobs.generatingWeeklyPlan": "Generando plan semanal",
   "bgJobs.tapToViewWeeklyPlan": "Toca para ver tu plan de la semana",
-
   "programDetail.cannotConnect": "No se pudo conectar al servidor",
   "programDetail.loadError": "Error al cargar el programa",
   "programDetail.backToPrograms": "Volver a programas",
@@ -3398,7 +3208,6 @@
   "programDetail.statusAbandoned": "Incompleto",
   "programDetail.emptyTitle": "Aún sin días",
   "programDetail.emptyBody": "Este programa todavía no tiene su semana configurada.",
-
   "feed.section": "Social",
   "feed.title": "Actividad",
   "feed.loading": "Cargando actividad…",
@@ -3438,7 +3247,6 @@
   "feed.verbFinished": "terminó",
   "feed.verbWon": "ganó",
   "feed.openDetail": "Ver detalle",
-
   "social.comments": "Comentarios",
   "social.comment": "Comentar",
   "social.loadingComments": "Cargando comentarios…",
@@ -3447,10 +3255,8 @@
   "social.commentPlaceholder": "Escribe un comentario…",
   "social.reply": "Responder",
   "social.replyingTo": "Respondiendo a",
-
   "widgets.recentActivity": "Actividad reciente",
   "widgets.completed": "completó",
-
   "warmupCooldown.sections.warmup": "Calentamiento",
   "warmupCooldown.sections.main": "Bloque Principal",
   "warmupCooldown.sections.cooldown": "Vuelta a Calma",
@@ -3594,7 +3400,6 @@
   "insights.history.error": "No se pudo cargar tu historial.",
   "insights.history.weekOf": "Semana del {{date}}",
   "insights.history.monthOf": "Mes de {{month}}",
-
   "pantry.kicker": "INVENTARIO",
   "pantry.title": "Despensa",
   "pantry.entrySubtitle": "Tu inventario de comida",
@@ -3721,7 +3526,6 @@
   "pantryPlan.servings": "Porciones",
   "pantryPlan.watchVideo": "Ver video",
   "pantryPlan.source": "Fuente",
-
   "sleep.insight.kicker": "TU SUEÑO",
   "sleep.insight.generate": "Generar resumen",
   "sleep.insight.generating": "Generando…",
@@ -3744,7 +3548,6 @@
   "sleep.insight.bedtimeConsistency.consistent": "Consistente",
   "sleep.insight.bedtimeConsistency.variable": "Variable",
   "sleep.insight.bedtimeConsistency.irregular": "Irregular",
-
   "feature.navLink": "Funciones",
   "feature.allFeatures": "Todas las funciones",
   "feature.learnMore": "Ver cómo funciona",
@@ -3906,12 +3709,10 @@
   "feature.nutrition.card": "Registro de comidas, macros, despensa con IA, recetas guardadas y lista de compra con costo.",
   "feature.nutrition.metaTitle": "Registrar comidas, despensa y compra",
   "feature.nutrition.metaDesc": "Registra lo que comes con una foto, controla macros y agua, lleva tu despensa y arma la lista de compra con precios sacados de tus propias compras.",
-
   "feature.nutrition.h1": "De lo que hay en tu cocina a lo que comes hoy",
   "feature.nutrition.heroLead": "Registras la comida, la app te ofrece descontarla de tu despensa, y lo que se acaba aparece solo en la lista de la compra. No es un contador de calorías: es el circuito completo, y cierra.",
   "feature.nutrition.heroBadge": "Foto o texto · macros y agua · despensa y lista de compra",
   "feature.nutrition.heroAlt": "Resumen del día: anillo de calorías, barras de proteína, carbohidratos y grasa, y una comida registrada con su hora, su nota de calidad y su costo.",
-
   "feature.nutrition.loopEyebrow": "El circuito",
   "feature.nutrition.loopTitle": "Comer, gastar, reponer",
   "feature.nutrition.loopLead": "Cinco pasos que se muerden la cola. Empiezas por cualquiera y el resto se va colocando.",
@@ -3928,7 +3729,6 @@
   "feature.nutrition.loopBack": "Y vuelve al 01",
   "feature.nutrition.loopNote": "Cada paso pasa antes por una pantalla que puedes editar. La IA propone; lo que se guarda lo decides tú.",
   "feature.nutrition.loopOutro": "Y como cada comida queda fechada, el circuito alimenta {{link}}: el calendario, las gráficas y el resumen de la semana.",
-
   "feature.nutrition.waysEyebrow": "Registrar",
   "feature.nutrition.waysTitle": "Seis formas de apuntar una comida",
   "feature.nutrition.waysLead": "Porque no es lo mismo un plato casero que un producto envasado o el mismo desayuno de siempre.",
@@ -3954,7 +3754,6 @@
   "feature.nutrition.way6When": "Ya sabes los números y solo quieres apuntarlos, sin que nadie estime nada.",
   "feature.nutrition.way6Where": "Web y Android",
   "feature.nutrition.waysNote": "El análisis de una foto puede tardar un poco porque va a buscar datos reales. Si tienes prisa, hay un botón para que siga en segundo plano y te avise al terminar.",
-
   "feature.nutrition.aiEyebrow": "El análisis",
   "feature.nutrition.aiTitle": "Qué pasa cuando le das a analizar",
   "feature.nutrition.aiLead": "No es una foto que entra y un número que sale.",
@@ -3966,7 +3765,6 @@
   "feature.nutrition.ai3Desc": "Se le pide estimar con referencias visuales —el tamaño del plato, la palma de la mano, el puño— y explicar cómo llegó a cada porción. Un filete mediano pesa 185 gramos, no «200».",
   "feature.nutrition.aiScore": "Cada comida recibe una nota de la A a la E, y el modelo la pone sabiendo tu objetivo, los macros que te quedan del día y la hora a la que comiste. La del día es el promedio de las comidas, ponderado por calorías: con menos de dos comidas puntuadas todavía no hay nota del día.",
   "feature.nutrition.aiLimit": "Sigue siendo una estimación, y puedes corregir cualquier valor antes de guardar. La puntuación de calidad de una comida es una orientación para verte los patrones, no consejo médico ni un plan nutricional clínico. Si tienes una condición de salud, consúltalo con un profesional.",
-
   "feature.nutrition.goalEyebrow": "Tus números",
   "feature.nutrition.goalTitle": "De dónde salen tus metas",
   "feature.nutrition.goalLead": "De una fórmula conocida sobre tu peso, tu altura, tu edad y lo que te mueves. Después se ajusta según lo que busques.",
@@ -3983,7 +3781,6 @@
   "feature.nutrition.goalPace": "Además eliges el ritmo —gradual, equilibrado o agresivo— y el ajuste se hace más suave o más marcado. Antes de aplicar el cambio ves cómo quedarían tus números.",
   "feature.nutrition.goalAuto": "Si dejas las metas en automático se recalculan solas cuando cambias de peso, de altura o de nivel de actividad. Si prefieres ponerlas a mano, no se tocan nunca. Aparte llevas el agua, con su propia meta y atajos de vaso.",
   "feature.nutrition.goalLimit": "Los números son una estimación estadística, no una prescripción: si tienes una condición de salud o sigues una pauta médica, esa manda. Y cuando cambias de {{link}} la app te avisa por si quieres recalcular, pero no lo hace por su cuenta.",
-
   "feature.nutrition.moneyEyebrow": "El gasto",
   "feature.nutrition.moneyTitle": "Cuánto te cuesta comer así",
   "feature.nutrition.moneyLead": "Esta parte no la calcula ninguna inteligencia artificial: son tus precios y una resta.",
@@ -3995,7 +3792,6 @@
   "feature.nutrition.money3Desc": "Fotografías el ticket del súper y se leen los productos, la tienda y la fecha. Si el recibo trae impresa la tasa de cambio, se usa esa: así un histórico en otra moneda no se descuadra cuando la tasa se mueve.",
   "feature.nutrition.moneyLimit": "Si nunca has comprado algo, esa línea sale sin precio. Si la despensa solo cubrió parte de la comida, verás un «al menos» delante de la cifra. La app no inventa precios ni consulta ninguna base de precios de mercado: solo sabe lo que tú le has contado.",
   "feature.nutrition.moneyOutro": "Eso sí: las cuentas se hacen en el servidor. Registrar una comida, escribir en la despensa o generar una lista necesitan conexión — lo único que aguanta {{link}} en nutrición son los vasos de agua.",
-
   "feature.nutrition.platEyebrow": "Dónde funciona",
   "feature.nutrition.platTitle": "Qué puedes hacer en cada sitio",
   "feature.nutrition.platLead": "Registrar, la despensa y la compra funcionan igual en las dos. Dos atajos de registro todavía solo están en la web.",
@@ -4010,7 +3806,6 @@
   "feature.nutrition.plat9": "Recordatorios de comida",
   "feature.nutrition.plat10": "Widgets en la pantalla de inicio",
   "feature.nutrition.platNote": "La app de Android se instala desde la descarga directa. En iOS todavía no hay versión publicada: se usa desde el navegador.",
-
   "feature.nutrition.faq1q": "¿Tengo que pesar todo?",
   "feature.nutrition.faq1a": "No. Puedes registrar por porciones o por unidades, y cuando estimas desde una foto se usan referencias visuales —el tamaño del plato, la palma de la mano— en vez de pedirte una báscula. Lo que importa es la tendencia de la semana, no el dato exacto de un martes.",
   "feature.nutrition.faq2q": "¿Funciona con la comida de mi país?",
@@ -4023,7 +3818,6 @@
   "feature.nutrition.faq5a": "De ti. Cuando anotas lo que pagaste —a mano o fotografiando el ticket— la app guarda ese precio y lo usa para estimar el costo de tus próximas compras y de tus comidas. No hay ninguna base de precios de supermercado detrás.",
   "feature.nutrition.faq6q": "¿Puedo usarlo sin conexión?",
   "feature.nutrition.faq6a": "Los vasos de agua sí se guardan sin conexión y se sincronizan al volver. Registrar comidas, escribir en la despensa o generar una lista necesitan conexión.",
-
   "feature.nutrition.shot1Alt": "Pantalla de revisión con los alimentos detectados, sus porciones y sus macros",
   "feature.nutrition.shot2Alt": "Lista de compra con las etiquetas de plan, se acabó y vence, y sus precios",
   "feature.nutrition.shot3Alt": "Resumen del día con el anillo de calorías, los macros y el gasto",
@@ -4327,10 +4121,8 @@
   "feature.circuits.name": "Circuitos y HIIT",
   "feature.circuits.eyebrow": "Cuando solo tienes 20 minutos",
   "feature.circuits.card": "Circuitos por rondas y bloques cronometrados, con plantillas y descansos configurables.",
-
   "feature.circuits.metaTitle": "Circuitos y HIIT con temporizador",
   "feature.circuits.metaDesc": "Entrena por rondas o por intervalos de trabajo y descanso, con una cuenta atrás a pantalla completa, avisos de sonido y todos los tiempos configurables.",
-
   "feature.circuits.h1": "Veinte minutos bien medidos",
   "feature.circuits.heroLead": "Eliges los ejercicios, pones las rondas y los tiempos, y la app se encarga del reloj: cuenta atrás a pantalla completa, avisos antes de cada cambio y cero letra pequeña mientras te mueves.",
   "feature.circuits.heroBadge": "Dos modos · de 1 a 20 rondas · de 10 a 120 s de trabajo",
@@ -4338,7 +4130,6 @@
   "feature.circuits.mockExercise": "Escaladores",
   "feature.circuits.mockExercise2": "Sentadillas con salto",
   "feature.circuits.mockExercise3": "Flexiones",
-
   "feature.circuits.modeEyebrow": "Un entrenamiento corto, bien medido",
   "feature.circuits.modeTitle": "Circuito o cronometrado",
   "feature.circuits.modeLead": "La misma pantalla, dos formas de llevar el ritmo. Se elige antes de empezar.",
@@ -4360,7 +4151,6 @@
   "feature.circuits.mode5Aspect": "Cuánto va a durar",
   "feature.circuits.mode5Circuit": "Depende de tu ritmo, así que no se puede saber antes.",
   "feature.circuits.mode5Timed": "Se calcula solo y lo ves antes de darle a empezar.",
-
   "feature.circuits.demoEyebrow": "El reloj",
   "feature.circuits.demoTitle": "Así se ve mientras entrenas",
   "feature.circuits.demoLead": "Esta es la cuenta atrás de verdad, con los tiempos que trae la app por defecto. Dale y míralo.",
@@ -4377,7 +4167,6 @@
   "feature.circuits.demo4": "Puedes pausar y seguir donde ibas, tocando en cualquier parte de la pantalla.",
   "feature.circuits.demo5": "Si cierras la app sin querer, al volver te devuelve al circuito por la ronda en la que estabas.",
   "feature.circuits.demoLimit": "El cronómetro necesita la app delante: todavía no hay seguimiento con el teléfono bloqueado ni aviso en la pantalla de bloqueo. Para salir a correr con el móvil en el bolsillo, usa {{link}}.",
-
   "feature.circuits.cfgEyebrow": "Los ajustes",
   "feature.circuits.cfgTitle": "Todo lo que puedes cambiar",
   "feature.circuits.cfgLead": "Sin ajustes escondidos ni versiones de pago: estos son todos, con sus límites.",
@@ -4405,7 +4194,6 @@
   "feature.circuits.cfgZero": "El cero cuenta como decisión, no como hueco: si pones a cero el descanso entre ejercicios, se encadena el siguiente sin pausa; si lo pones entre rondas, la ronda siguiente arranca sin parar.",
   "feature.circuits.cfgPresets": "En la versión web hay tres puntos de partida: Tabata (ocho rondas de veinte segundos con diez de descanso), EMOM (cuatro rondas de un minuto) y un circuito corporal de cinco ejercicios y tres rondas. Los dos primeros son ajustes de tiempo a los que añades tus ejercicios desde {{link}}; el tercero ya viene completo. En la app de Android no hay plantillas: se entra por Sesión libre y se arma desde cero.",
   "feature.circuits.cfgLimit": "Los ajustes vuelven a sus valores por defecto cada vez que entras: todavía no se guardan circuitos para repetirlos ni se les puede poner nombre. Lo que sí queda guardado es la configuración exacta dentro del circuito que terminas.",
-
   "feature.circuits.endEyebrow": "Al terminar",
   "feature.circuits.endTitle": "Qué queda después",
   "feature.circuits.endLead": "Un circuito terminado no es un cronómetro que se apaga: es una sesión más.",
@@ -4417,7 +4205,6 @@
   "feature.circuits.end3Desc": "Suma a tu total de entrenamientos, mueve tu racha en la clasificación y quien te sigue recibe el aviso de que entrenaste hoy.",
   "feature.circuits.endLimit": "Si sales a mitad no se guarda nada: el circuito se registra cuando llegas al final. El detalle completo de un circuito pasado se ve desde la web. Y todavía no hay una lista de tus circuitos ni estadísticas propias de esta función: se ven mes a mes en el calendario.",
   "feature.circuits.shot1Alt": "Detalle de un circuito terminado con sus rondas, sus tiempos y la lista de ejercicios",
-
   "feature.circuits.platEyebrow": "Dónde funciona",
   "feature.circuits.platTitle": "Qué puedes hacer en cada sitio",
   "feature.circuits.platLead": "El cronómetro es igual en las dos. Cambian por dónde se entra y qué puedes revisar después.",
@@ -4430,7 +4217,6 @@
   "feature.circuits.plat7": "Buscar en el catálogo de ejercicios sin conexión",
   "feature.circuits.plat8": "Pulso y calorías desde un reloj compatible",
   "feature.circuits.platNote": "La app de Android se instala desde la descarga directa. En iOS todavía no hay versión publicada: se usa desde el navegador.",
-
   "feature.circuits.faq1q": "¿Sirve para HIIT o Tabata?",
   "feature.circuits.faq1a": "Sí, para eso está el modo cronometrado: bloques de trabajo y descanso repetidos las rondas que quieras. Un Tabata clásico —veinte segundos de trabajo, diez de descanso, ocho rondas— entra tal cual, y en la web lo tienes como punto de partida.",
   "feature.circuits.faq2q": "¿Puedo saltarme un ejercicio?",
@@ -4443,22 +4229,18 @@
   "feature.circuits.faq5a": "No: el cronómetro necesita la app en pantalla, aunque la pantalla se mantiene encendida sola durante todo el circuito. Para entrenar con el teléfono guardado, {{link}} sí sigue midiendo.",
   "feature.circuits.faq6q": "¿Y si se me cierra la app a mitad?",
   "feature.circuits.faq6a": "Al volver a abrirla te devuelve al circuito por la ronda en la que ibas, hasta veinticuatro horas después. Y si terminas sin conexión, se guarda en el teléfono y se sube solo cuando vuelva.",
-
   "feature.circuits.linkCardio": "el cardio",
   "feature.circuits.linkProgress": "tu calendario",
   "feature.circuits.linkTraining": "el catálogo de ejercicios",
   "feature.races.name": "Carreras",
   "feature.races.eyebrow": "Compite de verdad",
   "feature.races.card": "Carreras con sala de espera, tabla en vivo por distancia y resultados para compartir.",
-
   "feature.races.metaTitle": "Carreras GPS en vivo con amigos",
   "feature.races.metaDesc": "Crea una carrera, comparte el enlace y corran cada quien donde esté: salida sincronizada, tabla en vivo por GPS y resultados al cerrarse la ventana.",
-
   "feature.races.h1": "Corran a la vez. Cada uno donde esté.",
   "feature.races.heroLead": "Una carrera es una ventana de tiempo compartida: el creador da la salida, todos arrancan en el mismo segundo y el GPS de cada teléfono va contando kilómetros. No hace falta coincidir en el mismo parque.",
   "feature.races.heroBadge": "GPS · salida en 7 s · ventana de 3 h",
   "feature.races.heroAlt": "Clasificación en vivo de una carrera con tres corredores y el tiempo restante",
-
   "feature.races.lifeEyebrow": "Cómo se vive",
   "feature.races.lifeTitle": "Cuatro estados, de la invitación al podio",
   "feature.races.lifeLead": "Una carrera pasa por cuatro pantallas. Esto es lo que ve cada participante en cada una y lo que puede hacer.",
@@ -4484,7 +4266,6 @@
   "feature.races.life4Alt": "Resultados de una carrera con el ganador, la clasificación y un participante DNF",
   "feature.races.lifeNote": "Hay un quinto estado que no aparece arriba porque nadie lo ve: si el creador cancela antes de la salida, la carrera se cierra y no queda ningún resultado registrado.",
   "feature.races.linkProgress": "guardarla como entrenamiento",
-
   "feature.races.linkEyebrow": "La invitación",
   "feature.races.linkTitle": "Un enlace y ya están dentro",
   "feature.races.linkLead": "No hay códigos ni salas privadas que configurar: la carrera es una dirección web que se comparte.",
@@ -4495,7 +4276,6 @@
   "feature.races.link3Title": "Para verla hace falta cuenta",
   "feature.races.link3Desc": "El enlace es público, pero quien lo abre sin haber entrado solo ve una pantalla de acceso: ni el nombre, ni el objetivo, ni quién se ha unido. Crear la cuenta es gratis y lleva un minuto.",
   "feature.races.linkLimit": "Se puede entrar hasta el último segundo de la cuenta atrás. Una vez la carrera está en marcha, ya no: un rezagado no se podría clasificar de forma justa.",
-
   "feature.races.boardEyebrow": "La tabla",
   "feature.races.boardTitle": "Qué dice cada columna",
   "feature.races.boardLead": "La clasificación se reordena mientras corren. Estas son sus columnas y la regla que decide quién gana.",
@@ -4520,7 +4300,6 @@
   "feature.races.rank2Rule": "Quien más distancia recorre. Si hay empate, mejor ritmo; y si sigue el empate, orden alfabético, para que la tabla no baile.",
   "feature.races.rank3Mode": "Sin llegar al objetivo",
   "feature.races.rank3Rule": "Quien abandona o se queda corto figura como DNF, siempre al final de la tabla.",
-
   "feature.races.robustEyebrow": "Cuando algo falla",
   "feature.races.robustTitle": "Pensado para un parque, no para un laboratorio",
   "feature.races.robustLead": "Cobertura irregular, un teléfono con la hora mal puesta, una pestaña que se recarga. Esto es lo que hace la app.",
@@ -4534,7 +4313,6 @@
   "feature.races.robust4Desc": "Las lecturas con más de 30 metros de error se ignoran enteras, y los saltos de más de 500 metros entre dos lecturas no se suman a tu distancia.",
   "feature.races.robustLimit": "Tres límites que conviene saber antes de apostarse algo. La carrera necesita la app en primer plano y la pantalla encendida: no hay seguimiento en segundo plano, para eso está el {{link}}. Si alguien pierde cobertura, al resto le aparece congelado en su última distancia, sin ningún aviso. Y el cierre de la carrera lo dispara un teléfono con la pantalla abierta, no el servidor: si todo el mundo cierra la app a mitad, la carrera se queda abierta.",
   "feature.races.linkCardio": "cardio libre",
-
   "feature.races.vsEyebrow": "Carrera o reto",
   "feature.races.vsTitle": "No son lo mismo",
   "feature.races.vsLead": "Una carrera es una ventana de tiempo con GPS. Un reto es una meta que se acumula con fecha límite. Si el problema es que nunca coinciden a la misma hora, lo que buscas es un reto.",
@@ -4558,7 +4336,6 @@
   "feature.races.vs5Challenge": "Sí: te llega un aviso cuando alguien se une a tu reto",
   "feature.races.vsOutro": "¿Prefieres una meta que se acumule sola durante un mes? {{link}}.",
   "feature.races.vsLinkText": "Ver cómo funcionan los retos",
-
   "feature.races.platEyebrow": "Dónde funciona",
   "feature.races.platTitle": "Qué puedes hacer en cada sitio",
   "feature.races.platLead": "Crear, unirse, correr y competir funciona igual en la web y en Android. Lo que cambia son los extras de alrededor.",
@@ -4573,7 +4350,6 @@
   "feature.races.plat9": "Tarjeta de resultados para compartir y exportación en GPX",
   "feature.races.plat10": "Buscar carreras públicas cerca",
   "feature.races.platNote": "La app de Android se instala por descarga directa. En iOS no marcamos nada: el código es el mismo, pero mientras no haya una descarga publicada no vamos a presentarlo como disponible.",
-
   "feature.races.faq1q": "¿Hay que correr en el mismo sitio?",
   "feature.races.faq1a": "No. Cada persona corre donde esté; lo que se comparte es la ventana de tiempo. Lo que se compara es lo que mide el GPS de cada teléfono dentro de esa ventana.",
   "feature.races.faq2q": "¿Quién gana la carrera?",
@@ -4586,7 +4362,6 @@
   "feature.races.faq5a": "No. El enlace es público y genera previsualización si la carrera es pública, pero para ver la carrera —y para competir— hay que entrar con cuenta. Es gratis.",
   "feature.races.faq6q": "¿Puedo bloquear el teléfono mientras corro?",
   "feature.races.faq6a": "En una carrera todavía no: el seguimiento necesita la app en primer plano, aunque la pantalla se mantiene encendida sola. Para correr con el teléfono en el bolsillo está el {{link}}.",
-
   "feature.races.mockRaceName": "5K del domingo",
   "feature.races.mockYou": "TÚ",
   "feature.challenges.name": "Retos",
@@ -4594,7 +4369,6 @@
   "feature.challenges.card": "Retos con meta y fecha límite, ocho formas de medirlos y una tabla que se llena con lo que entrenas.",
   "feature.challenges.metaTitle": "Retos con meta y fecha límite",
   "feature.challenges.metaDesc": "Ponte un objetivo con plazo —sesiones, racha o cualquier ejercicio del catálogo— y míralo llenarse solo con lo que ya entrenas.",
-
   "feature.challenges.h1": "Ponle fecha y deja de posponerlo",
   "feature.challenges.heroLead": "Un reto es una meta con plazo: eliges qué se mide, cuánto dura y ya está. A partir de ahí la tabla se llena sola con lo que entrenas, sin apuntar nada aparte.",
   "feature.challenges.heroBadge": "Ocho formas de medirlo · 1.578 ejercicios · de una semana a un mes",
@@ -4602,7 +4376,6 @@
   "feature.challenges.mockTitle": "Mes de dominadas",
   "feature.challenges.mockUnit": "reps",
   "feature.challenges.mockYou": "TÚ",
-
   "feature.challenges.metEyebrow": "Qué se compite",
   "feature.challenges.metTitle": "Ocho formas de medir un reto",
   "feature.challenges.metLead": "Cada una cuenta una cosa distinta. Esto es exactamente qué mira cada una, incluida la que te deja competir por cualquier ejercicio de {{link}}.",
@@ -4628,7 +4401,6 @@
   "feature.challenges.met6Unit": "Lo que decidas",
   "feature.challenges.met6Counts": "Le pones nombre y la llevas tú: la app no la puntúa sola.",
   "feature.challenges.metNote": "Ojo con la diferencia: sesiones, racha y ejercicio miran solo lo que hiciste dentro del plazo del reto. Las cuatro de marca personal usan {{link}} de siempre, así que quien ya venía con un buen registro parte con ventaja.",
-
   "feature.challenges.scoreEyebrow": "La letra pequeña, en grande",
   "feature.challenges.scoreTitle": "Cómo se puntúa",
   "feature.challenges.scoreLead": "Tres detalles que hacen que el número del ranking sea el correcto.",
@@ -4638,7 +4410,6 @@
   "feature.challenges.score2Desc": "Si apuntaste «8-12», cuenta doce. Si escribiste «3x10», cuenta diez. Y si pusiste «máximas», no se inventa un número: esa serie no puntúa.",
   "feature.challenges.score3Title": "El último día cuenta entero",
   "feature.challenges.score3Desc": "El plazo va desde la medianoche del día que empieza hasta el final del día que cierra, en tu hora. Nadie pierde la última tarde por vivir en otro huso horario.",
-
   "feature.challenges.vsEyebrow": "Reto o carrera",
   "feature.challenges.vsTitle": "No son lo mismo",
   "feature.challenges.vsLead": "Un reto es una meta que se acumula con fecha límite. Una carrera es una ventana de tiempo con GPS. Si el problema es que nunca coincidís a la misma hora, lo que buscas es un reto.",
@@ -4662,7 +4433,6 @@
   "feature.challenges.vs5Race": "No. Las carreras todavía no mandan ninguna notificación",
   "feature.challenges.vsOutro": "¿Prefieres quedar a una hora y competir en directo? {{link}}.",
   "feature.challenges.vsLinkText": "Ver cómo funcionan las carreras",
-
   "feature.challenges.todayEyebrow": "Dónde está",
   "feature.challenges.todayTitle": "Lo que hay hoy y lo que viene",
   "feature.challenges.todayLead": "Preferimos decirlo claro antes de que lo descubras tú.",
@@ -4675,7 +4445,6 @@
   "feature.challenges.todayNext1": "Invitar a alguien a tu reto con un enlace que le meta dentro de verdad.",
   "feature.challenges.todayNext2": "Ver el reto y su clasificación desde el móvil, no solo desde la web.",
   "feature.challenges.todayLimit": "Hasta entonces, un reto funciona como un objetivo personal con fecha: se crea desde la web y la tabla es la tuya. Si lo que buscas hoy es competir con alguien de verdad, la función que ya lo hace son {{link}}.",
-
   "feature.challenges.platEyebrow": "Dónde funciona",
   "feature.challenges.platTitle": "Qué puedes hacer en cada sitio",
   "feature.challenges.platLead": "El progreso cuenta entrenes donde entrenes. Crear y consultar el reto, de momento, en la web.",
@@ -4688,7 +4457,6 @@
   "feature.challenges.plat7": "Silenciar los avisos de retos",
   "feature.challenges.plat8": "Que el reto se cierre solo al vencer",
   "feature.challenges.platNote": "El cierre al vencer lo escribe la app cuando quien creó el reto abre su lista; para el resto se reclasifica en pantalla. La app de Android se instala desde la descarga directa. En iOS todavía no hay versión publicada: se usa desde el navegador, con todo lo de la columna Web.",
-
   "feature.challenges.faq1q": "¿Puedo usar un reto solo para mí?",
   "feature.challenges.faq1a": "Sí, y hoy es su mejor uso: un objetivo con fecha límite y una tabla que se llena sola con lo que entrenas. «Cien dominadas este mes» deja de ser una intención y pasa a ser un número que puedes mirar.",
   "feature.challenges.faq2q": "¿Puedo invitar a mis amigos a un reto?",
@@ -4701,7 +4469,6 @@
   "feature.challenges.faq5a": "No. El reto lee tus entrenamientos y tus series tal como los registras. La única excepción es la métrica que te inventas tú, que va por tu cuenta.",
   "feature.challenges.faq6q": "¿Qué pasa cuando termina?",
   "feature.challenges.faq6a": "El reto pasa a tus finalizados con el resultado, y ahí se queda como historial de lo que te propusiste. Crear el siguiente son dos minutos.",
-
   "feature.challenges.linkRaces": "las carreras",
   "feature.challenges.linkCatalog": "el catálogo",
   "feature.challenges.linkProgress": "tu mejor marca",
@@ -4835,7 +4602,6 @@
   "feature.offline.card": "Abre sin señal, mantiene la sesión que estás haciendo y la retoma entre Android y la web con la misma cuenta.",
   "feature.offline.metaTitle": "Entrena sin conexión y sincroniza",
   "feature.offline.metaDesc": "La app abre sin señal, la sesión sigue funcionando y se retoma en el otro dispositivo por la serie exacta. Y decimos qué necesita conexión.",
-
   "feature.offline.h1": "Sin señal en el sótano. Sin excusas.",
   "feature.offline.heroLead": "La app abre aunque no tengas datos, la sesión que estás haciendo sigue funcionando entera y, si cierras y vuelves —o cambias de dispositivo—, apareces en la misma serie. Lo que se puede subir, se sube solo en cuanto hay red.",
   "feature.offline.heroBadge": "La sesión aguanta 24 h · se retoma en el otro dispositivo · misma cuenta",
@@ -4845,12 +4611,10 @@
   "feature.offline.mockWorkout": "Empuje · día 2",
   "feature.offline.mockExercise": "Fondos en paralelas",
   "feature.offline.mockCaption": "La misma serie en las dos pantallas, sin datos.",
-
   "feature.offline.linkCardio": "cardio",
   "feature.offline.linkCircuits": "circuito",
   "feature.offline.linkCatalog": "toda la biblioteca de ejercicios",
   "feature.offline.linkWorkout": "el entrenamiento del día",
-
   "feature.offline.whatEyebrow": "La app no depende de tu cobertura",
   "feature.offline.whatHeading": "Qué pasa exactamente sin señal",
   "feature.offline.whatLead": "Todas las apps de entrenamiento dicen que funcionan sin conexión y ninguna explica qué significa eso. Aquí significa esto, fila por fila.",
@@ -4888,7 +4652,6 @@
   "feature.offline.what10Offline": "En Android sí: los 1.578 ejercicios van dentro de la app. En el navegador la biblioteca pide su lista al servidor, así que sin conexión se queda corta.",
   "feature.offline.what10Back": "—",
   "feature.offline.whatLimit": "La fila siete es la que hasta hace poco no podíamos escribir así: las series de fuerza no tenían reintento y lo entrenado bajo tierra no llegaba nunca a tu cuenta. Ahora lo tienen, como el cardio, los circuitos y el agua. Queda un borde, y te lo contamos igual: deshacer un entrenamiento que ya se había subido necesita conexión en ese momento; sin ella vuelve a aparecer al reconectar. Preferimos decírtelo aquí que dejar que lo descubras el primer día.",
-
   "feature.offline.syncEyebrow": "Dos pantallas",
   "feature.offline.syncTitle": "Empieza en el ordenador, termina en el móvil",
   "feature.offline.syncLead": "Sin exportar nada, sin emparejar dispositivos y sin volver a empezar.",
@@ -4899,7 +4662,6 @@
   "feature.offline.sync3Title": "Sigues en la otra pantalla",
   "feature.offline.sync3Desc": "Abres la app en el móvil y apareces en la misma serie, con el mismo descanso y el mismo tiempo acumulado. No hay que buscar dónde te quedaste.",
   "feature.offline.syncNote": "Da igual en qué pantalla empieces {{link}}: es la misma cuenta en los dos sitios, no hay que exportar, importar ni migrar nada, y la sesión te espera hasta veinticuatro horas.",
-
   "feature.offline.instEyebrow": "Instalarla",
   "feature.offline.instTitle": "Dos formas, la misma cuenta",
   "feature.offline.instLead": "Puedes usar las dos a la vez: es lo que hace la mayoría.",
@@ -4908,7 +4670,6 @@
   "feature.offline.inst2Title": "En el navegador",
   "feature.offline.inst2Desc": "Funciona en cualquier navegador moderno y puedes añadirla a tu pantalla de inicio para que se abra a pantalla completa, como una app más. Las actualizaciones te preguntan antes de aplicarse, así que ninguna te va a interrumpir a mitad de un entrenamiento.",
   "feature.offline.instLimit": "En iPhone todavía no hay app nativa. Se usa la versión web desde Safari, que también se puede añadir a la pantalla de inicio y también abre sin conexión.",
-
   "feature.offline.platEyebrow": "Dónde funciona",
   "feature.offline.platTitle": "Qué puedes hacer en cada sitio",
   "feature.offline.platLead": "Casi todo funciona igual en los dos sitios. Las dos diferencias reales son la biblioteca de ejercicios sin conexión y los recordatorios con todo cerrado, y las dos van a favor de la app de Android.",
@@ -4922,7 +4683,6 @@
   "feature.offline.plat8": "Recordatorios con la app y el navegador cerrados",
   "feature.offline.plat9": "Aviso de que estás sin conexión, dentro de la app",
   "feature.offline.platNote": "La columna de iOS va vacía porque no hay app nativa de iPhone: en iPhone se usa la versión web desde Safari, así que la columna que te toca es la de «Web». La de Android se descarga directamente desde esta web, no desde Google Play.",
-
   "feature.offline.faq1q": "¿Pierdo el entreno si se cierra la app?",
   "feature.offline.faq1a": "No. La sesión en curso se guarda en el dispositivo en cada paso y, al volver a abrirla, estás en la misma serie hasta veinticuatro horas después. Incluso puedes seguirla desde el otro dispositivo.",
   "feature.offline.faq2q": "¿Puedo entrenar sin cobertura?",
@@ -4935,7 +4695,6 @@
   "feature.offline.faq5a": "Todavía no hay app nativa de iOS. Puedes usar la versión web desde Safari e instalarla en tu pantalla de inicio: se abre a pantalla completa y también funciona sin conexión.",
   "feature.offline.faq6q": "¿Tengo que pasar mis datos de un dispositivo a otro?",
   "feature.offline.faq6a": "No. Es la misma cuenta en los dos sitios: no hay que exportar, importar ni emparejar nada.",
-
   "plan.composer.reopen": "CAMBIAR PLAN",
   "plan.axis.when": "¿Para cuándo?",
   "plan.axis.with": "¿Con qué?",
@@ -4986,7 +4745,6 @@
   "plan.week.kicker": "Tu semana",
   "plan.week.regenerateDay": "Regenerar este día",
   "plan.jobQueued": "Plan semanal en cola. Te avisamos al terminar.",
-
   "battle.kicker": "BATALLA DE CIRCUITO",
   "battle.title": "Batalla",
   "battle.newBattle": "Nueva batalla",
@@ -5103,12 +4861,10 @@
   "battle.inviteUnavailableHint": "Pide a quien te invitó que te mande un enlace nuevo.",
   "battle.openInApp": "Las batallas se juegan en la app. Ábrela para unirte.",
   "battle.getTheApp": "Descargar la app",
-
   "battle.stateResting": "Descanso",
   "battle.stateIdle": "Sin señal",
   "battle.stateFinished": "Terminó",
   "battle.stateStarting": "Empezando",
-
   "battle.historyTitle": "Batallas",
   "battle.historyKicker": "TU HISTORIAL",
   "battle.historyRowDesc": "Historial, marcas y comparativa",
@@ -5124,7 +4880,6 @@
   "battle.noStoredResult": "Esta batalla terminó antes de que se guardaran los resultados.",
   "battle.rankOf": "{{rank}}.º de {{total}}",
   "battle.compare": "Comparativa",
-
   "battle.wonTitle": "Has ganado",
   "battle.tiedTitle": "Empate",
   "battle.soloTitle": "Circuito completado",
@@ -5136,7 +4891,6 @@
   "battle.shareResult": "Compartir resultado",
   "battle.sharePreparing": "Generando…",
   "battle.linkCopied": "Enlace copiado: pégalo en un chat para invitar.",
-
   "update.requiredTitle": "Actualiza la app",
   "update.requiredBody": "Esta versión ya no es compatible. Actualiza para seguir entrenando.",
   "update.optionalTitle": "Hay una versión nueva",
@@ -5145,7 +4899,6 @@
   "update.ctaShort": "Actualizar",
   "update.reasonSecurity": "Esta versión tiene un fallo de seguridad ya corregido. Actualiza para seguir entrenando.",
   "update.reasonIncompatible": "Esta versión ya no puede leer tus datos correctamente. Actualiza para seguir entrenando.",
-
   "install.title": "Instala Calistenia como app",
   "install.body": "Recibe notificaciones, accede sin conexión y abre más rápido desde tu pantalla de inicio",
   "install.install": "Instalar",
@@ -5207,7 +4960,6 @@
   "discoverySurvey.goalOther": "Otra cosa",
   "discoverySurvey.notNow": "Ahora no",
   "discoverySurvey.submit": "Enviar",
-
   "home.greeting.morning": "Buenos días",
   "home.greeting.afternoon": "Buenas tardes",
   "home.greeting.evening": "Buenas noches",
@@ -5488,7 +5240,6 @@
   "community.empty.hint": "Sigue a tus amigos para ver sus entrenos, animarles y competir en el ranking de la semana.",
   "community.loadError": "No hemos podido cargar tu comunidad. Revisa la conexión e inténtalo de nuevo.",
   "community.retry": "Reintentar",
-
   "train.kicker": "Tu programa",
   "train.noProgramTitle": "Sin programa",
   "train.noProgramBody": "Elige un programa y aquí verás tu semana, fase y progreso.",
@@ -5564,7 +5315,6 @@
   "quickGuide.communityBody": "Actividad de tus amigos, retos, batallas, ranking y carreras.",
   "quickGuide.profileTitle": "Perfil",
   "quickGuide.profileBody": "Toca tu foto arriba a la derecha: objetivo semanal, recordatorios, cuerpo, idioma y cuenta.",
-  "nutrition.tabs.fasting": "AYUNOS",
   "fasting.title": "Ayunos",
   "fasting.subtitle": "Tus tiempos, tus metas y tu historial, en un solo lugar.",
   "fasting.active": "Ayuno en curso",
@@ -5665,6 +5415,131 @@
   "fasting.error.load": "No se pudieron cargar tus ayunos. Reintenta antes de guardar cambios.",
   "fasting.error.save": "No se pudo guardar el cambio. Reintenta; tu registro anterior se conserva.",
   "fasting.error.conflict": "Este ayuno cambió en otro dispositivo. Actualiza y vuelve a abrirlo antes de guardar.",
+  "auth.loginTitle": "BIENVENIDO DE VUELTA",
+  "auth.signupTitle": "EMPIEZA HOY",
+  "auth.loginLead": "Sigue justo donde lo dejaste.",
+  "auth.signupLead": "Crea tu cuenta y recibe un plan para tu nivel.",
+  "auth.namePlaceholder": "Cómo te llamamos",
+  "auth.emailPlaceholder": "tu@email.com",
+  "auth.passwordPlaceholderSignup": "Mínimo 8 caracteres",
+  "auth.showPassword": "Mostrar contraseña",
+  "auth.hidePassword": "Ocultar contraseña",
+  "auth.strength.weak": "Justa",
+  "auth.strength.good": "Buena",
+  "auth.strength.strong": "Fuerte",
+  "auth.errors.nameRequired": "Dinos cómo te llamas.",
+  "auth.errors.emailRequired": "Escribe tu email.",
+  "auth.errors.emailInvalid": "Ese email no parece válido.",
+  "auth.errors.passwordRequired": "Escribe tu contraseña.",
+  "auth.errors.passwordShort": "Usa al menos 8 caracteres.",
+  "auth.forgotPassword": "¿Olvidaste tu contraseña?",
+  "auth.resetTitle": "RECUPERA TU CUENTA",
+  "auth.resetLead": "Te enviamos un enlace para crear una contraseña nueva.",
+  "auth.resetSend": "Enviar enlace",
+  "auth.resetSent": "Si hay una cuenta con ese email, el enlace ya va en camino. Revisa también spam.",
+  "auth.resetError": "No pudimos enviar el enlace. Inténtalo de nuevo.",
+  "auth.backToLogin": "Volver a iniciar sesión",
+  "auth.consentPrefix": "Al crear tu cuenta aceptas las",
+  "onboarding.stepOf": "Paso {{current}} de {{total}}",
+  "onboarding.errors.weightRange": "Escribe un peso entre 30 y 300 kg.",
+  "onboarding.errors.heightRange": "Escribe una altura entre 100 y 250 cm.",
+  "onboarding.errors.ageRange": "Escribe una edad entre 13 y 99.",
+  "onboarding.errors.invalidNumber": "Escribe solo números.",
+  "onboarding.weightLabel": "Peso",
+  "onboarding.heightLabel": "Altura",
+  "onboarding.ageLabel": "Edad",
+  "onboarding.unitKg": "kg",
+  "onboarding.unitCm": "cm",
+  "onboarding.unitYears": "años",
+  "onboarding.basicsWhy": "Solo para calcular tus calorías y elegir programa.",
+  "onboarding.sexWhy": "Cambia la fórmula de calorías.",
+  "onboarding.essentialsLevelWhy": "Si dudas, elige el más bajo: puedes subir cuando quieras.",
+  "onboarding.primaryGoalMuscleDesc": "Más fuerza y volumen",
+  "onboarding.primaryGoalFatLossDesc": "Definir y bajar grasa",
+  "onboarding.primaryGoalRecompDesc": "Ganar músculo y perder grasa",
+  "onboarding.primaryGoalEnduranceDesc": "Aguantar más repeticiones",
+  "onboarding.primaryGoalSkillsDesc": "Pull-ups, handstand, planche",
+  "onboarding.primaryGoalHealthDesc": "Moverte mejor cada día",
+  "onboarding.welcomeStep1": "Sobre ti",
+  "onboarding.welcomeStep2": "Tu objetivo y nivel",
+  "onboarding.welcomeStep3": "Entrena hoy",
+  "onboarding.welcomeStep1Desc": "Para ajustar el plan y las calorías",
+  "onboarding.welcomeStep2Desc": "Para elegir el programa correcto",
+  "onboarding.welcomeStep3Desc": "Tu primera sesión queda lista",
+  "onboarding.welcomeHello": "Bienvenido, {{name}}",
+  "onboarding.welcomeHelloDefault": "Bienvenido",
+  "onboarding.welcomeTitle": "ARMEMOS TU PLAN",
+  "onboarding.welcomeLead": "Unos 2 minutos. Puedes cambiarlo todo después.",
+  "onboarding.sexForCalories": "Sexo · para la fórmula de calorías",
+  "onboarding.bmiLabel": "Tu IMC",
+  "onboarding.yourLevel": "Tu nivel",
+  "onboarding.noneContinue": "Nada de esto, continuar",
+  "onboarding.pickedForYou": "Elegido para ti",
+  "onboarding.suggested": "Sugerido",
+  "onboarding.otherPrograms": "Otros programas",
+  "onboarding.startProgram": "Empezar este programa",
+  "onboarding.weeksShort": "semanas",
+  "onboarding.levelShort": "nivel",
+  "onboarding.reminderExample": "Ejemplo",
+  "onboarding.reminderExampleTitle": "Hora de entrenar",
+  "onboarding.reminderExampleBody": "Tu sesión de hoy está lista.",
+  "auth.signupHeadline": "TU CUERPO ES EL GIMNASIO",
+  "auth.orEmail": "o con tu correo",
+  "exerciseLibrary.category.lumbar": "Lumbar",
+  "exerciseLibrary.category.movilidad": "Movilidad",
+  "exerciseLibrary.category.skill": "Skill",
+  "exerciseDetail.category.yoga": "Yoga",
+  "exerciseDetail.category.cardio": "Cardio",
+  "session.introReady": "LISTO PARA ENTRENAR",
+  "session.introExercises": "ejercicios",
+  "session.introFirstUp": "EMPIEZAS CON",
+  "session.introThen": "DESPUÉS",
+  "session.introStart": "EMPEZAR",
+  "session.introHint": "Cuenta atrás de {{seconds}} s · suena en los últimos 3",
+  "session.introGetReady": "PREPÁRATE",
+  "session.introSkip": "EMPEZAR YA",
+  "session.cueSound": "Sonido",
+  "session.cueVibrate": "Vibración",
+  "session.cueScreen": "Pantalla",
+  "session.cueMoreSettings": "Más ajustes de aviso",
+  "session.cueSettingsTitle": "AVISOS",
+  "session.cueSettingsHint": "Ajustes de sonido y destello de la cuenta atrás",
+  "session.cueFlash": "Destello de pantalla",
+  "session.cueFlashHint": "La pantalla late con cada tic, sin depender del audio",
+  "session.cueTestSound": "PROBAR SONIDO",
+  "session.cueSaved": "Todo se guarda para tus próximas sesiones",
+  "session.introSummary": "{{exercises}} ejercicios · {{sets}} series",
+  "session.introRoutine": "TU RUTINA · TOCA PARA VER EL DETALLE",
+  "session.introStartHere": "Empiezas aquí",
+  "session.introTimed": "Por tiempo",
+  "session.introNext": "Después",
+  "session.introRestLine": "Descanso {{seconds}} s entre series.",
+  "session.introCountdownLabel": "Cuenta atrás",
+  "session.introNoCountdown": "Sin cuenta",
+  "session.introHintNone": "Empieza al instante",
+  "session.routineTitle": "RUTINA",
+  "session.routineHint": "Toca un ejercicio para saltar a él",
+  "session.routineOpen": "Ver toda la rutina",
+  "session.helpTitle": "¿No sabes cómo se hace?",
+  "session.helpVideo": "Ver vídeo",
+  "session.helpPhotos": "Fotos",
+  "session.logRowReps": "Repeticiones",
+  "session.logRowLast": "Última vez: {{value}}",
+  "session.logRowNoLast": "Sin registro previo",
+  "session.logRowSame": "igual que la última vez",
+  "session.logRowVsLast": "{{delta}} vs última vez",
+  "session.logRowRepsLess": "Una repetición menos",
+  "session.logRowRepsMore": "Una repetición más",
+  "session.logRowWeight": "Lastre",
+  "session.logRowWeightHint": "Peso extra",
+  "session.logRowNoWeight": "sin lastre",
+  "session.logRowWeightLess": "Menos lastre",
+  "session.logRowWeightMore": "Más lastre",
+  "session.logRowEffort": "Esfuerzo",
+  "session.logRowEffortHint": "RPE · opcional (10 = máximo)",
+  "session.logAddNote": "+ Añadir nota",
+  "session.logButton": "REGISTRAR SERIE · {{label}}",
+  "nutrition.tabs.fasting": "AYUNOS",
   "formCheck.button": "Revisar mi técnica",
   "formCheck.title": "Revisión de técnica",
   "formCheck.title.pushup": "Revisión de flexiones",
@@ -5723,59 +5598,11 @@
   "formCheck.disclaimer.squat": "Orientativo, no sustituye a un entrenador. El ángulo de la rodilla tiene un margen de error de unos 5°, y los umbrales de sentadilla aún no se han contrastado con vídeos reales.",
   "formCheck.useReps": "Usar {{count}} repeticiones",
   "formCheck.useRepsHint": "Rellena las repeticiones en el editor de la serie. No se guarda nada hasta que lo confirmes.",
-  "auth.loginTitle": "BIENVENIDO DE VUELTA",
-  "auth.signupTitle": "EMPIEZA HOY",
-  "auth.loginLead": "Sigue justo donde lo dejaste.",
-  "auth.signupLead": "Crea tu cuenta en menos de un minuto.",
-  "auth.namePlaceholder": "Cómo te llamamos",
-  "auth.emailPlaceholder": "tu@email.com",
-  "auth.passwordPlaceholderSignup": "Mínimo 8 caracteres",
-  "auth.showPassword": "Mostrar contraseña",
-  "auth.hidePassword": "Ocultar contraseña",
-  "auth.strength.weak": "Justa",
-  "auth.strength.good": "Buena",
-  "auth.strength.strong": "Fuerte",
-  "auth.errors.nameRequired": "Dinos cómo te llamas.",
-  "auth.errors.emailRequired": "Escribe tu email.",
-  "auth.errors.emailInvalid": "Ese email no parece válido.",
-  "auth.errors.passwordRequired": "Escribe tu contraseña.",
-  "auth.errors.passwordShort": "Usa al menos 8 caracteres.",
-  "auth.forgotPassword": "¿Olvidaste tu contraseña?",
-  "auth.resetTitle": "RECUPERA TU CUENTA",
-  "auth.resetLead": "Te enviamos un enlace para crear una contraseña nueva.",
-  "auth.resetSend": "Enviar enlace",
-  "auth.resetSent": "Si hay una cuenta con ese email, el enlace ya va en camino. Revisa también spam.",
-  "auth.resetError": "No pudimos enviar el enlace. Inténtalo de nuevo.",
-  "auth.backToLogin": "Volver a iniciar sesión",
-  "auth.consentPrefix": "Al crear tu cuenta aceptas las",
   "auth.perk1": "Programas guiados, sin material",
   "auth.perk2": "Series, rachas y récords en un solo sitio",
   "auth.perk3": "Un plan que se adapta a tu nivel",
-  "onboarding.stepOf": "Paso {{current}} de {{total}}",
-  "onboarding.errors.weightRange": "Escribe un peso entre 30 y 300 kg.",
-  "onboarding.errors.heightRange": "Escribe una altura entre 100 y 250 cm.",
-  "onboarding.errors.ageRange": "Escribe una edad entre 13 y 99.",
-  "onboarding.errors.invalidNumber": "Escribe solo números.",
-  "onboarding.weightLabel": "Peso",
-  "onboarding.heightLabel": "Altura",
-  "onboarding.ageLabel": "Edad",
-  "onboarding.unitKg": "kg",
-  "onboarding.unitCm": "cm",
-  "onboarding.unitYears": "años",
-  "onboarding.basicsWhy": "Solo lo usamos para ajustar tus calorías y elegir un programa a tu medida.",
-  "onboarding.sexWhy": "Cambia la fórmula de calorías.",
-  "onboarding.essentialsLevelWhy": "Si dudas, elige el más bajo: puedes subir cuando quieras.",
-  "onboarding.primaryGoalMuscleDesc": "Más fuerza y volumen",
-  "onboarding.primaryGoalFatLossDesc": "Definir y bajar grasa",
-  "onboarding.primaryGoalRecompDesc": "Ganar músculo y perder grasa",
-  "onboarding.primaryGoalEnduranceDesc": "Aguantar más repeticiones",
-  "onboarding.primaryGoalSkillsDesc": "Pull-ups, handstand, planche",
-  "onboarding.primaryGoalHealthDesc": "Moverte mejor cada día",
   "onboarding.welcomeKicker": "Tu primer paso",
   "onboarding.welcomeHeadline": "Un plan hecho para ti, en 2 minutos.",
-  "onboarding.welcomeStep1": "Cuéntanos lo básico",
-  "onboarding.welcomeStep2": "Elige tu programa",
-  "onboarding.welcomeStep3": "Entrena hoy mismo",
   "exercise3d.drag": "Arrastra para girar",
   "exercise3d.play": "Reproducir",
   "exercise3d.pause": "Pausar",

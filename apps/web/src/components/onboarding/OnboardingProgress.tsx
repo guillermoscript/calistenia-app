@@ -1,53 +1,46 @@
-import type { ReactNode } from 'react'
 import { ChevronLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { cn } from '../../lib/utils'
 
 interface Props {
-  /** Índice 0-based del paso actual. */
-  step: number
-  totalSteps: number
-  /** Sin handler (bienvenida / último paso) no se pinta el botón de volver. */
+  /** Número 1-based de la pregunta actual. */
+  current: number
+  total: number
   onBack?: () => void
-  /** Hueco derecho de la fila (selector de idioma). */
-  right?: ReactNode
 }
 
 /**
- * Cabecera del onboarding: volver, «Paso X de N» y una barra continua. Una
- * barra que se llena transmite «ya casi» mejor que N puntos, y el botón de
- * volver vive aquí para que cada paso tenga una sola acción principal.
+ * Cabecera de las preguntas: volver, un tramo por pregunta y «n/N». Solo cuenta
+ * los pasos que preguntan algo (ni la bienvenida ni el cierre).
  */
-export function OnboardingProgress({ step, totalSteps, onBack, right }: Props) {
+export function OnboardingProgress({ current, total, onBack }: Props) {
   const { t } = useTranslation()
-  const pct = totalSteps > 1 ? Math.round(((step + 1) / totalSteps) * 100) : 100
 
   return (
-    <div className="mb-6">
-      <div className="mb-3 flex h-8 items-center justify-between">
-        {onBack ? (
-          <button
-            type="button"
-            onClick={onBack}
-            aria-label={t('onboarding.back')}
-            className="-ml-2 flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ChevronLeft className="size-5" />
-          </button>
-        ) : <span className="size-8" />}
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-          {t('onboarding.stepOf', { current: step + 1, total: totalSteps })}
-        </span>
-        <div className="flex min-w-8 justify-end">{right}</div>
-      </div>
+    <div className="mb-6 flex h-11 items-center gap-3">
+      {onBack && (
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label={t('onboarding.back')}
+          className="-ml-3 flex size-11 shrink-0 items-center justify-center rounded-full text-foreground"
+        >
+          <ChevronLeft className="size-5" />
+        </button>
+      )}
       <div
         role="progressbar"
+        aria-label={t('onboarding.stepOf', { current, total })}
         aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={pct}
-        className="h-1 overflow-hidden rounded-full bg-border"
+        aria-valuemax={total}
+        aria-valuenow={current}
+        className="flex flex-1 gap-1"
       >
-        <div className="h-full rounded-full bg-lime transition-[width] duration-500 ease-out" style={{ width: `${pct}%` }} />
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={cn('h-[3px] flex-1 rounded-full transition-colors duration-500', i < current ? 'bg-lime' : 'bg-border')} />
+        ))}
       </div>
+      <span aria-hidden className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground">{current}/{total}</span>
     </div>
   )
 }

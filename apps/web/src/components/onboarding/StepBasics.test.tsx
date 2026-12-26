@@ -26,7 +26,7 @@ describe('StepBasics', () => {
   })
   it('acepta altura en metros y muestra el IMC', () => {
     const onContinue = mount({ weight: '72', height: '1,75', age: '28', sex: 'male' })
-    expect(screen.getByText(/onboarding.bmiCurrent/)).toBeTruthy()
+    expect(screen.getByText('onboarding.bmiLabel')).toBeTruthy()
     fireEvent.click(screen.getByText('onboarding.continueBtn'))
     expect(onContinue).toHaveBeenCalledTimes(1)
   })

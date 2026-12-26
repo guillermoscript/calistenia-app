@@ -24,9 +24,10 @@ interface AuthPageProps {
 type Mode = 'login' | 'signup' | 'reset'
 type FieldName = 'displayName' | 'email' | 'password'
 
+// Campos de una sola línea inferior: la estructura la dan las reglas, no las cajas.
 const INPUT_CLS =
-  'w-full h-12 px-3.5 rounded-xl border bg-background text-base md:text-sm text-foreground placeholder:text-muted-foreground/60 ' +
-  'transition-colors focus:outline-none focus:border-lime/60 focus:ring-4 focus:ring-lime/10'
+  'w-full h-11 border-0 border-b bg-transparent px-0 text-base text-foreground placeholder:text-muted-foreground/50 ' +
+  'transition-colors focus:outline-none focus:border-lime'
 
 function Field({
   id, label, error, hint, trailing, children,
@@ -41,7 +42,7 @@ function Field({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+        <label htmlFor={id} className={cn('font-mono text-[11px] uppercase tracking-[0.14em]', error ? 'text-red-400' : 'text-muted-foreground')}>
           {label}
         </label>
         {trailing}
@@ -151,30 +152,23 @@ export default function AuthPage({ signInWithGoogle, signInWithEmail, signUpWith
   const strength = passwordStrength(password)
   const strengthLabel = strength === 3 ? t('auth.strength.strong') : strength === 2 ? t('auth.strength.good') : t('auth.strength.weak')
   const busy = isLoading || resetState === 'sending'
-  const borderFor = (f: FieldName) => (shown(f) ? 'border-red-500/50' : 'border-border')
+  const borderFor = (f: FieldName) => (shown(f) ? 'border-red-400' : 'border-border')
   const describe = (f: FieldName, hasHint = false) => (shown(f) ? `${f}-error` : hasHint ? `${f}-hint` : undefined)
 
-  const title = mode === 'reset' ? t('auth.resetTitle') : mode === 'signup' ? t('auth.signupTitle') : t('auth.loginTitle')
+  const title = mode === 'reset' ? t('auth.resetTitle') : mode === 'signup' ? t('auth.signupHeadline') : t('auth.loginTitle')
   const lead = mode === 'reset' ? t('auth.resetLead') : mode === 'signup' ? t('auth.signupLead') : t('auth.loginLead')
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background">
-      {/* Resplandor lima apenas insinuado: da profundidad sin competir con el formulario. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"
-        style={{ background: 'radial-gradient(60% 100% at 50% 0%, hsl(var(--lime) / 0.10), transparent 70%)' }}
-      />
-
-      <div className="relative mx-auto flex min-h-screen w-full max-w-sm flex-col justify-center px-6 py-8">
-        <div className="mb-6 flex items-center justify-center gap-2.5">
-          <img src="/logo.png" alt="" className="size-8 rounded-lg" />
-          <span className="font-bebas text-2xl tracking-[0.15em] text-foreground">CALISTENIA</span>
+    <div className="flex min-h-[100dvh] justify-center bg-background px-6 sm:items-center sm:py-8">
+      <div className="flex w-full max-w-sm flex-col pt-4">
+        <div className="flex h-11 items-center gap-2">
+          <img src="/logo-bg-less.png" alt="" className="-ml-2 size-11" />
+          <span className="font-bebas text-[22px] tracking-[0.14em] text-foreground">CALISTENIA</span>
         </div>
 
-        <div className="mb-6 text-center">
-          <h1 className="font-bebas text-[40px] leading-none tracking-wide text-foreground">{title}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{lead}</p>
+        <div className="mb-6 mt-7">
+          <h1 className="text-balance font-bebas text-[54px] leading-[0.95] tracking-wide text-foreground">{title}</h1>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{lead}</p>
         </div>
 
         {authError && mode !== 'reset' && (
@@ -189,7 +183,7 @@ export default function AuthPage({ signInWithGoogle, signInWithEmail, signUpWith
               type="button"
               onClick={signInWithGoogle}
               disabled={busy}
-              className="flex h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-border bg-card text-sm font-medium text-foreground transition-colors hover:border-foreground/25 disabled:opacity-50"
+              className="flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[14px] border border-border text-[15px] font-medium text-foreground transition-colors hover:border-foreground/25 disabled:opacity-50"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
@@ -202,7 +196,7 @@ export default function AuthPage({ signInWithGoogle, signInWithEmail, signUpWith
 
             <div className="my-5 flex items-center gap-3">
               <div className="h-px flex-1 bg-border" />
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{t('common.or')}</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{t('auth.orEmail')}</span>
               <div className="h-px flex-1 bg-border" />
             </div>
           </>
@@ -299,7 +293,7 @@ export default function AuthPage({ signInWithGoogle, signInWithEmail, signUpWith
             <button
               type="submit"
               disabled={busy}
-              className="mt-1 h-12 w-full rounded-xl bg-lime font-bebas text-xl tracking-wide text-lime-foreground transition-all hover:bg-lime/90 active:scale-[0.99] disabled:opacity-50"
+              className="mt-3 h-14 w-full rounded-[14px] bg-lime font-bebas text-[22px] uppercase tracking-wider text-lime-foreground transition-all hover:bg-lime/90 active:scale-[0.99] disabled:opacity-50"
             >
               {busy
                 ? t('common.loading')
@@ -308,26 +302,18 @@ export default function AuthPage({ signInWithGoogle, signInWithEmail, signUpWith
           </form>
         )}
 
+        {/* En móvil el cierre baja al borde inferior; en escritorio va seguido. */}
+        <div className="mt-auto pb-5 pt-4 sm:mt-0">
         {mode === 'signup' && (
-          <>
-            <p className="mt-4 text-center text-[11px] leading-relaxed text-muted-foreground">
-              {t('auth.consentPrefix')}{' '}
-              <Link to="/legal#terms" className="text-foreground/80 underline-offset-2 hover:underline">{t('auth.terms')}</Link>{' '}
-              {t('common.and')}{' '}
-              <Link to="/legal#privacy" className="text-foreground/80 underline-offset-2 hover:underline">{t('auth.privacy')}</Link>.
-            </p>
-            <ul className="mt-5 flex flex-col gap-1.5 border-t border-border pt-4">
-              {(['auth.perk1', 'auth.perk2', 'auth.perk3'] as const).map(key => (
-                <li key={key} className="flex items-center gap-2.5 text-xs text-muted-foreground">
-                  <Check className="size-3.5 shrink-0 text-lime" aria-hidden />
-                  {t(key)}
-                </li>
-              ))}
-            </ul>
-          </>
+          <p className="mb-3.5 text-center text-[11px] leading-relaxed text-muted-foreground">
+            {t('auth.consentPrefix')}{' '}
+            <Link to="/legal#terms" className="text-foreground/80 underline underline-offset-2">{t('auth.terms')}</Link>{' '}
+            {t('common.and')}{' '}
+            <Link to="/legal#privacy" className="text-foreground/80 underline underline-offset-2">{t('auth.privacy')}</Link>.
+          </p>
         )}
 
-        <p className="mt-6 text-center text-sm text-muted-foreground">
+        <p className="text-center text-sm text-muted-foreground">
           {mode === 'login' && (
             <>
               {t('auth.noAccount')}{' '}
@@ -352,6 +338,7 @@ export default function AuthPage({ signInWithGoogle, signInWithEmail, signUpWith
             <Link to="/legal#terms" className="transition-colors hover:text-foreground">{t('auth.terms')}</Link>
           </div>
         )}
+        </div>
       </div>
     </div>
   )

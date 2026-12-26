@@ -17,19 +17,19 @@ interface Props {
 export function StepFooter({ onContinue, saving, disabled, continueLabel, onSkip, skipLabel }: Props) {
   const { t } = useTranslation()
   return (
-    <View className="mt-6">
+    <View className="mt-auto pt-6">
       <Button
         onPress={onContinue}
         disabled={saving || disabled}
-        className="h-12 w-full bg-lime active:bg-lime/90"
+        className="h-14 w-full rounded-[14px] bg-lime active:bg-lime/90"
       >
-        <Text className="font-bebas text-xl tracking-wide text-lime-foreground">
+        <Text className="font-bebas text-[22px] uppercase tracking-wider text-lime-foreground">
           {saving ? t('onboarding.saving') : (continueLabel ?? t('onboarding.continueBtn'))}
         </Text>
       </Button>
       {onSkip ? (
-        <Pressable onPress={onSkip} hitSlop={8} className="mt-4 active:opacity-60">
-          <Text className="text-center text-xs text-muted-foreground">
+        <Pressable onPress={onSkip} className="mt-1.5 h-11 justify-center active:opacity-60">
+          <Text className="text-center text-[13px] text-muted-foreground">
             {skipLabel ?? t('onboarding.skipForNow')}
           </Text>
         </Pressable>

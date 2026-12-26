@@ -18,12 +18,12 @@ interface Props {
 export function StepFooter({ onContinue, saving, disabled, continueLabel, onSkip, skipLabel }: Props) {
   const { t } = useTranslation()
   return (
-    <div className="sticky bottom-0 -mx-4 mt-8 bg-gradient-to-t from-background via-background to-transparent px-4 pb-4 pt-6">
+    <div className="sticky bottom-0 mt-auto bg-background pb-4 pt-4">
       <Button
         variant="limeSolid"
         onClick={onContinue}
         disabled={saving || disabled}
-        className="h-12 w-full rounded-xl font-bebas text-xl tracking-wide"
+        className="h-14 w-full rounded-[14px] font-bebas text-[22px] uppercase tracking-wider"
       >
         {saving ? t('onboarding.saving') : continueLabel ?? t('onboarding.continueBtn')}
       </Button>
@@ -31,7 +31,7 @@ export function StepFooter({ onContinue, saving, disabled, continueLabel, onSkip
         <button
           type="button"
           onClick={onSkip}
-          className="mt-3 w-full text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
+          className="mt-1.5 h-11 w-full text-center text-[13px] text-muted-foreground transition-colors hover:text-foreground"
         >
           {skipLabel ?? t('onboarding.skipForNow')}
         </button>

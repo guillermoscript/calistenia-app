@@ -308,32 +308,28 @@ export default function OnboardingFlow({
     : step === reminderStep ? programStep
     : null
 
-  const { t, i18n } = useTranslation()
-  const currentLang = i18n.language.startsWith('en') ? 'en' : 'es'
+  const { t } = useTranslation()
+
+  // Solo cuentan las pantallas que preguntan algo.
+  const questionSteps = needsProfile
+    ? [profileStep, essentialsStep, healthStep, programStep, reminderStep]
+    : [programStep, reminderStep]
+  const questionNumber = questionSteps.indexOf(step) + 1
 
   const firstName = displayName?.split(/[\s@]/)[0] || ''
   const currentWeightNum = parseDecimal(basics.weight)
 
   return (
-    <div className="min-h-screen bg-background flex justify-center px-4 pt-4 pb-0 sm:items-center">
+    <div className="flex min-h-[100dvh] justify-center bg-background px-6 pt-4 sm:items-center">
       <style>{`@keyframes fadeUp { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }`}</style>
-      <div className="w-full max-w-md">
-        <OnboardingProgress
-          step={step}
-          totalSteps={totalSteps}
-          onBack={backTarget === null ? undefined : () => goToStep(backTarget)}
-          // Selector de idioma: visible durante todo el onboarding.
-          right={
-            <button
-              type="button"
-              onClick={() => i18n.changeLanguage(currentLang === 'es' ? 'en' : 'es')}
-              aria-label={currentLang === 'es' ? 'Switch to English' : 'Cambiar a español'}
-              className="h-8 rounded-full border border-border px-3 font-mono text-[11px] uppercase tracking-wide text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {currentLang === 'es' ? 'EN' : 'ES'}
-            </button>
-          }
-        />
+      <div className="flex w-full max-w-md flex-col">
+        {questionNumber > 0 && (
+          <OnboardingProgress
+            current={questionNumber}
+            total={questionSteps.length}
+            onBack={backTarget === null ? undefined : () => goToStep(backTarget)}
+          />
+        )}
 
         {saveError && (
           <div className="mb-3 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 font-mono text-xs tracking-wide text-red-400">

@@ -27,14 +27,14 @@ test.describe('Auth', () => {
   test('muestra pantalla de login al entrar sin sesión', async ({ page }) => {
     await page.goto('/auth')
     await expect(page.getByText('CALISTENIA').first()).toBeVisible()
-    await expect(page.getByPlaceholder(/^email$/i)).toBeVisible()
+    await expect(page.getByLabel(/^(email|correo.*)$/i)).toBeVisible()
     await expect(page.getByRole('button', { name: /sign in|iniciar sesión/i })).toBeVisible()
   })
 
   test('error con credenciales incorrectas', async ({ page }) => {
     await page.goto('/auth')
-    await page.getByPlaceholder(/^email$/i).fill('noexiste@test.com')
-    await page.getByPlaceholder(/^password$|^contraseña$/i).fill('wrongpassword')
+    await page.getByLabel(/^(email|correo.*)$/i).fill('noexiste@test.com')
+    await page.getByLabel(/^(password|contraseña)$/i).fill('wrongpassword')
     await page.getByRole('button', { name: /sign in|iniciar sesión/i }).click()
     // Error message is "Failed to authenticate." in EN
     await expect(page.getByText(/failed to authenticate|email o contraseña incorrectos/i).first()).toBeVisible({ timeout: 8000 })
