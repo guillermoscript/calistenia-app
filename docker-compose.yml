@@ -16,6 +16,8 @@ services:
       args:
         VITE_AI_API_URL: http://localhost:3001
         VITE_VAPID_PUBLIC_KEY: ${VITE_VAPID_PUBLIC_KEY:-}
+        VITE_DISABLE_TELEMETRY: ${VITE_DISABLE_TELEMETRY:-}
+        VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
     container_name: calistenia-app
     restart: unless-stopped
     ports:
