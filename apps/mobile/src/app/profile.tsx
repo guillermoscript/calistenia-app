@@ -3,7 +3,7 @@
 // grupos —Entrenamiento, Cuerpo y App—, una fila por tema. Lo que se edita se
 // despliega aquí mismo, lo que es otra pantalla navega.
 import { useEffect, useState } from 'react'
-import { View, ScrollView, Linking, Switch, Alert, Pressable } from 'react-native'
+import { View, Linking, Switch, Alert, Pressable } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
@@ -50,6 +50,7 @@ import {
 } from '@calistenia/core/types/onboarding'
 import { Chip } from '@/components/ui/chip'
 import { Textarea } from '@/components/ui/textarea'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { Sentry } from '@/lib/instrument'
 
 type SaveState = 'idle' | 'saving' | 'saved'
@@ -346,7 +347,7 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top']}>
-      <ScrollView contentContainerStyle={CONTENT_STYLE} {...keepScroll}>
+      <FormScrollView contentContainerStyle={CONTENT_STYLE} {...keepScroll}>
         {/* Pantalla de pila desde #859: se llega desde el avatar de cada pestaña. */}
         <View className="flex-row items-center gap-1 pt-1">
           <BackButton />
@@ -796,7 +797,7 @@ export default function ProfileScreen() {
         <Text className="mt-2 text-center font-mono text-[9px] tracking-[2px] text-muted-foreground/50">
           v{Constants.expoConfig?.version || '1.0.0'}
         </Text>
-      </ScrollView>
+      </FormScrollView>
 
       <ChangelogHistory visible={historyOpen} onClose={() => setHistoryOpen(false)} />
       <DiscoverSheet visible={discoverOpen} onClose={() => setDiscoverOpen(false)} />

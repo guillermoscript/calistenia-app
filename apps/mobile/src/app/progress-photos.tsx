@@ -13,6 +13,7 @@ import {
   ActivityIndicator,
   useWindowDimensions,
 } from 'react-native'
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
@@ -329,131 +330,133 @@ export default function ProgressPhotosScreen() {
 
       {/* Upload sheet (native Modal — slide, non-gesture escape via backdrop / ✕) */}
       <Modal visible={uploadOpen} transparent animationType="slide" onRequestClose={closeUpload}>
-        <Pressable className="flex-1 justify-end bg-black/60" onPress={closeUpload}>
-          <Pressable
-            onPress={(e) => e.stopPropagation()}
-            className="gap-4 rounded-t-3xl border-t border-border bg-background px-4 pb-8 pt-3"
-          >
-            {/* Drag handle + title row */}
-            <View className="items-center">
-              <View className="h-1 w-10 rounded-full bg-border" />
-            </View>
-            <View className="flex-row items-center justify-between">
-              <Text className="font-bebas text-2xl text-foreground">
-                {t('progress.bodyPhotos.newPhoto') || 'Nueva foto'}
-              </Text>
-              <Pressable onPress={closeUpload} hitSlop={8} className="size-8 items-center justify-center">
-                <X size={22} color={MUTED} />
-              </Pressable>
-            </View>
-
-            {/* Image picker / preview */}
-            {uri ? (
-              <Pressable onPress={() => setUri(null)} className="overflow-hidden rounded-xl border border-border">
-                <Image
-                  source={{ uri }}
-                  style={{ width: '100%', aspectRatio: 3 / 4, maxHeight: 260 }}
-                  contentFit="cover"
-                  transition={150}
-                />
-                <View className="absolute right-2 top-2 flex-row items-center gap-1 rounded-full bg-black/60 px-2.5 py-1">
-                  <X size={12} color="rgba(255,255,255,0.85)" />
-                  <Text className="font-mono text-[10px] uppercase tracking-wide text-white">
-                    {t('progress.bodyPhotos.changeImage') || 'Cambiar'}
-                  </Text>
-                </View>
-              </Pressable>
-            ) : (
-              <View className="flex-row gap-3">
-                <Button variant="lime" className="flex-1" onPress={() => pick('camera')}>
-                  <Camera size={16} color={LIME} />
-                  <Text>{t('progress.bodyPhotos.camera') || 'Cámara'}</Text>
-                </Button>
-                <Button variant="lime" className="flex-1" onPress={() => pick('gallery')}>
-                  <Images size={16} color={LIME} />
-                  <Text>{t('progress.bodyPhotos.gallery') || 'Galería'}</Text>
-                </Button>
+        <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
+          <Pressable className="flex-1 justify-end bg-black/60" onPress={closeUpload}>
+            <Pressable
+              onPress={(e) => e.stopPropagation()}
+              className="gap-4 rounded-t-3xl border-t border-border bg-background px-4 pb-8 pt-3"
+            >
+              {/* Drag handle + title row */}
+              <View className="items-center">
+                <View className="h-1 w-10 rounded-full bg-border" />
               </View>
-            )}
+              <View className="flex-row items-center justify-between">
+                <Text className="font-bebas text-2xl text-foreground">
+                  {t('progress.bodyPhotos.newPhoto') || 'Nueva foto'}
+                </Text>
+                <Pressable onPress={closeUpload} hitSlop={8} className="size-8 items-center justify-center">
+                  <X size={22} color={MUTED} />
+                </Pressable>
+              </View>
 
-            {/* Category */}
-            <View className="gap-2">
-              <Text className="font-mono text-[10px] uppercase tracking-[2px] text-muted-foreground">
-                {t('progress.bodyPhotos.category')}
-              </Text>
-              <View className="flex-row gap-2">
-                {CATEGORIES.map((c) => (
-                  <Chip
-                    key={c.value}
-                    label={t(c.labelKey)}
-                    active={category === c.value}
-                    onPress={() => setCategory(c.value)}
+              {/* Image picker / preview */}
+              {uri ? (
+                <Pressable onPress={() => setUri(null)} className="overflow-hidden rounded-xl border border-border">
+                  <Image
+                    source={{ uri }}
+                    style={{ width: '100%', aspectRatio: 3 / 4, maxHeight: 260 }}
+                    contentFit="cover"
+                    transition={150}
                   />
-                ))}
-              </View>
-            </View>
-
-            {/* Date stepper */}
-            <View className="gap-2">
-              <Text className="font-mono text-[10px] uppercase tracking-[2px] text-muted-foreground">
-                {t('progress.bodyPhotos.date')}
-              </Text>
-              <View className="flex-row items-center gap-3">
-                <Pressable
-                  onPress={() => {
-                    haptics.selection()
-                    setDate((d) => addDays(d, -1))
-                  }}
-                  hitSlop={8}
-                  className="size-9 items-center justify-center rounded-lg border border-border active:bg-lime/10"
-                >
-                  <ChevronLeft size={18} color={MUTED} />
+                  <View className="absolute right-2 top-2 flex-row items-center gap-1 rounded-full bg-black/60 px-2.5 py-1">
+                    <X size={12} color="rgba(255,255,255,0.85)" />
+                    <Text className="font-mono text-[10px] uppercase tracking-wide text-white">
+                      {t('progress.bodyPhotos.changeImage') || 'Cambiar'}
+                    </Text>
+                  </View>
                 </Pressable>
-                <Text className="font-mono text-base text-foreground">
-                  {date === todayStr() ? t('progress.bodyPhotos.today') || 'Hoy' : date}
-                </Text>
-                <Pressable
-                  disabled={date >= todayStr()}
-                  onPress={() => {
-                    if (date >= todayStr()) return
-                    haptics.selection()
-                    setDate((d) => addDays(d, 1))
-                  }}
-                  hitSlop={8}
-                  className={`size-9 items-center justify-center rounded-lg border border-border ${
-                    date >= todayStr() ? 'opacity-40' : 'active:bg-lime/10'
-                  }`}
-                >
-                  <ChevronRight size={18} color={MUTED} />
-                </Pressable>
-              </View>
-            </View>
-
-            {/* Note */}
-            <View className="gap-2">
-              <Text className="font-mono text-[10px] uppercase tracking-[2px] text-muted-foreground">
-                {t('progress.bodyPhotos.noteOptional')}
-              </Text>
-              <Input
-                value={note}
-                onChangeText={setNote}
-                placeholder={t('progress.bodyPhotos.notePlaceholder')}
-                maxLength={120}
-              />
-            </View>
-
-            {/* Save */}
-            <Button variant="lime" disabled={!uri || saving} onPress={save} className="h-11">
-              {saving ? (
-                <ActivityIndicator color={LIME} />
               ) : (
-                <Text className="font-bebas text-base tracking-wide">
-                  {t('progress.bodyPhotos.upload')}
-                </Text>
+                <View className="flex-row gap-3">
+                  <Button variant="lime" className="flex-1" onPress={() => pick('camera')}>
+                    <Camera size={16} color={LIME} />
+                    <Text>{t('progress.bodyPhotos.camera') || 'Cámara'}</Text>
+                  </Button>
+                  <Button variant="lime" className="flex-1" onPress={() => pick('gallery')}>
+                    <Images size={16} color={LIME} />
+                    <Text>{t('progress.bodyPhotos.gallery') || 'Galería'}</Text>
+                  </Button>
+                </View>
               )}
-            </Button>
+
+              {/* Category */}
+              <View className="gap-2">
+                <Text className="font-mono text-[10px] uppercase tracking-[2px] text-muted-foreground">
+                  {t('progress.bodyPhotos.category')}
+                </Text>
+                <View className="flex-row gap-2">
+                  {CATEGORIES.map((c) => (
+                    <Chip
+                      key={c.value}
+                      label={t(c.labelKey)}
+                      active={category === c.value}
+                      onPress={() => setCategory(c.value)}
+                    />
+                  ))}
+                </View>
+              </View>
+
+              {/* Date stepper */}
+              <View className="gap-2">
+                <Text className="font-mono text-[10px] uppercase tracking-[2px] text-muted-foreground">
+                  {t('progress.bodyPhotos.date')}
+                </Text>
+                <View className="flex-row items-center gap-3">
+                  <Pressable
+                    onPress={() => {
+                      haptics.selection()
+                      setDate((d) => addDays(d, -1))
+                    }}
+                    hitSlop={8}
+                    className="size-9 items-center justify-center rounded-lg border border-border active:bg-lime/10"
+                  >
+                    <ChevronLeft size={18} color={MUTED} />
+                  </Pressable>
+                  <Text className="font-mono text-base text-foreground">
+                    {date === todayStr() ? t('progress.bodyPhotos.today') || 'Hoy' : date}
+                  </Text>
+                  <Pressable
+                    disabled={date >= todayStr()}
+                    onPress={() => {
+                      if (date >= todayStr()) return
+                      haptics.selection()
+                      setDate((d) => addDays(d, 1))
+                    }}
+                    hitSlop={8}
+                    className={`size-9 items-center justify-center rounded-lg border border-border ${
+                      date >= todayStr() ? 'opacity-40' : 'active:bg-lime/10'
+                    }`}
+                  >
+                    <ChevronRight size={18} color={MUTED} />
+                  </Pressable>
+                </View>
+              </View>
+
+              {/* Note */}
+              <View className="gap-2">
+                <Text className="font-mono text-[10px] uppercase tracking-[2px] text-muted-foreground">
+                  {t('progress.bodyPhotos.noteOptional')}
+                </Text>
+                <Input
+                  value={note}
+                  onChangeText={setNote}
+                  placeholder={t('progress.bodyPhotos.notePlaceholder')}
+                  maxLength={120}
+                />
+              </View>
+
+              {/* Save */}
+              <Button variant="lime" disabled={!uri || saving} onPress={save} className="h-11">
+                {saving ? (
+                  <ActivityIndicator color={LIME} />
+                ) : (
+                  <Text className="font-bebas text-base tracking-wide">
+                    {t('progress.bodyPhotos.upload')}
+                  </Text>
+                )}
+              </Button>
+            </Pressable>
           </Pressable>
-        </Pressable>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* Comparador antes/después */}

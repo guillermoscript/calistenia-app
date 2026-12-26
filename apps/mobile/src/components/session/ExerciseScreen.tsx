@@ -1,20 +1,24 @@
 import { memo, useState } from 'react'
-import { View, ScrollView, Pressable, Linking } from 'react-native'
+import { View, Pressable, Linking } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { Image } from 'expo-image'
 
 import { Text } from '@/components/ui/text'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { cn } from '@/lib/utils'
 import * as sounds from '@/lib/sounds'
 import { haptics as haptic } from '@/lib/haptics'
+import { useExercise3d } from '@calistenia/core/hooks/useExercise3d'
 import { getExerciseMedia } from '@calistenia/core/lib/exerciseMedia'
 import { getCatalogStaticMedia } from '@calistenia/core/lib/catalogMedia'
 import { formatTempo, quickReps } from '@calistenia/core/lib/exercise-format'
 import type { ExerciseLog, SetData } from '@calistenia/core/types'
 import type { Step } from '@calistenia/core/lib/session-machine'
 import { ExerciseTimer } from '@/components/session/TimerScreen'
+import ExerciseGuide from '@/components/exercise3d/ExerciseGuide'
+import ExercisePreview from '@/components/exercise3d/ExercisePreview'
 import ProgressionChip from '@/components/session/ProgressionChip'
 
 interface ExerciseScreenProps {
@@ -36,6 +40,8 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
 
   const { exercise, setNumber, totalSets } = step
   const recentLogs = logs.slice(0, 2)
+  const { model } = useExercise3d(exercise.id, exercise.name)
+  const [guideOpen, setGuideOpen] = useState(false)
 
   // Pista de sobrecarga progresiva
   const lastLog = logs[0]
@@ -86,7 +92,7 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
   const mediaImages = mediaSequence ? [] : resolvedMedia.images
 
   return (
-    <ScrollView className="flex-1" contentContainerClassName="flex-grow px-5 pb-6 pt-4">
+    <FormScrollView bottomOffset={80} className="flex-1" contentContainerClassName="flex-grow px-5 pb-6 pt-4">
       {/* Nombre + meta */}
       <View className="mb-2">
         <Text className="font-bebas text-[40px] leading-none tracking-[2px] text-foreground">{exercise.name}</Text>
@@ -96,6 +102,19 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
           <Text className="font-mono text-[10px] tracking-wide text-muted-foreground">{exercise.muscles}</Text>
         </View>
       </View>
+
+      {model && (
+        <ExercisePreview
+          model={model}
+          name={exercise.name}
+          paused={guideOpen}
+          onPress={() => setGuideOpen(true)}
+          className="mb-3"
+        />
+      )}
+      {guideOpen && (
+        <ExerciseGuide exercise={exercise} onClose={() => setGuideOpen(false)} onVideo={openYoutube} />
+      )}
 
       {/* Progresión automática (#617): solo con el opt-in encendido y algo
           seguro que proponer — el propio chip decide si se pinta. */}
@@ -318,7 +337,7 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
           </View>
         )}
       </View>
-    </ScrollView>
+    </FormScrollView>
   )
 })
 

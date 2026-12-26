@@ -6,6 +6,8 @@ import { pbExerciseEditUrl } from '../lib/pocketbase-admin'
 import Timer from './Timer'
 import YoutubeModal from './YoutubeModal'
 import MediaViewer from './MediaViewer'
+import ExerciseThumbnail from './ExerciseThumbnail'
+import ExerciseGuide from './exercise3d/ExerciseGuide'
 import ProgressionChain from './ProgressionChain'
 import { useProgressions } from '@calistenia/core/hooks/useProgressions'
 import { useExerciseMedia, hasResolvedMedia } from '@calistenia/core/hooks/useExerciseMedia'
@@ -38,6 +40,7 @@ export default function ExerciseCard({ exercise, workoutKey, onLogSet, onStartRe
   const [showTimer, setShowTimer] = useState<boolean>(false)
   const [showYoutube, setShowYoutube] = useState<boolean>(false)
   const [showMedia, setShowMedia] = useState<boolean>(false)
+  const [showGuide, setShowGuide] = useState<boolean>(false)
   const [showEditForm, setShowEditForm] = useState<boolean>(false)
   const [showHistory, setShowHistory] = useState<boolean>(false)
   const [showProgression, setShowProgression] = useState<boolean>(false)
@@ -140,7 +143,16 @@ export default function ExerciseCard({ exercise, workoutKey, onLogSet, onStartRe
 
         {/* Header row */}
         <div className="flex justify-between items-start gap-3">
-          <div className="flex-1">
+          <button
+            type="button"
+            onClick={() => setShowGuide(true)}
+            aria-label={t('exercise3d.open', { name: exercise.name })}
+            className="shrink-0 w-[76px] rounded-xl border border-border bg-muted/40 overflow-hidden text-lime focus-visible:ring-2 focus-visible:ring-lime/40"
+          >
+            <ExerciseThumbnail exercise={exercise} alt="" className="h-[57px]" imgClassName="size-full object-cover" />
+            <span className="flex items-center justify-center min-h-[26px] text-[12px] font-medium">{t('exercise3d.see')}</span>
+          </button>
+          <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <span className="font-semibold text-[15px]">{exercise.name}</span>
               {exercise.supersetGroup && (
@@ -443,6 +455,9 @@ export default function ExerciseCard({ exercise, workoutKey, onLogSet, onStartRe
         )}
       </div>
 
+      {showGuide && (
+        <ExerciseGuide exercise={exercise} onClose={() => setShowGuide(false)} onVideo={() => { setShowGuide(false); setShowYoutube(true) }} />
+      )}
       {showYoutube && <YoutubeModal query={exercise.youtube?.trim() || exercise.name} onClose={() => setShowYoutube(false)} />}
       {showMedia && <MediaViewer exercise={exercise} onClose={() => setShowMedia(false)} />}
       {showProgression && hasProgression && (

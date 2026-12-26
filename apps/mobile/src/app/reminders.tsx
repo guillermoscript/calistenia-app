@@ -21,7 +21,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import {
   View,
-  ScrollView,
   Pressable,
   TextInput,
   AppState,
@@ -40,6 +39,7 @@ import {
 } from 'lucide-react-native'
 
 import { Text } from '@/components/ui/text'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { useAuthUser } from '@/lib/use-auth-user'
@@ -526,10 +526,9 @@ export default function RemindersScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top']}>
-      <ScrollView
+      <FormScrollView
         contentContainerClassName="px-4 pb-32"
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
       >
         {/* ── Header ──────────────────────────────────────────────────────── */}
         <View className="pt-2 pb-2 mb-6">
@@ -1041,7 +1040,7 @@ export default function RemindersScreen() {
             </Text>
           </View>
         ) : null}
-      </ScrollView>
+      </FormScrollView>
     </SafeAreaView>
   )
 }

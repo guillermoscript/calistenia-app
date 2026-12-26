@@ -16,6 +16,7 @@ import WgerResultCard from '../components/WgerResultCard'
 import type { Priority, DifficultyLevel } from '@calistenia/core/types'
 import ExerciseThumbnail from '../components/ExerciseThumbnail'
 import { useLocalize } from '@calistenia/core/hooks/useLocalize'
+import { localizeReps } from '@calistenia/core/lib/localize-reps'
 import { SearchIcon } from '../components/icons/nav-icons'
 import { CANONICAL_ANALYTICS_EVENTS, trackCanonicalEvent } from '@calistenia/core/lib/analytics'
 
@@ -604,7 +605,7 @@ export default function ExerciseLibraryPage() {
                       )}
                     </div>
                     <span className="text-[11px] font-bebas text-lime-400 tracking-wide">
-                      {ex.sets} x {ex.reps}
+                      {ex.sets} x {localizeReps(ex.reps, i18n.language)}
                     </span>
                   </div>
                 </div>

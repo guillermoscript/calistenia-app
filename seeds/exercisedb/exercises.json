@@ -9475,7 +9475,7 @@
   {
    "id": "0327",
    "name": {
-    "es": "Remo inclinado con mancuernas",
+    "es": "Remo con mancuernas en banco inclinado",
     "en": "dumbbell incline row"
    },
    "body_part": "back",
@@ -15548,7 +15548,7 @@
   {
    "id": "0547",
    "name": {
-    "es": "Press alterno con kettlebell",
+    "es": "Press en balancín con kettlebell",
     "en": "kettlebell seesaw press"
    },
    "body_part": "shoulders",
@@ -19327,7 +19327,7 @@
    "id": "0738",
    "name": {
     "es": "Prensa de gemelo a 45 grados (en trineo)",
-    "en": "sled 45в° calf press"
+    "en": "sled 45° calf press"
    },
    "body_part": "lower legs",
    "target": "calves",
@@ -19358,7 +19358,7 @@
    "id": "0739",
    "name": {
     "es": "Prensa de piernas a 45 grados (en trineo)",
-    "en": "sled 45в° leg press"
+    "en": "sled 45° leg press"
    },
    "body_part": "upper legs",
    "target": "glutes",
@@ -19395,7 +19395,7 @@
    "id": "0740",
    "name": {
     "es": "Prensa de piernas ancha a 45 grados (en trineo)",
-    "en": "sled 45в° leg wide press"
+    "en": "sled 45° leg wide press"
    },
    "body_part": "upper legs",
    "target": "glutes",
@@ -30774,7 +30774,7 @@
    "id": "1464",
    "name": {
     "es": "Prensa de piernas a 45 grados (vista trasera)",
-    "en": "sled 45в° leg press (back pov)"
+    "en": "sled 45° leg press (back pov)"
    },
    "body_part": "upper legs",
    "target": "glutes",
@@ -41158,7 +41158,7 @@
   {
    "id": "3219",
    "name": {
-    "es": "Saltos de tijera (hombre)",
+    "es": "Saltos cruzando las piernas",
     "en": "scissor jumps (male)"
    },
    "body_part": "cardio",

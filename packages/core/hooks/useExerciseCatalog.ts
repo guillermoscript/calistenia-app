@@ -123,6 +123,12 @@ export interface UseCatalogExerciseListResult {
  * índice antes de tocar PB.
  */
 export function useCatalogExerciseList(): UseCatalogExerciseListResult {
+  const { exercises, loading } = useFullCatalogList()
+  return { exercises: useMemo(() => exercises.filter(ex => !ex.hidden), [exercises]), loading }
+}
+
+/** La consulta, con las copias ocultas: el historial las necesita para poner nombre. */
+function useFullCatalogList(): UseCatalogExerciseListResult {
   // El hook guarda estado propio: cuando el índice llega, re-renderiza y
   // `getStaticCatalogList()` se reconstruye ya con el catálogo. Sin él, una
   // primera pintada sin catálogo se quedaría con los ejercicios de `WORKOUTS`
@@ -168,10 +174,13 @@ export function useCatalogExerciseList(): UseCatalogExerciseListResult {
  * Catálogo de nombres (`id → {name, muscles}`) para las vistas de detalle, que
  * sólo necesitan poner nombre a una serie ya registrada.
  *
- * Es una proyección de `useCatalogExerciseList()`, no una consulta propia: son
+ * Incluye las copias ocultas: una serie antigua registrada con una de ellas
+ * tiene que seguir enseñando su nombre.
+ *
+ * Es una proyección de la misma lista, no una consulta propia: son
  * la misma colección y tenerlas separadas era lo que dejaba que divergiesen.
  */
 export function useExerciseCatalog(): ExerciseCatalog {
-  const { exercises } = useCatalogExerciseList()
+  const { exercises } = useFullCatalogList()
   return useMemo(() => toNameCatalog(exercises), [exercises])
 }

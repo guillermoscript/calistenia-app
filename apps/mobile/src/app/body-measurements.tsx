@@ -4,7 +4,7 @@
  * composición (BF% + categoría + masa magra + tendencia) e historial.
  */
 import { useMemo, useState } from 'react'
-import { View, Pressable, ScrollView } from 'react-native'
+import { View, Pressable } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
@@ -17,6 +17,7 @@ import { Kicker } from '@/components/ui/kicker'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent } from '@/components/ui/card'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { haptics } from '@/lib/haptics'
 import { useAuthUser } from '@/lib/use-auth-user'
 import { cn } from '@/lib/utils'
@@ -131,7 +132,7 @@ export default function BodyMeasurementsScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top']}>
-      <ScrollView
+      <FormScrollView
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120 }}
         showsVerticalScrollIndicator={false}
       >
@@ -346,7 +347,7 @@ export default function BodyMeasurementsScreen() {
             {t('progress.bodyMeasurements.noRecords')}
           </Text>
         )}
-      </ScrollView>
+      </FormScrollView>
     </SafeAreaView>
   )
 }

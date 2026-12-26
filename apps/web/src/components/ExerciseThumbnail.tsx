@@ -13,10 +13,13 @@
 import type { ReactNode } from 'react'
 import { useExerciseMedia, type UseExerciseMediaOpts } from '@calistenia/core/hooks/useExerciseMedia'
 import type { ExerciseMediaInput } from '@calistenia/core/lib/exerciseMedia'
+import { useExercise3d } from '@calistenia/core/hooks/useExercise3d'
+import { posterUrl } from './exercise3d/ExerciseStage'
+import { cn } from '../lib/utils'
 
 interface ExerciseThumbnailProps extends UseExerciseMediaOpts {
   /** El ejercicio, en la forma mínima que espera el resolutor. */
-  exercise: ExerciseMediaInput & { id?: string }
+  exercise: ExerciseMediaInput & { id?: string; name?: string }
   /** Texto alternativo de la imagen. */
   alt: string
   /** Clases del contenedor que enmarca la imagen. */
@@ -38,13 +41,16 @@ export default function ExerciseThumbnail({
   const media = useExerciseMedia(exercise, mediaOpts)
   // `thumbnail` es el hueco de lista; `images[0]` cubre a quien solo tenga la
   // lista de compatibilidad (vídeo curado y YouTube no pintan miniatura).
-  const src = media.thumbnail ?? media.images[0] ?? null
+  const own = media.thumbnail ?? media.images[0] ?? null
+  // Sin foto propia, la imagen fija de su animación 3D.
+  const { model } = useExercise3d(mediaOpts.catalogKey ?? exercise.id, exercise.name)
+  const src = own ?? (model ? posterUrl(model.clip) : null)
 
   if (!src) return <>{fallback}</>
 
   return (
     <div className={className}>
-      <img src={src} alt={alt} className={imgClassName} loading="lazy" />
+      <img src={src} alt={alt} className={cn(imgClassName, !own && 'object-contain')} loading="lazy" />
     </div>
   )
 }

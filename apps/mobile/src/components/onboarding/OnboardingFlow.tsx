@@ -14,7 +14,7 @@
  * markOnboardingDone immediately and go to tabs.
  */
 import { useEffect, useRef, useState } from 'react'
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { useRouter } from 'expo-router'
 import Animated, { FadeInRight } from 'react-native-reanimated'
@@ -59,6 +59,7 @@ import { StepProgram } from './StepProgram'
 import { StepReminder } from './StepReminder'
 import { StepPersonalizing } from './StepPersonalizing'
 import type { GoalsValues, HealthValues, TrainingValues } from '@calistenia/core/types/onboarding'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 
 const EMPTY_BASICS: BasicsValues = { weight: '', height: '', age: '', sex: '' }
 const EMPTY_GOALS: GoalsValues = { primary_goal: '', goal_weight: '', waist: '', activity_level: '', pace: '' }
@@ -364,122 +365,116 @@ export function OnboardingFlow() {
   }
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      className="flex-1"
+    <FormScrollView
+      contentContainerClassName="flex-grow px-6 pb-4 pt-4"
+      showsVerticalScrollIndicator={false}
     >
-      <ScrollView
-        contentContainerClassName="flex-grow px-6 pb-4 pt-4"
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        {questionNumber > 0 ? (
-          <OnboardingProgress
-            current={questionNumber}
-            total={questionSteps.length}
-            onBack={backTarget === null ? null : () => goToStep(backTarget)}
+      {questionNumber > 0 ? (
+        <OnboardingProgress
+          current={questionNumber}
+          total={questionSteps.length}
+          onBack={backTarget === null ? null : () => goToStep(backTarget)}
+        />
+      ) : null}
+
+      {saveError ? (
+        <View className="mb-3 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2">
+          <Text className="font-mono text-[11px] tracking-wide text-red-400">
+            {t('onboarding.saveError')}
+          </Text>
+        </View>
+      ) : null}
+
+      <Animated.View key={step} entering={FadeInRight.duration(280)} className="flex-1">
+        {step === 0 ? (
+          <StepWelcome
+            firstName={firstName}
+            needsProfile={needsProfile}
+            discoverySource={discoverySource}
+            onDiscoverySourceChange={setDiscoverySource}
+            onStart={() => { leaveWelcome(); goToStep(needsProfile ? profileStep : programStep) }}
+            onSkipAll={() => { leaveWelcome(); handleFinish() }}
           />
         ) : null}
 
-        {saveError ? (
-          <View className="mb-3 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2">
-            <Text className="font-mono text-[11px] tracking-wide text-red-400">
-              {t('onboarding.saveError')}
-            </Text>
-          </View>
+        {step === profileStep ? (
+          <StepBasics
+            values={basics}
+            onChange={setBasics}
+            saving={savingProfile}
+            onContinue={handleSaveBasics}
+            onSkip={() => goToStep(essentialsStep)}
+          />
         ) : null}
 
-        <Animated.View key={step} entering={FadeInRight.duration(280)} className="flex-1">
-          {step === 0 ? (
-            <StepWelcome
-              firstName={firstName}
-              needsProfile={needsProfile}
-              discoverySource={discoverySource}
-              onDiscoverySourceChange={setDiscoverySource}
-              onStart={() => { leaveWelcome(); goToStep(needsProfile ? profileStep : programStep) }}
-              onSkipAll={() => { leaveWelcome(); handleFinish() }}
-            />
-          ) : null}
+        {step === essentialsStep ? (
+          <StepEssentials
+            primaryGoal={goals.primary_goal}
+            onPrimaryGoalChange={(primary_goal) => setGoals({ ...goals, primary_goal })}
+            level={training.level}
+            onLevelChange={(level) => setTraining({ ...training, level })}
+            saving={savingGoals || savingTraining}
+            onContinue={handleSaveEssentials}
+            onSkip={() => goToStep(healthStep)}
+          />
+        ) : null}
 
-          {step === profileStep ? (
-            <StepBasics
-              values={basics}
-              onChange={setBasics}
-              saving={savingProfile}
-              onContinue={handleSaveBasics}
-              onSkip={() => goToStep(essentialsStep)}
-            />
-          ) : null}
+        {step === healthStep ? (
+          <StepHealth
+            values={health}
+            onChange={setHealth}
+            saving={savingHealth}
+            onContinue={handleSaveHealth}
+            onSkipAsNone={handleNoIssues}
+          />
+        ) : null}
 
-          {step === essentialsStep ? (
-            <StepEssentials
-              primaryGoal={goals.primary_goal}
-              onPrimaryGoalChange={(primary_goal) => setGoals({ ...goals, primary_goal })}
-              level={training.level}
-              onLevelChange={(level) => setTraining({ ...training, level })}
-              saving={savingGoals || savingTraining}
-              onContinue={handleSaveEssentials}
-              onSkip={() => goToStep(healthStep)}
-            />
-          ) : null}
+        {step === programStep ? (
+          <StepProgram
+            invitedProgramId={invitedProgramId}
+            programs={programs}
+            selectedProgramId={selectedProgramId}
+            selecting={selecting}
+            userId={userId}
+            user={matchUserInput}
+            onSelectProgram={handleSelectProgram}
+            onPickForMe={handlePickForMe}
+            onCreateProgram={() => {
+              // Igual que web (App.tsx): cerrar onboarding y abrir el editor (#224)
+              if (userId) markOnboardingDone(userId)
+              op.track('onboarding_create_own_program')
+              router.replace('/program-editor')
+            }}
+            onContinue={() => goToStep(nextAfterProgram)}
+          />
+        ) : null}
 
-          {step === healthStep ? (
-            <StepHealth
-              values={health}
-              onChange={setHealth}
-              saving={savingHealth}
-              onContinue={handleSaveHealth}
-              onSkipAsNone={handleNoIssues}
-            />
-          ) : null}
+        {step === reminderStep ? (
+          <StepReminder
+            preset={reminderPreset}
+            onChange={setReminderPreset}
+            onContinue={handleSaveReminder}
+            onSkip={handleSkipReminder}
+            saving={savingReminder}
+            permissionDenied={reminderPermissionDenied}
+          />
+        ) : null}
 
-          {step === programStep ? (
-            <StepProgram
-              invitedProgramId={invitedProgramId}
-              programs={programs}
-              selectedProgramId={selectedProgramId}
-              selecting={selecting}
-              userId={userId}
-              user={matchUserInput}
-              onSelectProgram={handleSelectProgram}
-              onPickForMe={handlePickForMe}
-              onCreateProgram={() => {
-                // Igual que web (App.tsx): cerrar onboarding y abrir el editor (#224)
-                if (userId) markOnboardingDone(userId)
-                op.track('onboarding_create_own_program')
-                router.replace('/program-editor')
-              }}
-              onContinue={() => goToStep(nextAfterProgram)}
-            />
-          ) : null}
-
-          {step === reminderStep ? (
-            <StepReminder
-              preset={reminderPreset}
-              onChange={setReminderPreset}
-              onContinue={handleSaveReminder}
-              onSkip={handleSkipReminder}
-              saving={savingReminder}
-              permissionDenied={reminderPermissionDenied}
-            />
-          ) : null}
-
-          {step === personalizingStep ? (
-            <StepPersonalizing
-              currentWeightKg={currentWeightNum}
-              goalWeightKg={parseDecimal(goals.goal_weight)}
-              pace={goals.pace}
-              program={programs.find((p) => p.id === selectedProgramId) ?? null}
-              onFinish={() => handleFinish()}
-              onFirstMeasurement={() => handleFinish('measurements')}
-              onStartFirstWorkout={() => handleFinish('first_workout')}
-              firstWorkoutMinutes={estimateFirstWorkoutMinutes(
-                normalizeFirstWorkoutLevel(training.level || (user as Record<string, unknown>)?.level as string | undefined),
-              )}
-            />
-          ) : null}
-        </Animated.View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+        {step === personalizingStep ? (
+          <StepPersonalizing
+            currentWeightKg={currentWeightNum}
+            goalWeightKg={parseDecimal(goals.goal_weight)}
+            pace={goals.pace}
+            program={programs.find((p) => p.id === selectedProgramId) ?? null}
+            onFinish={() => handleFinish()}
+            onFirstMeasurement={() => handleFinish('measurements')}
+            onStartFirstWorkout={() => handleFinish('first_workout')}
+            firstWorkoutMinutes={estimateFirstWorkoutMinutes(
+              normalizeFirstWorkoutLevel(training.level || (user as Record<string, unknown>)?.level as string | undefined),
+            )}
+          />
+        ) : null}
+      </Animated.View>
+    </FormScrollView>
   )
 }

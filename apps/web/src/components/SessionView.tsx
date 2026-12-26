@@ -26,9 +26,13 @@ import {
 import { useActiveSession } from '../contexts/ActiveSessionContext'
 import { useSessionIdentity } from '../hooks/useSessionIdentity'
 import * as sounds from '../lib/sounds'
+import { useCuePrefs } from '../lib/cue-prefs'
+import { useWakeLock } from '../hooks/useWakeLock'
 import * as notif from '../lib/notifications'
 import PRCelebration from './PRCelebration'
 import SectionTransition from './session/SectionTransition'
+import SessionIntro from './session/SessionIntro'
+import RoutineSheet from './session/RoutineSheet'
 import CelebrateScreen from './session/CelebrateScreen'
 import DiscardSessionDialog from './session/DiscardSessionDialog'
 import ExerciseNavArrows from './session/ExerciseNavArrows'
@@ -97,7 +101,19 @@ export default function SessionView({
 
   const { stepIdx, phase, setsCount, transitionType } = state
 
+  // La pantalla de arranque solo sale en una sesión nueva: si se restaura una
+  // a medias (otro paso, otra fase o series ya hechas) se entra directo.
+  const [introDone, setIntroDone] = useState<boolean>(
+    () => stepIdx > 0 || setsCount > 0 || phase !== 'exercise',
+  )
+  const handleIntroStart = useCallback(() => setIntroDone(true), [])
+  const showIntro = !introDone && phase === 'exercise'
+
   const [showExit, setShowExit] = useState<boolean>(false)
+  const [showRoutine, setShowRoutine] = useState<boolean>(false)
+  const cuePrefs = useCuePrefs()
+  // Solo si la persona lo pidió: por defecto la pantalla se apaga como siempre.
+  useWakeLock(cuePrefs.keepAwake)
   // El nombre viaja junto al evento (como en el SessionView móvil): el PREvent
   // solo trae el `exerciseId`, que en programas viejos es una clave de slot
   // («lun_1_9») y no sirve para pintar.
@@ -132,11 +148,11 @@ export default function SessionView({
   // El guard en === 'exercise' (y no solo !== note/celebrate) evita que navegar
   // prev/next durante el descanso reasigne ese tiempo al ejercicio equivocado.
   useEffect(() => {
-    if (phase !== 'exercise') return
+    if (phase !== 'exercise' || !introDone) return
     const ex = steps[stepIdx]?.exercise
     if (!ex) return
     timingTracker.enterExercise({ id: ex.id, name: ex.name })
-  }, [stepIdx, phase]) // eslint-disable-line react-hooks/exhaustive-deps -- `timingTracker` es estable y `steps` se lee fresco; incluirlos reasignaría tiempos
+  }, [stepIdx, phase, introDone]) // eslint-disable-line react-hooks/exhaustive-deps -- `timingTracker` es estable y `steps` se lee fresco; incluirlos reasignaría tiempos
 
   // Finalizar exactamente una vez al llegar por primera vez a la nota.
   useEffect(() => {
@@ -300,12 +316,17 @@ export default function SessionView({
           stepTotal={steps.length}
           onBack={() => navigate(-1)}
           onDiscard={() => setShowExit(true)}
-          onSkipWarmup={isInWarmup && hasWarmup ? handleSkipWarmup : undefined}
+          onOpenRoutine={introDone ? () => setShowRoutine(true) : undefined}
+          onSkipWarmup={isInWarmup && hasWarmup && !showIntro ? handleSkipWarmup : undefined}
           onSkipCooldown={isInCooldown && hasCooldown ? handleSkipRemainingCooldown : undefined}
         />
       )}
 
-      {phase === 'exercise' && currentStep && (
+      {showIntro && (
+        <SessionIntro workout={workout} steps={steps} onStart={handleIntroStart} />
+      )}
+
+      {phase === 'exercise' && !showIntro && currentStep && (
         <div
           className="flex-1 flex flex-col overflow-hidden relative"
           onTouchStart={handleSwipeStart}
@@ -386,6 +407,15 @@ export default function SessionView({
           onNavigateAway={onNavigateAway}
         />
       )}
+
+      <RoutineSheet
+        open={showRoutine}
+        onOpenChange={setShowRoutine}
+        steps={steps}
+        currentExerciseIndex={currentExerciseIndex}
+        exerciseBoundaries={exerciseBoundaries}
+        onJump={(idx) => dispatch({ type: 'goto-exercise', stepIdx: idx })}
+      />
 
       <DiscardSessionDialog
         open={showExit}

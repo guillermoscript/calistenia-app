@@ -31,6 +31,7 @@ export interface CatalogExercise {
   muscle_groups?: string[]
   youtube_query?: string
   youtube_search?: string
+  duplicate_of?: string
 }
 
 const index = primeCatalogIndex(catalogData as unknown as RawCatalog)
@@ -42,12 +43,15 @@ export const CATALOG_CATEGORIES: string[] = index.categories
  * entrada no la trae. Es una vista sobre el índice compartido: se construye una
  * vez y no vuelve a recorrer el catálogo.
  */
-export const CATALOG: CatalogExercise[] = CATALOG_CATEGORIES.flatMap(cat =>
+export const FULL_CATALOG: CatalogExercise[] = CATALOG_CATEGORIES.flatMap(cat =>
   (index.raw.categories[cat]?.exercises ?? []).map(ex => ({
     ...ex,
     category: (ex.category || cat) as string,
   })) as unknown as CatalogExercise[]
 )
+
+/** Lo que se ofrece al elegir ejercicio: sin las copias ocultas, que solo ponen nombre al historial. */
+export const CATALOG: CatalogExercise[] = FULL_CATALOG.filter(ex => !ex.duplicate_of)
 
 export function getCatalogExercise(id: string): CatalogExercise | undefined {
   return index.byId.get(id) as CatalogExercise | undefined

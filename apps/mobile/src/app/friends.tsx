@@ -321,6 +321,7 @@ export default function FriendsScreen() {
               keyExtractor={(item) => item.id}
               renderItem={renderSearchResult}
               keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="on-drag"
               showsVerticalScrollIndicator={false}
             />
           )}

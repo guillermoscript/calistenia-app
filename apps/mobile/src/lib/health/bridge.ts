@@ -22,6 +22,7 @@ import {
   type Permission,
 } from 'react-native-health-connect'
 import type { HealthHubStatus } from '@calistenia/core/types'
+import { fakeBodyFatRecords, fakeSleepRecords, fakeWeightRecords } from './fake'
 
 /**
  * Tipos de registro que leemos. Espejo EXACTO de los `android.permission.health.READ_*`
@@ -58,7 +59,13 @@ export interface TimeRange {
   endTime: string
 }
 
-const isAndroid = Platform.OS === 'android'
+/**
+ * Modo demo (solo dev): `EXPO_PUBLIC_FAKE_HEALTH=1` simula Health Connect
+ * disponible, con permisos concedidos y 14 días de datos falsos (ver fake.ts).
+ */
+const FAKE = __DEV__ && process.env.EXPO_PUBLIC_FAKE_HEALTH === '1'
+
+const isAndroid = Platform.OS === 'android' || FAKE
 
 /** True only on a platform with a Health Connect provider. */
 export function isSupported(): boolean {
@@ -68,6 +75,7 @@ export function isSupported(): boolean {
 let initialized = false
 async function ensureInitialized(): Promise<boolean> {
   if (!isAndroid) return false
+  if (FAKE) return true
   if (initialized) return true
   initialized = await initialize()
   return initialized
@@ -76,6 +84,7 @@ async function ensureInitialized(): Promise<boolean> {
 /** Availability of the Health Connect provider on this device. */
 export async function getStatus(): Promise<HealthHubStatus> {
   if (!isAndroid) return 'unsupported'
+  if (FAKE) return 'available'
   try {
     const status = await getSdkStatus()
     switch (status) {
@@ -99,12 +108,14 @@ export async function getStatus(): Promise<HealthHubStatus> {
  */
 export async function requestPermissions() {
   if (!(await ensureInitialized())) return []
+  if (FAKE) return READ_PERMISSIONS
   return requestPermission(READ_PERMISSIONS)
 }
 
 /** Permissions already granted (no UI). */
 export async function getGranted() {
   if (!(await ensureInitialized())) return []
+  if (FAKE) return READ_PERMISSIONS
   return getGrantedPermissions()
 }
 
@@ -139,6 +150,10 @@ function filter(range: TimeRange) {
 
 async function read<T>(recordType: (typeof READ_RECORD_TYPES)[number], range: TimeRange): Promise<T[]> {
   if (!(await ensureInitialized())) return []
+  if (FAKE) {
+    const fake = { SleepSession: fakeSleepRecords, Weight: fakeWeightRecords, BodyFat: fakeBodyFatRecords }
+    return fake[recordType]() as unknown as T[]
+  }
   try {
     // recordType is a union; the lib's readRecords overloads are keyed by the
     // exact literal, so cast to satisfy overload resolution.

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { dismissOverlays, suppressOverlays, selectDay, TEST_PASS, TEST_NAME } from './helpers.js'
+import { dismissOverlays, suppressOverlays, selectDay, passSessionIntro, TEST_PASS, TEST_NAME } from './helpers.js'
 
 /**
  * Golden path: onboarding completo + activación de programa real.
@@ -200,9 +200,10 @@ test('el último paso del onboarding arranca el primer entreno en /session', asy
   await expect(firstWorkoutBtn).toBeVisible({ timeout: 10000 })
   await firstWorkoutBtn.click()
 
-  // Aterriza en la sesión activa: primer ejercicio del nivel principiante y
-  // contador de series del entreno corto.
+  // Aterriza en la sesión activa: pantalla de arranque y, tras ella, el primer
+  // ejercicio del nivel principiante con el contador de series del entreno corto.
   await expect(page).toHaveURL(/\/session$/, { timeout: 15000 })
+  await passSessionIntro(page)
   await expect(page.getByText(/1\/6 (series|sets)/i).first()).toBeVisible({ timeout: 15000 })
   await expect(page.getByRole('button', { name: /serie completada|completed set/i }).first()).toBeVisible({ timeout: 5000 })
 

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { register, login, navigateTo, dismissOverlays, selectDay, signOutFromProfile } from './helpers.js'
+import { register, login, navigateTo, dismissOverlays, selectDay, passSessionIntro, signOutFromProfile } from './helpers.js'
 
 const TEST_PASS  = 'TestPass123!'
 
@@ -12,12 +12,13 @@ async function goToWorkout(page) {
   await expect(page.getByRole('button', { name: /▶ START|▶ EMPEZAR|empezar/i }).first()).toBeVisible({ timeout: 8000 })
 }
 
-/** Navigate to a workout and click ▶ START to enter SessionView */
+/** Navigate to a workout, click ▶ START and pass the intro to reach the first exercise */
 async function startSession(page) {
   await goToWorkout(page)
   await page.getByRole('button', { name: /▶ START|▶ EMPEZAR|empezar/i }).first().click()
   // SessionView top bar: discard button (X icon) with aria-label
   await expect(page.locator('[aria-label*="Descartar" i], [aria-label*="Discard" i]')).toBeVisible({ timeout: 5000 })
+  await passSessionIntro(page)
 }
 
 // ─── Auth ─────────────────────────────────────────────────────────────────────
