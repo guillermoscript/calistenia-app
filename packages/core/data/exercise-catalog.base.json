@@ -7,7 +7,7 @@
   "with_video_links": 171,
   "categories": {
     "core": {
-      "count": 15,
+      "count": 16,
       "exercises": [
         {
           "id": "ab_wheel_rollout",
@@ -45,17 +45,19 @@
             "en": "Ball crunches"
           },
           "muscles": {
-            "es": "Core, Oblicuos",
-            "en": "Core, Oblicuos"
+            "es": "Abdominales, Oblicuos",
+            "en": "Abs, Obliques"
           },
           "sets": 3,
           "reps": "8-12",
           "rest": 60,
           "note": {
-            "es": "Realizar el crunch sobre una bola aumenta el rango de movimiento, permitiendo un mayor estiramiento y contracción del abdomen, además de activar los músculos estabilizadores del core para mantener el equilibrio.Instrucciones:Apoya la parte baja y media de tu espalda sobre la bola, con los pies firme"
+            "es": "",
+            "en": ""
           },
           "description": {
-            "es": "Realizar el crunch sobre una bola aumenta el rango de movimiento, permitiendo un mayor estiramiento y contracción del abdomen, además de activar los músculos estabilizadores del core para mantener el equilibrio.Instrucciones:Apoya la parte baja y media de tu espalda sobre la bola, con los pies firmes en el suelo y las rodillas flexionadas a 90 grados. Coloca las manos a los lados de la cabeza (sin jalar el cuello) o cruzadas sobre el pecho.Contrae el abdomen para elevar tus hombros y la parte alta de la espalda. Haz una pausa en la cima y baja de forma controlada. La clave es mantener la bola lo más estable posible durante todo el movimiento."
+            "es": "Apoya la zona lumbar en la pelota, con los pies firmes en el suelo y las rodillas a 90 grados. Coloca las manos junto a las sienes, sin tirar del cuello. Contrae el abdomen y eleva los hombros mientras exhalas. Haz una pausa y baja despacio hasta notar el estiramiento, sin que la pelota se mueva.",
+            "en": "Lie with your lower back on the stability ball and your feet firm on the floor. Place your hands beside your temples without pulling your neck. Curl your chest up by squeezing your abs as you breathe out. Lower slowly until you feel the stretch."
           },
           "priority": "med",
           "isTimer": false,
@@ -66,87 +68,9 @@
           ],
           "source": "wger",
           "wger_id": 165,
-          "youtube_search": "https://www.youtube.com/results?search_query=Incline%20Plank%20With%20Alternate%20Floor%20Touch%20exercise%20tutorial",
-          "youtube_query": "Incline Plank With Alternate Floor Touch exercise tutorial",
+          "youtube_search": "https://www.youtube.com/results?search_query=stability%20ball%20crunch%20exercise%20tutorial",
+          "youtube_query": "stability ball crunch exercise tutorial",
           "images": [],
-          "videos": []
-        },
-        {
-          "id": "biceps_curl_cable",
-          "name": {
-            "es": "Curl de Bíceps en Polea",
-            "en": "Biceps Curl With Cable"
-          },
-          "muscles": {
-            "es": "Core, Oblicuos",
-            "en": "Core, Oblicuos"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Párate a uno o dos pasos de una polea en su posición más baja y sujeta la barra o el agarre con las palmas hacia arriba (agarre supino).Manteniendo los codos fijos a los costados de tu cuerpo, sube el peso con un movimiento relativamente rápido y potente, contrayendo el bíceps en la parte alta. La c",
-            "en": "Stand around 30 - 40cm away from the cable, the feet are firmly on the floor. Take the bar and lift the weight with a fast movements. Lower the weight as with the dumbbell curls slowly and controlled."
-          },
-          "description": {
-            "es": "Párate a uno o dos pasos de una polea en su posición más baja y sujeta la barra o el agarre con las palmas hacia arriba (agarre supino).Manteniendo los codos fijos a los costados de tu cuerpo, sube el peso con un movimiento relativamente rápido y potente, contrayendo el bíceps en la parte alta. La clave del ejercicio está en la bajada: regresa a la posición inicial de forma lenta y controlada, resistiendo la tensión constante del cable.",
-            "en": "Stand around 30 - 40cm away from the cable, the feet are firmly on the floor. Take the bar and lift the weight with a fast movements. Lower the weight as with the dumbbell curls slowly and controlled."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "core",
-          "difficulty": "intermediate",
-          "equipment": [
-            "polea"
-          ],
-          "source": "wger",
-          "wger_id": 95,
-          "youtube_search": "https://www.youtube.com/results?search_query=Sit-ups%20exercise%20tutorial",
-          "youtube_query": "Sit-ups exercise tutorial",
-          "images": [
-            "https://wger.de/media/exercise-images/129/Standing-biceps-curl-1.png",
-            "https://wger.de/media/exercise-images/129/Standing-biceps-curl-2.png"
-          ],
-          "videos": [
-            "https://wger.de/media/exercise-video/95/ab770931-47d3-44fd-aef0-ac7a64c3b794.MOV"
-          ]
-        },
-        {
-          "id": "leg_curls_laying",
-          "name": {
-            "es": "Dominadas Supinas",
-            "en": "Chin-ups"
-          },
-          "muscles": {
-            "es": "Core",
-            "en": "Core"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Ejercicio en barra de dominadas para fortalecer la musculatura relacionada con el tirón: dorsales. En menor medida se trabajan los bíceps",
-            "en": "The chin-up (also known as a chin or chinup) is a strength training exercise. People frequently do this exercise with the intention of strengthening muscles such as the latissimus dorsi and biceps, which extend the shoulder and flex the elbow, respectively. In this maneuver, the palms are faced towa"
-          },
-          "description": {
-            "es": "Ejercicio en barra de dominadas para fortalecer la musculatura relacionada con el tirón: dorsales. En menor medida se trabajan los bíceps",
-            "en": "The chin-up (also known as a chin or chinup) is a strength training exercise. People frequently do this exercise with the intention of strengthening muscles such as the latissimus dorsi and biceps, which extend the shoulder and flex the elbow, respectively. In this maneuver, the palms are faced towards the body. It is a form of pull-up in which the range of motion is established in relation to a person's chin."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "core",
-          "difficulty": "intermediate",
-          "equipment": [
-            "barra_dominadas"
-          ],
-          "source": "wger",
-          "wger_id": 154,
-          "youtube_search": "https://www.youtube.com/results?search_query=Leg%20Curls%20(laying)%20exercise%20tutorial",
-          "youtube_query": "Leg Curls (laying) exercise tutorial",
-          "images": [
-            "https://wger.de/media/exercise-images/181/Chin-ups-2.png",
-            "https://wger.de/media/exercise-images/181/Chin-ups-1.png"
-          ],
           "videos": []
         },
         {
@@ -469,11 +393,118 @@
           "youtube_search": "https://www.youtube.com/results?search_query=Windshield%20Wipers%20exercise%20tutorial",
           "youtube_query": "windshield wipers exercise bar tutorial",
           "images": []
+        },
+        {
+          "id": "hip_raise_lying",
+          "name": {
+            "es": "Elevación de Piernas",
+            "en": "Leg Raise"
+          },
+          "muscles": {
+            "es": "Abdominales, Flexores de cadera",
+            "en": "Abs, Hip flexors"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Túmbate boca arriba con las piernas juntas y los brazos a los lados. Pega la zona lumbar al suelo. Sube las piernas estiradas hasta que apunten al techo. Bájalas despacio sin tocar el suelo y para antes si la espalda se arquea.",
+            "en": "Lie on your back with your legs together and your arms by your sides. Press your lower back into the floor. Raise your straight legs until they point at the ceiling. Lower them slowly without touching the floor, and stop earlier if your back arches."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "core",
+          "difficulty": "intermediate",
+          "equipment": [
+            "ninguno"
+          ],
+          "source": "wger",
+          "wger_id": 376,
+          "youtube_search": "https://www.youtube.com/results?search_query=lying%20leg%20raise%20exercise%20tutorial",
+          "youtube_query": "lying leg raise exercise tutorial",
+          "images": [],
+          "videos": []
+        },
+        {
+          "id": "front_plate_raise",
+          "name": {
+            "es": "Giro con Disco",
+            "en": "Plate twist"
+          },
+          "muscles": {
+            "es": "Oblicuos, Abdominales, Flexores de cadera",
+            "en": "Obliques, Abs, Hip flexors"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Siéntate en una colchoneta y sujeta un disco con ambas manos frente al abdomen. Flexiona un poco las rodillas, cruza los tobillos y levanta los pies unos centímetros. Inclina el torso hacia atrás con la espalda recta. Exhala y gira el torso hasta acercar el disco al suelo por un lado. Vuelve al centro y repite hacia el otro lado.",
+            "en": "Sit on a mat and hold a plate with both hands in front of your abs. Bend your knees slightly, cross your ankles and lift your feet a few centimetres. Lean back with a straight back. Breathe out and rotate your torso until the plate is near the floor on one side. Return to the centre and repeat on the other side."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "core",
+          "difficulty": "intermediate",
+          "equipment": [
+            "lastre"
+          ],
+          "source": "wger",
+          "wger_id": 1079,
+          "youtube_search": "https://www.youtube.com/results?search_query=seated%20plate%20twist%20exercise%20tutorial",
+          "youtube_query": "seated plate twist exercise tutorial",
+          "images": [
+            "https://wger.de/media/exercise-images/1079/bdacc8ed-8fb0-4684-a28d-0348ec098bdf.jpg"
+          ],
+          "videos": []
+        },
+        {
+          "id": "wger_1529",
+          "name": {
+            "es": "Punteras a la Barra",
+            "en": "Toes to bar"
+          },
+          "muscles": {
+            "es": "Cuadriceps, Gluteos, Isquios",
+            "en": "Cuadriceps, Gluteos, Isquios"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "The name \"Toes to Bar\" says it all: This exercise, in which you hang from a pull-up bar, involves bringing your toes toward the bar, pointing toward your face. This really works your abdominal muscles. \"Toes to Bar\" is popular in functional fitness programs like Freeletics and CrossFit, and is an effective exercise for six-pack training.",
+            "en": "The name \"Toes to Bar\" says it all: This exercise, in which you hang from a pull-up bar, involves bringing your toes toward the bar, pointing toward your face. This really works your abdominal muscles. \"Toes to Bar\" is popular in functional fitness programs like Freeletics and CrossFit, and is an effective exercise for six-pack training."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "core",
+          "difficulty": "beginner",
+          "equipment": [
+            "barra_dominadas"
+          ],
+          "source": "wger",
+          "wger_id": 1529,
+          "youtube_search": "https://www.youtube.com/results?search_query=toes%20to%20bar%20exercise%20tutorial",
+          "youtube_query": "toes to bar exercise tutorial",
+          "images": [],
+          "videos": []
         }
       ]
     },
     "full": {
-      "count": 13,
+      "count": 4,
       "exercises": [
         {
           "id": "bear_crawl",
@@ -505,41 +536,6 @@
           "images": []
         },
         {
-          "id": "butterfly_reverse",
-          "name": {
-            "es": "Sentadilla con Soporte",
-            "en": "Braced Squat"
-          },
-          "muscles": {
-            "es": "Dorsal, Gluteos",
-            "en": "Dorsal, Gluteos"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Esta variante de la sentadilla utiliza un disco sostenido al frente como contrapeso, lo que facilita mantener el torso erguido y alcanzar una mayor profundidad, siendo excelente para aprender la técnica correcta.Instrucciones:De pie, con los pies un poco más anchos que tus hombros, sostén un disco (",
-            "en": "Stand with feet slightly wider than shoulder-width apart, while standing as tall as you can.\nGrab a weight plate and hold it out in front of your body with arms straight out. Keep your core tight and stand with a natural arch in your back.\nNow, push hips back and bend knees down into a squat as far "
-          },
-          "description": {
-            "es": "Esta variante de la sentadilla utiliza un disco sostenido al frente como contrapeso, lo que facilita mantener el torso erguido y alcanzar una mayor profundidad, siendo excelente para aprender la técnica correcta.Instrucciones:De pie, con los pies un poco más anchos que tus hombros, sostén un disco (placa) con los brazos completamente extendidos frente a tu pecho.Manteniendo el core activado y la espalda recta, empuja la cadera hacia atrás y baja a una sentadilla tan profunda como te sea posible. Haz una breve pausa en el fondo y luego sube de forma controlada a la posición inicial.",
-            "en": "Stand with feet slightly wider than shoulder-width apart, while standing as tall as you can.\nGrab a weight plate and hold it out in front of your body with arms straight out. Keep your core tight and stand with a natural arch in your back.\nNow, push hips back and bend knees down into a squat as far as you can. Hold for a few moments and bring yourself back up to the starting position."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "full",
-          "difficulty": "intermediate",
-          "equipment": [
-            "lastre"
-          ],
-          "source": "wger",
-          "wger_id": 124,
-          "youtube_search": "https://www.youtube.com/results?search_query=Butterfly%20Reverse%20exercise%20tutorial",
-          "youtube_query": "Butterfly Reverse exercise tutorial",
-          "images": [],
-          "videos": []
-        },
-        {
           "id": "burpees",
           "name": {
             "es": "Burpees",
@@ -567,111 +563,6 @@
           "youtube_search": "https://www.youtube.com/results?search_query=Burpees%20exercise%20tutorial",
           "youtube_query": "burpee tutorial form proper",
           "images": []
-        },
-        {
-          "id": "lateral_raises",
-          "name": {
-            "es": "Elevación de Gemelos en Máquina Hackenschmidt",
-            "en": "Calf Raises on Hackenschmitt Machine"
-          },
-          "muscles": {
-            "es": "Pantorrillas, Isquios",
-            "en": "Pantorrillas, Isquios"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Este ejercicio permite aislar las pantorrillas (gemelos) con la estabilidad de la máquina Hack, facilitando el uso de cargas pesadas y un rango de movimiento completo.Instrucciones:Apoya la espalda firmemente en el respaldo de la máquina. Coloca las puntas de los pies en el borde inferior de la plat",
-            "en": "Place yourself on the machine with your back firmly against the backrest, the feet are on the platform for calf raises. Check that the feet are half free and that you can completely stretch the calf muscles down.\nWith straight knees pull up your weight as much as you can. Go with a fluid movement do"
-          },
-          "description": {
-            "es": "Este ejercicio permite aislar las pantorrillas (gemelos) con la estabilidad de la máquina Hack, facilitando el uso de cargas pesadas y un rango de movimiento completo.Instrucciones:Apoya la espalda firmemente en el respaldo de la máquina. Coloca las puntas de los pies en el borde inferior de la plataforma, de manera que los talones queden en el aire y puedan bajar completamente.Manteniendo las rodillas rectas (pero sin bloquearlas), empuja con la parte delantera de los pies para elevar los talones lo más alto posible, apretando la pantorrilla en la cima. Luego, baja de forma controlada hasta sentir un estiramiento profundo.",
-            "en": "Place yourself on the machine with your back firmly against the backrest, the feet are on the platform for calf raises. Check that the feet are half free and that you can completely stretch the calf muscles down.\nWith straight knees pull up your weight as much as you can. Go with a fluid movement down till the calves are completely stretched. Repeat."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "full",
-          "difficulty": "intermediate",
-          "equipment": [
-            "maquina"
-          ],
-          "source": "wger",
-          "wger_id": 148,
-          "youtube_search": "https://www.youtube.com/results?search_query=Lateral%20Raises%20exercise%20tutorial",
-          "youtube_query": "Lateral Raises exercise tutorial",
-          "images": [],
-          "videos": []
-        },
-        {
-          "id": "reverse_bar_curl",
-          "name": {
-            "es": "Curl con Mancuernas en Banco Scott",
-            "en": "Dumbbells on Scott Machine"
-          },
-          "muscles": {
-            "es": "Biceps",
-            "en": "Biceps"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Este ejercicio utiliza el banco Scott (o banco predicador) para aislar completamente el bíceps, eliminando cualquier impulso o ayuda de los hombros y la espalda. Usar mancuernas permite un movimiento más natural para la muñeca y un trabajo unilateral.\n\nInstruccionesPosición: Siéntate en el banco Sco"
-          },
-          "description": {
-            "es": "Este ejercicio utiliza el banco Scott (o banco predicador) para aislar completamente el bíceps, eliminando cualquier impulso o ayuda de los hombros y la espalda. Usar mancuernas permite un movimiento más natural para la muñeca y un trabajo unilateral.\n\nInstruccionesPosición: Siéntate en el banco Scott y ajusta la altura para que la parte posterior de tu brazo (desde el codo hasta la axila) quede completamente apoyada sobre la almohadilla.Movimiento: Sostén una mancuerna con agarre supino (palma hacia arriba). Baja el peso de forma controlada hasta que tu brazo esté casi completamente extendido, sintiendo el estiramiento en el bíceps.Contracción: Sube la mancuerna en un arco, contrayendo el bíceps con fuerza en la parte alta del movimiento. Concéntrate en que la parte superior de tu brazo no se despegue de la almohadilla en ningún momento."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "full",
-          "difficulty": "intermediate",
-          "equipment": [
-            "mancuernas",
-            "banco"
-          ],
-          "source": "wger",
-          "wger_id": 208,
-          "youtube_search": "https://www.youtube.com/results?search_query=Reverse%20Bar%20Curl%20exercise%20tutorial",
-          "youtube_query": "Reverse Bar Curl exercise tutorial",
-          "images": [],
-          "videos": []
-        },
-        {
-          "id": "rear_delt_raises",
-          "name": {
-            "es": "Aperturas en Polea",
-            "en": "Fly With Cable"
-          },
-          "muscles": {
-            "es": "Trapecio",
-            "en": "Trapecio"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Este ejercicio de aislamiento es excelente para lograr una fuerte contracción y estiramiento en los músculos pectorales, enfocándose en la parte interna del pecho.\n\nInstruccionesPosición: En una estación de poleas, ajusta ambas poleas a una posición alta. Toma un agarre en cada mano, da un paso al f"
-          },
-          "description": {
-            "es": "Este ejercicio de aislamiento es excelente para lograr una fuerte contracción y estiramiento en los músculos pectorales, enfocándose en la parte interna del pecho.\n\nInstruccionesPosición: En una estación de poleas, ajusta ambas poleas a una posición alta. Toma un agarre en cada mano, da un paso al frente para generar tensión y mantén el torso ligeramente inclinado hacia adelante.Movimiento: Con una ligera pero constante flexión en los codos, junta las manos al frente y abajo de tu cuerpo en un movimiento de arco amplio, como si estuvieras abrazando un árbol.Contracción: Aprieta el pecho con fuerza en el punto de máxima contracción. Regresa de forma lenta y controlada a la posición inicial, sintiendo cómo se estira el pectoral."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "full",
-          "difficulty": "intermediate",
-          "equipment": [
-            "polea"
-          ],
-          "source": "wger",
-          "wger_id": 237,
-          "youtube_search": "https://www.youtube.com/results?search_query=Rear%20Delt%20Raises%20exercise%20tutorial",
-          "youtube_query": "Rear Delt Raises exercise tutorial",
-          "images": [
-            "https://wger.de/media/exercise-images/122/Incline-cable-flyes-1.png",
-            "https://wger.de/media/exercise-images/122/Incline-cable-flyes-2.png"
-          ],
-          "videos": []
         },
         {
           "id": "high_knees",
@@ -703,41 +594,6 @@
           "images": []
         },
         {
-          "id": "axe_hold",
-          "name": {
-            "es": "Tirón Alto",
-            "en": "High Pull"
-          },
-          "muscles": {
-            "es": "Deltoides, Gluteos",
-            "en": "Deltoides, Gluteos"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Use a light barbell, perform explosive lift up starting from underneath knee cap level. Lift/raise explosively using hips, at shoulder level. Tempo: 2111",
-            "en": "Use a light barbell, perform explosive lift up starting from underneath knee cap level. Lift/raise explosively using hips, at shoulder level. Tempo: 2111"
-          },
-          "description": {
-            "es": "Use a light barbell, perform explosive lift up starting from underneath knee cap level. Lift/raise explosively using hips, at shoulder level. Tempo: 2111",
-            "en": "Use a light barbell, perform explosive lift up starting from underneath knee cap level. Lift/raise explosively using hips, at shoulder level. Tempo: 2111"
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "full",
-          "difficulty": "intermediate",
-          "equipment": [
-            "barra"
-          ],
-          "source": "wger",
-          "wger_id": 289,
-          "youtube_search": "https://www.youtube.com/results?search_query=Axe%20Hold%20exercise%20tutorial",
-          "youtube_query": "Axe Hold exercise tutorial",
-          "images": [],
-          "videos": []
-        },
-        {
           "id": "jumping_jacks",
           "name": {
             "es": "Saltos de Tijera",
@@ -765,153 +621,11 @@
           "youtube_search": "https://www.youtube.com/results?search_query=Jumping%20Jacks%20exercise%20tutorial",
           "youtube_query": "jumping jacks proper form tutorial",
           "images": []
-        },
-        {
-          "id": "hip_raise_lying",
-          "name": {
-            "es": "Elevación de Piernas",
-            "en": "Leg Raise"
-          },
-          "muscles": {
-            "es": "Cuadriceps, Core",
-            "en": "Cuadriceps, Core"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Posición inicial:Túmbate de espaldas, con los pies juntos y los brazos a los lados.Pasos:Dobla las rodillas y luego enderézalas para que apunten hacia arriba.Manteniendo las piernas rectas, bájalas juntas sin tocar el suelo. Cuanto más bajes, más intenso será el ejercicio.Sube las dos piernas juntas",
-            "en": "The leg raise is a strength training exercise which targets the iliopsoas (the anterior hip flexors). Because the abdominal muscles are used isometrically to stabilize the body during the motion, leg raises are also often used to strengthen the rectus abdominis muscle and the internal and external o"
-          },
-          "description": {
-            "es": "Posición inicial:Túmbate de espaldas, con los pies juntos y los brazos a los lados.Pasos:Dobla las rodillas y luego enderézalas para que apunten hacia arriba.Manteniendo las piernas rectas, bájalas juntas sin tocar el suelo. Cuanto más bajes, más intenso será el ejercicio.Sube las dos piernas juntas hasta que vuelvan a apuntar hacia arriba.Repite desde el paso 2.",
-            "en": "The leg raise is a strength training exercise which targets the iliopsoas (the anterior hip flexors). Because the abdominal muscles are used isometrically to stabilize the body during the motion, leg raises are also often used to strengthen the rectus abdominis muscle and the internal and external oblique muscles."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "full",
-          "difficulty": "intermediate",
-          "equipment": [
-            "ninguno"
-          ],
-          "source": "wger",
-          "wger_id": 376,
-          "youtube_search": "https://www.youtube.com/results?search_query=Hip%20Raise%2C%20Lying%20exercise%20tutorial",
-          "youtube_query": "Hip Raise, Lying exercise tutorial",
-          "images": [],
-          "videos": []
-        },
-        {
-          "id": "front_plate_raise",
-          "name": {
-            "es": "Giro con Disco",
-            "en": "Plate twist"
-          },
-          "muscles": {
-            "es": "Cuadriceps, Core",
-            "en": "Cuadriceps, Core"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Step 1: Sit on an exercise mat with your legs extended in front of you. \nStep 2: Grasp a plate in both hands as if holding a steering wheel, arms slightly bent, and hold it in front of your abdominals. \nStep 3: With knees slightly bent, cross your ankles and slowly lift them a few inches off the flo",
-            "en": "Step 1: Sit on an exercise mat with your legs extended in front of you. \nStep 2: Grasp a plate in both hands as if holding a steering wheel, arms slightly bent, and hold it in front of your abdominals. \nStep 3: With knees slightly bent, cross your ankles and slowly lift them a few inches off the flo"
-          },
-          "description": {
-            "es": "Step 1: Sit on an exercise mat with your legs extended in front of you. \nStep 2: Grasp a plate in both hands as if holding a steering wheel, arms slightly bent, and hold it in front of your abdominals. \nStep 3: With knees slightly bent, cross your ankles and slowly lift them a few inches off the floor. \nStep 4: Keep your back straight but lean backward slightly to help maintain balance. \nStep 5: Exhaling, rotate your torso (twist) to the right side and touch the end of the plate to the floor. \nStep 6: Inhale and return to the forward facing start position. \nStep 7: Exhaling, rotate your torso (twist) to the left side and touch the end of the plate to the floor. \nStep 8: Inhale and return to the forward facing start position. \nStep 9: Repeat for a full set.",
-            "en": "Step 1: Sit on an exercise mat with your legs extended in front of you. \nStep 2: Grasp a plate in both hands as if holding a steering wheel, arms slightly bent, and hold it in front of your abdominals. \nStep 3: With knees slightly bent, cross your ankles and slowly lift them a few inches off the floor. \nStep 4: Keep your back straight but lean backward slightly to help maintain balance. \nStep 5: Exhaling, rotate your torso (twist) to the right side and touch the end of the plate to the floor. \nStep 6: Inhale and return to the forward facing start position. \nStep 7: Exhaling, rotate your torso (twist) to the left side and touch the end of the plate to the floor. \nStep 8: Inhale and return to the forward facing start position. \nStep 9: Repeat for a full set."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "full",
-          "difficulty": "intermediate",
-          "equipment": [
-            "lastre"
-          ],
-          "source": "wger",
-          "wger_id": 1079,
-          "youtube_search": "https://www.youtube.com/results?search_query=Front%20Plate%20Raise%20exercise%20tutorial",
-          "youtube_query": "Front Plate Raise exercise tutorial",
-          "images": [
-            "https://wger.de/media/exercise-images/1079/bdacc8ed-8fb0-4684-a28d-0348ec098bdf.jpg"
-          ],
-          "videos": []
-        },
-        {
-          "id": "preacher_curls",
-          "name": {
-            "es": "Press Diagonal para Hombros",
-            "en": "Diagonal Shoulder Press"
-          },
-          "muscles": {
-            "es": "Full body",
-            "en": "Full body"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Este ejercicio se realiza en una máquina convergente específica que permite un movimiento de empuje en un ángulo diagonal, situándose a medio camino entre un press de banca y un press militar. Es ideal para trabajar los hombros, especialmente la cabeza anterior del deltoides, minimizando la implicac",
-            "en": "You sit at the bench press device, back slightly tilted to the back. The bar should be about 20 cm in front of you. Then you push the bar and take it back again, as you would with a bench press.\nIn this position you strain your chest muscles a lot less, which is nice if you want to train, but your c"
-          },
-          "description": {
-            "es": "Este ejercicio se realiza en una máquina convergente específica que permite un movimiento de empuje en un ángulo diagonal, situándose a medio camino entre un press de banca y un press militar. Es ideal para trabajar los hombros, especialmente la cabeza anterior del deltoides, minimizando la implicación del pectoral.Instrucciones:Siéntate en la máquina con la espalda firmemente apoyada en el respaldo, que debe tener una ligera inclinación hacia atrás.Sujeta los agarres y empújalos hacia adelante y hacia arriba en la trayectoria diagonal que marca la máquina, hasta que tus brazos estén casi completamente extendidos. Haz una pausa contrayendo los hombros y regresa de forma lenta y controlada a la posición inicial.",
-            "en": "You sit at the bench press device, back slightly tilted to the back. The bar should be about 20 cm in front of you. Then you push the bar and take it back again, as you would with a bench press.\nIn this position you strain your chest muscles a lot less, which is nice if you want to train, but your chest hasn't recovered yet.\nHere's a link to a girl on a machine specialized for this exercise, to give a better description than my failing words above.\nhttp://www.schnell-online.de/db_imgs/products/img/t-80400.jpg"
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "full",
-          "difficulty": "intermediate",
-          "equipment": [
-            "banco"
-          ],
-          "source": "wger",
-          "wger_id": 193,
-          "youtube_search": "https://www.youtube.com/results?search_query=Preacher%20Curls%20exercise%20tutorial",
-          "youtube_query": "Preacher Curls exercise tutorial",
-          "images": [],
-          "videos": []
-        },
-        {
-          "id": "shoulder_shrug",
-          "name": {
-            "es": "Extensión de Tríceps en Polea",
-            "en": "Tricep Pushdown on Cable"
-          },
-          "muscles": {
-            "es": "Pecho",
-            "en": "Pecho"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "El empuje hacia abajo de la cuerda del cable es un ejercicio popular dirigido a los músculos tríceps. Es fácil de aprender y realizar, lo que lo convierte en el favorito de todos, desde principiantes hasta levantadores avanzados. Por lo general, se realiza para repeticiones de moderadas a altas, com",
-            "en": "The cable rope push-down is a popular exercise targeting the triceps muscles. It's easy to learn and perform, making it a favorite for everyone from beginners to advanced lifters. It is usually performed for moderate to high reps, such as 8-12 reps or more per set, as part of an upper-body or arm-fo"
-          },
-          "description": {
-            "es": "El empuje hacia abajo de la cuerda del cable es un ejercicio popular dirigido a los músculos tríceps. Es fácil de aprender y realizar, lo que lo convierte en el favorito de todos, desde principiantes hasta levantadores avanzados. Por lo general, se realiza para repeticiones de moderadas a altas, como 8-12 repeticiones o más por serie, como parte de un entrenamiento centrado en la parte superior del cuerpo o en los brazos.",
-            "en": "The cable rope push-down is a popular exercise targeting the triceps muscles. It's easy to learn and perform, making it a favorite for everyone from beginners to advanced lifters. It is usually performed for moderate to high reps, such as 8-12 reps or more per set, as part of an upper-body or arm-focused workout."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "full",
-          "difficulty": "intermediate",
-          "equipment": [
-            "polea"
-          ],
-          "source": "wger",
-          "wger_id": 805,
-          "youtube_search": "https://www.youtube.com/results?search_query=Shoulder%20Shrug%20exercise%20tutorial",
-          "youtube_query": "Shoulder Shrug exercise tutorial",
-          "images": [],
-          "videos": []
         }
       ]
     },
     "legs": {
-      "count": 23,
+      "count": 25,
       "exercises": [
         {
           "id": "box_jump",
@@ -940,7 +654,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Box%20Jump%20(silla%20s%C3%B3lida)%20exercise%20tutorial",
           "youtube_query": "box jump tutorial plyometric form",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Colócate frente a una silla sólida o un escalón que no se mueva. Flexiona cadera y rodillas y lleva los brazos atrás. Salta y aterriza suave con los dos pies enteros sobre la superficie. Estira la cadera arriba y baja con un paso, sin saltar hacia atrás.",
+            "en": "Stand in front of a sturdy chair or a step that cannot move. Bend your hips and knees and swing your arms back. Jump and land softly with both whole feet on the surface. Stand tall at the top and step down instead of jumping back."
+          }
         },
         {
           "id": "bulgarian_adv",
@@ -1056,7 +774,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Calf%20Raises%20exercise%20tutorial",
           "youtube_query": "calf raise tutorial form",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Ponte de pie con los pies al ancho de la cadera; apóyate en la pared si lo necesitas. Sube los talones todo lo que puedas empujando con el dedo gordo. Aguanta un segundo arriba. Baja despacio hasta apoyar los talones.",
+            "en": "Stand with your feet hip-width apart, using a wall for balance if you need it. Raise your heels as high as you can, pushing through your big toes. Hold for a second at the top. Lower slowly until your heels touch the floor."
+          }
         },
         {
           "id": "good_morning",
@@ -1267,7 +989,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Pistol%20Squat%20Progresi%C3%B3n%20exercise%20tutorial",
           "youtube_query": "pistol squat progression tutorial beginners",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Ponte de pie delante de una silla con una pierna estirada al frente. Lleva la cadera atrás y baja con control sobre la otra pierna hasta sentarte. Mantén el talón apoyado y la rodilla en línea con el pie. Empuja el suelo para levantarte y usa una silla más baja cuando te resulte fácil.",
+            "en": "Stand in front of a chair with one leg straight out in front. Push your hips back and lower with control on the other leg until you sit. Keep your heel down and your knee in line with your foot. Push the floor away to stand up, and use a lower chair once it feels easy."
+          }
         },
         {
           "id": "pistol_vol",
@@ -1531,41 +1257,6 @@
           "images": []
         },
         {
-          "id": "wger_1529",
-          "name": {
-            "es": "Punteras a la Barra",
-            "en": "Toes to bar"
-          },
-          "muscles": {
-            "es": "Cuadriceps, Gluteos, Isquios",
-            "en": "Cuadriceps, Gluteos, Isquios"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "The name \"Toes to Bar\" says it all: This exercise, in which you hang from a pull-up bar, involves bringing your toes toward the bar, pointing toward your face. This really works your abdominal muscles. \"Toes to Bar\" is popular in functional fitness programs like Freeletics and CrossFit, and is an ef",
-            "en": "The name \"Toes to Bar\" says it all: This exercise, in which you hang from a pull-up bar, involves bringing your toes toward the bar, pointing toward your face. This really works your abdominal muscles. \"Toes to Bar\" is popular in functional fitness programs like Freeletics and CrossFit, and is an ef"
-          },
-          "description": {
-            "es": "The name \"Toes to Bar\" says it all: This exercise, in which you hang from a pull-up bar, involves bringing your toes toward the bar, pointing toward your face. This really works your abdominal muscles. \"Toes to Bar\" is popular in functional fitness programs like Freeletics and CrossFit, and is an effective exercise for six-pack training.",
-            "en": "The name \"Toes to Bar\" says it all: This exercise, in which you hang from a pull-up bar, involves bringing your toes toward the bar, pointing toward your face. This really works your abdominal muscles. \"Toes to Bar\" is popular in functional fitness programs like Freeletics and CrossFit, and is an effective exercise for six-pack training."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "legs",
-          "difficulty": "beginner",
-          "equipment": [
-            "barra_dominadas"
-          ],
-          "source": "wger",
-          "wger_id": 1529,
-          "youtube_search": "https://www.youtube.com/results?search_query=High%20knees%20exercise%20tutorial",
-          "youtube_query": "High knees exercise tutorial",
-          "images": [],
-          "videos": []
-        },
-        {
           "id": "tuck_jumps",
           "name": {
             "es": "Saltos Agrupados",
@@ -1593,6 +1284,114 @@
           "youtube_search": "https://www.youtube.com/results?search_query=Tuck%20Jumps%20exercise%20tutorial",
           "youtube_query": "tuck jump exercise tutorial plyometric",
           "images": []
+        },
+        {
+          "id": "butterfly_reverse",
+          "name": {
+            "es": "Sentadilla con Soporte",
+            "en": "Braced Squat"
+          },
+          "muscles": {
+            "es": "Cuádriceps, Glúteos, Core",
+            "en": "Quadriceps, Glutes, Core"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "De pie, con los pies algo más abiertos que los hombros, sujeta un disco al frente con los brazos estirados. Aprieta el abdomen y mantén la espalda recta. Lleva la cadera hacia atrás y baja todo lo que puedas con control. Haz una pausa y sube empujando con todo el pie.",
+            "en": "Stand with your feet slightly wider than your shoulders and hold a plate in front of you with straight arms. Brace your abs and keep your back flat. Push your hips back and squat as low as you can with control. Pause, then stand up by pushing through your whole foot."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "legs",
+          "difficulty": "intermediate",
+          "equipment": [
+            "lastre"
+          ],
+          "source": "wger",
+          "wger_id": 124,
+          "youtube_search": "https://www.youtube.com/results?search_query=braced%20squat%20with%20plate%20exercise%20tutorial",
+          "youtube_query": "braced squat with plate exercise tutorial",
+          "images": [],
+          "videos": []
+        },
+        {
+          "id": "lateral_raises",
+          "name": {
+            "es": "Elevación de Gemelos en Máquina Hackenschmidt",
+            "en": "Calf Raises on Hackenschmitt Machine"
+          },
+          "muscles": {
+            "es": "Pantorrillas",
+            "en": "Calves"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Apoya la espalda en el respaldo de la máquina y la punta de los pies en el borde de la plataforma, con los talones en el aire. Mantén las rodillas estiradas sin bloquearlas. Eleva los talones todo lo que puedas y aprieta un segundo. Baja despacio hasta notar el estiramiento.",
+            "en": "Rest your back against the machine pad and place the balls of your feet on the edge of the platform, with your heels in the air. Keep your knees straight without locking them. Raise your heels as high as you can and squeeze for a second. Lower slowly until you feel the stretch."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "legs",
+          "difficulty": "intermediate",
+          "equipment": [
+            "maquina"
+          ],
+          "source": "wger",
+          "wger_id": 148,
+          "youtube_search": "https://www.youtube.com/results?search_query=hack%20squat%20machine%20calf%20raise%20exercise%20tutorial",
+          "youtube_query": "hack squat machine calf raise exercise tutorial",
+          "images": [],
+          "videos": []
+        },
+        {
+          "id": "bent_high_pulls",
+          "name": {
+            "es": "Good Mornings",
+            "en": "Good Mornings"
+          },
+          "muscles": {
+            "es": "Isquios, Glúteos, Zona lumbar",
+            "en": "Hamstrings, Glutes, Lower back"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Apoya la barra sobre la parte alta de la espalda, con los pies al ancho de la cadera y las rodillas algo flexionadas. Lleva la cadera atrás e inclina el torso con la espalda recta. Baja hasta notar tensión en los isquios. Empuja la cadera al frente para volver.",
+            "en": "Rest the bar on your upper back with your feet hip-width apart and your knees slightly bent. Push your hips back and tip your torso forward with a flat back. Lower until you feel tension in your hamstrings. Drive your hips forward to come back up."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "legs",
+          "difficulty": "intermediate",
+          "equipment": [
+            "barra"
+          ],
+          "source": "wger",
+          "wger_id": 268,
+          "youtube_search": "https://www.youtube.com/results?search_query=barbell%20good%20morning%20exercise%20tutorial",
+          "youtube_query": "barbell good morning exercise tutorial",
+          "images": [
+            "https://wger.de/media/exercise-images/116/Good-mornings-2.png",
+            "https://wger.de/media/exercise-images/116/Good-mornings-1.png"
+          ],
+          "videos": []
         }
       ]
     },
@@ -1684,7 +1483,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Dead%20Bug%20Avanzado%20exercise%20tutorial",
           "youtube_query": "dead bug advanced tutorial extended legs",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Túmbate boca arriba con los brazos hacia el techo y las piernas en alto. Pega la zona lumbar al suelo. Baja un brazo por detrás de la cabeza y la pierna contraria totalmente estirada, sin tocar el suelo. Vuelve despacio y cambia de lado; si la lumbar se despega, baja menos.",
+            "en": "Lie on your back with your arms towards the ceiling and your legs raised. Press your lower back into the floor. Lower one arm behind your head and the opposite leg fully straight, without touching the floor. Return slowly and switch sides; if your lower back lifts, go less far."
+          }
         },
         {
           "id": "glute_activation_peak",
@@ -1960,19 +1763,19 @@
             "en": "Cat Plank"
           },
           "muscles": {
-            "es": "Dorsal, Core, Deltoides",
-            "en": "Dorsal, Core, Deltoides"
+            "es": "Core, Hombros, Serrato anterior",
+            "en": "Core, Shoulders, Serratus anterior"
           },
           "sets": 3,
           "reps": "8-12",
           "rest": 60,
           "note": {
-            "es": "On your fours and raise the knees of the floor ever so slightly.&nbsp;\nCurl your back out and push back from your shoulders as to resemble a cat making itself look large.",
-            "en": "On your fours and raise the knees of the floor ever so slightly.&nbsp;\nCurl your back out and push back from your shoulders as to resemble a cat making itself look large."
+            "es": "",
+            "en": ""
           },
           "description": {
-            "es": "On your fours and raise the knees of the floor ever so slightly.&nbsp;\nCurl your back out and push back from your shoulders as to resemble a cat making itself look large.",
-            "en": "On your fours and raise the knees of the floor ever so slightly.&nbsp;\nCurl your back out and push back from your shoulders as to resemble a cat making itself look large."
+            "es": "Ponte a cuatro patas, con las manos bajo los hombros. Levanta las rodillas unos centímetros del suelo. Empuja el suelo con las manos y redondea la espalda alta, como un gato que se estira. Mantén la posición sin dejar de respirar.",
+            "en": "Get on your hands and knees with your hands under your shoulders. Lift your knees a few centimetres off the floor. Push the floor away with your hands and round your upper back, like a cat stretching. Hold the position and keep breathing."
           },
           "priority": "med",
           "isTimer": false,
@@ -1983,8 +1786,8 @@
           ],
           "source": "wger",
           "wger_id": 1911,
-          "youtube_search": "https://www.youtube.com/results?search_query=Right%20levator%20scapulae%20stretch%20exercise%20tutorial",
-          "youtube_query": "Right levator scapulae stretch exercise tutorial",
+          "youtube_search": "https://www.youtube.com/results?search_query=cat%20plank%20bear%20hold%20exercise%20tutorial",
+          "youtube_query": "cat plank bear hold exercise tutorial",
           "images": [],
           "videos": []
         },
@@ -2250,7 +2053,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Jefferson%20Curl%20%2B%20Peso%20exercise%20tutorial",
           "youtube_query": "jefferson curl weighted tutorial",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Ponte de pie sobre un cajón o escalón con un peso ligero en las manos. Mete la barbilla y enrolla la columna vértebra a vértebra, con las piernas estiradas. Deja que el peso te lleve hacia abajo sin rebotar. Sube igual de lento, empezando por la zona lumbar.",
+            "en": "Stand on a box or step holding a light weight. Tuck your chin and roll your spine down one vertebra at a time with straight legs. Let the weight take you down without bouncing. Come up just as slowly, starting from your lower back."
+          }
         },
         {
           "id": "leg_swings",
@@ -2348,19 +2155,19 @@
             "en": "Pigeon Stretch"
           },
           "muscles": {
-            "es": "Movilidad, Flexibilidad",
-            "en": "Movilidad, Flexibilidad"
+            "es": "Glúteos, Flexores de cadera",
+            "en": "Glutes, Hip flexors"
           },
           "sets": 3,
           "reps": "8-12",
           "rest": 60,
           "note": {
-            "es": "View the video to undestand the exercise",
-            "en": "View the video to undestand the exercise"
+            "es": "",
+            "en": ""
           },
           "description": {
-            "es": "View the video to undestand the exercise",
-            "en": "View the video to undestand the exercise"
+            "es": "Empieza a cuatro patas. Lleva una rodilla al frente, detrás de la muñeca del mismo lado, con la espinilla cruzada delante de ti. Estira la otra pierna hacia atrás. Baja la cadera hacia el suelo sin girarla. Inclina el torso hasta notar el estiramiento en el glúteo. Respira, mantén la posición y cambia de lado.",
+            "en": "Start on your hands and knees. Bring one knee forward behind the wrist on the same side, with your shin across in front of you. Stretch the other leg straight back. Lower your hips towards the floor without twisting them. Lean your torso forward until you feel the stretch in your glute. Breathe and hold the position. Switch sides."
           },
           "priority": "med",
           "isTimer": false,
@@ -2371,8 +2178,8 @@
           ],
           "source": "wger",
           "wger_id": 1872,
-          "youtube_search": "https://www.youtube.com/results?search_query=Right%20neck%20stretch%20exercise%20tutorial",
-          "youtube_query": "Right neck stretch exercise tutorial",
+          "youtube_search": "https://www.youtube.com/results?search_query=pigeon%20stretch%20exercise%20tutorial",
+          "youtube_query": "pigeon stretch exercise tutorial",
           "images": [
             "https://wger.de/media/exercise-images/1872/df982df1-512a-4eb9-acd9-68cc1c265df6.png"
           ],
@@ -2495,7 +2302,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Stretching%20Psoas%20exercise%20tutorial",
           "youtube_query": "deep hip flexor stretch psoas",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Apoya una rodilla en el suelo y adelanta el otro pie. Aprieta el glúteo de la pierna de atrás y mete la pelvis. Lleva la cadera hacia delante sin arquear la zona lumbar hasta notar el estiramiento delante de la cadera. Respira hondo y cambia de lado.",
+            "en": "Kneel on one knee with the other foot forward. Squeeze the glute of your back leg and tuck your pelvis. Move your hips forward without arching your lower back until you feel the stretch at the front of the hip. Breathe deeply and switch sides."
+          }
         },
         {
           "id": "thoracic_ext",
@@ -2583,7 +2394,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Thoracic%20Rotation%20exercise%20tutorial",
           "youtube_query": "thoracic rotation stretch tutorial spine",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Túmbate de lado con las rodillas dobladas a 90° y los brazos estirados al frente, una palma sobre la otra. Abre el brazo de arriba hacia el otro lado siguiendo la mano con la mirada. Mantén las rodillas juntas y pegadas al suelo. Respira, vuelve despacio y repite por el otro lado.",
+            "en": "Lie on your side with your knees bent at 90° and your arms straight in front, one palm on the other. Open the top arm to the other side and follow your hand with your eyes. Keep your knees together and on the floor. Breathe, return slowly and repeat on the other side."
+          }
         },
         {
           "id": "worlds_stretch",
@@ -2674,18 +2489,29 @@
         },
         {
           "id": "pectoral_stretch",
-          "name": { "es": "Estiramiento Pectoral", "en": "Pectoral Stretch" },
-          "muscles": { "es": "Pecho", "en": "Chest" },
+          "name": {
+            "es": "Estiramiento Pectoral",
+            "en": "Pectoral Stretch"
+          },
+          "muscles": {
+            "es": "Pecho",
+            "en": "Chest"
+          },
           "sets": 2,
           "reps": "30s",
           "rest": 30,
-          "note": { "es": "Estiramiento de pecho en marco de puerta o pared. Mantén 30s cada lado.", "en": "Chest stretch in doorway or against wall. Hold 30s each side." },
+          "note": {
+            "es": "Estiramiento de pecho en marco de puerta o pared. Mantén 30s cada lado.",
+            "en": "Chest stretch in doorway or against wall. Hold 30s each side."
+          },
           "priority": "med",
           "isTimer": true,
           "timerSeconds": 30,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["pared"],
+          "equipment": [
+            "pared"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Pectoral%20Stretch%20exercise%20tutorial",
           "youtube_query": "pectoral stretch doorway chest",
@@ -2693,18 +2519,29 @@
         },
         {
           "id": "triceps_stretch",
-          "name": { "es": "Estiramiento de Tríceps", "en": "Triceps Stretch" },
-          "muscles": { "es": "Tríceps", "en": "Triceps" },
+          "name": {
+            "es": "Estiramiento de Tríceps",
+            "en": "Triceps Stretch"
+          },
+          "muscles": {
+            "es": "Tríceps",
+            "en": "Triceps"
+          },
           "sets": 2,
           "reps": "30s",
           "rest": 30,
-          "note": { "es": "Brazo detrás de la cabeza, empuja el codo con la otra mano. 30s cada lado.", "en": "Arm behind head, push elbow with other hand. 30s each side." },
+          "note": {
+            "es": "Brazo detrás de la cabeza, empuja el codo con la otra mano. 30s cada lado.",
+            "en": "Arm behind head, push elbow with other hand. 30s each side."
+          },
           "priority": "med",
           "isTimer": true,
           "timerSeconds": 30,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["ninguno"],
+          "equipment": [
+            "ninguno"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Triceps%20Stretch%20exercise%20tutorial",
           "youtube_query": "triceps stretch overhead",
@@ -2712,18 +2549,29 @@
         },
         {
           "id": "lat_stretch",
-          "name": { "es": "Estiramiento de Dorsal", "en": "Lat Stretch" },
-          "muscles": { "es": "Dorsal, espalda", "en": "Lats, back" },
+          "name": {
+            "es": "Estiramiento de Dorsal",
+            "en": "Lat Stretch"
+          },
+          "muscles": {
+            "es": "Dorsal, espalda",
+            "en": "Lats, back"
+          },
           "sets": 2,
           "reps": "30s",
           "rest": 30,
-          "note": { "es": "Agárrate a un poste o marco, inclínate alejándote. Siente el estiramiento lateral.", "en": "Grab a post or frame, lean away. Feel the lateral stretch." },
+          "note": {
+            "es": "Agárrate a un poste o marco, inclínate alejándote. Siente el estiramiento lateral.",
+            "en": "Grab a post or frame, lean away. Feel the lateral stretch."
+          },
           "priority": "med",
           "isTimer": true,
           "timerSeconds": 30,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["ninguno"],
+          "equipment": [
+            "ninguno"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Lat%20Stretch%20exercise%20tutorial",
           "youtube_query": "lat stretch doorway back",
@@ -2731,18 +2579,29 @@
         },
         {
           "id": "biceps_stretch",
-          "name": { "es": "Estiramiento de Bíceps", "en": "Biceps Stretch" },
-          "muscles": { "es": "Bíceps", "en": "Biceps" },
+          "name": {
+            "es": "Estiramiento de Bíceps",
+            "en": "Biceps Stretch"
+          },
+          "muscles": {
+            "es": "Bíceps",
+            "en": "Biceps"
+          },
           "sets": 2,
           "reps": "30s",
           "rest": 30,
-          "note": { "es": "Brazo extendido contra pared, gira el torso alejándote. 30s cada lado.", "en": "Arm extended against wall, rotate torso away. 30s each side." },
+          "note": {
+            "es": "Brazo extendido contra pared, gira el torso alejándote. 30s cada lado.",
+            "en": "Arm extended against wall, rotate torso away. 30s each side."
+          },
           "priority": "med",
           "isTimer": true,
           "timerSeconds": 30,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["pared"],
+          "equipment": [
+            "pared"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Biceps%20Stretch%20exercise%20tutorial",
           "youtube_query": "biceps stretch wall",
@@ -2750,18 +2609,29 @@
         },
         {
           "id": "quad_stretch",
-          "name": { "es": "Estiramiento de Cuádriceps", "en": "Quad Stretch" },
-          "muscles": { "es": "Cuádriceps", "en": "Quadriceps" },
+          "name": {
+            "es": "Estiramiento de Cuádriceps",
+            "en": "Quad Stretch"
+          },
+          "muscles": {
+            "es": "Cuádriceps",
+            "en": "Quadriceps"
+          },
           "sets": 2,
           "reps": "30s",
           "rest": 30,
-          "note": { "es": "De pie, lleva el talón al glúteo. Mantén equilibrio. 30s cada lado.", "en": "Standing, bring heel to glute. Keep balance. 30s each side." },
+          "note": {
+            "es": "De pie, lleva el talón al glúteo. Mantén equilibrio. 30s cada lado.",
+            "en": "Standing, bring heel to glute. Keep balance. 30s each side."
+          },
           "priority": "med",
           "isTimer": true,
           "timerSeconds": 30,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["ninguno"],
+          "equipment": [
+            "ninguno"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Quad%20Stretch%20exercise%20tutorial",
           "youtube_query": "quad stretch standing",
@@ -2769,18 +2639,29 @@
         },
         {
           "id": "hamstring_stretch",
-          "name": { "es": "Estiramiento de Isquiotibiales", "en": "Hamstring Stretch" },
-          "muscles": { "es": "Isquiotibiales", "en": "Hamstrings" },
+          "name": {
+            "es": "Estiramiento de Isquiotibiales",
+            "en": "Hamstring Stretch"
+          },
+          "muscles": {
+            "es": "Isquiotibiales",
+            "en": "Hamstrings"
+          },
           "sets": 2,
           "reps": "30s",
           "rest": 30,
-          "note": { "es": "Pierna elevada sobre superficie, inclínate hacia adelante. 30s cada lado.", "en": "Leg elevated on surface, lean forward. 30s each side." },
+          "note": {
+            "es": "Pierna elevada sobre superficie, inclínate hacia adelante. 30s cada lado.",
+            "en": "Leg elevated on surface, lean forward. 30s each side."
+          },
           "priority": "med",
           "isTimer": true,
           "timerSeconds": 30,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["ninguno"],
+          "equipment": [
+            "ninguno"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Hamstring%20Stretch%20exercise%20tutorial",
           "youtube_query": "hamstring stretch standing",
@@ -2788,18 +2669,29 @@
         },
         {
           "id": "hip_flexor_stretch",
-          "name": { "es": "Estiramiento de Flexor de Cadera", "en": "Hip Flexor Stretch" },
-          "muscles": { "es": "Flexores de cadera, psoas", "en": "Hip flexors, psoas" },
+          "name": {
+            "es": "Estiramiento de Flexor de Cadera",
+            "en": "Hip Flexor Stretch"
+          },
+          "muscles": {
+            "es": "Flexores de cadera, psoas",
+            "en": "Hip flexors, psoas"
+          },
           "sets": 2,
           "reps": "30s",
           "rest": 30,
-          "note": { "es": "Posición de zancada, rodilla trasera al suelo. Empuja la cadera hacia adelante.", "en": "Lunge position, back knee on floor. Push hips forward." },
+          "note": {
+            "es": "Posición de zancada, rodilla trasera al suelo. Empuja la cadera hacia adelante.",
+            "en": "Lunge position, back knee on floor. Push hips forward."
+          },
           "priority": "med",
           "isTimer": true,
           "timerSeconds": 30,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["ninguno"],
+          "equipment": [
+            "ninguno"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Hip%20Flexor%20Stretch%20exercise%20tutorial",
           "youtube_query": "hip flexor stretch kneeling psoas",
@@ -2807,18 +2699,29 @@
         },
         {
           "id": "calf_stretch",
-          "name": { "es": "Estiramiento de Pantorrillas", "en": "Calf Stretch" },
-          "muscles": { "es": "Pantorrillas", "en": "Calves" },
+          "name": {
+            "es": "Estiramiento de Pantorrillas",
+            "en": "Calf Stretch"
+          },
+          "muscles": {
+            "es": "Pantorrillas",
+            "en": "Calves"
+          },
           "sets": 2,
           "reps": "30s",
           "rest": 30,
-          "note": { "es": "Contra pared, pierna trasera recta, talón al suelo. 30s cada lado.", "en": "Against wall, back leg straight, heel on floor. 30s each side." },
+          "note": {
+            "es": "Contra pared, pierna trasera recta, talón al suelo. 30s cada lado.",
+            "en": "Against wall, back leg straight, heel on floor. 30s each side."
+          },
           "priority": "med",
           "isTimer": true,
           "timerSeconds": 30,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["pared"],
+          "equipment": [
+            "pared"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Calf%20Stretch%20exercise%20tutorial",
           "youtube_query": "calf stretch wall standing",
@@ -2826,17 +2729,28 @@
         },
         {
           "id": "thoracic_rotation",
-          "name": { "es": "Rotación Torácica", "en": "Thoracic Rotation" },
-          "muscles": { "es": "Columna torácica, oblicuos", "en": "Thoracic spine, obliques" },
+          "name": {
+            "es": "Rotación Torácica",
+            "en": "Thoracic Rotation"
+          },
+          "muscles": {
+            "es": "Columna torácica, oblicuos",
+            "en": "Thoracic spine, obliques"
+          },
           "sets": 2,
           "reps": "10/lado",
           "rest": 15,
-          "note": { "es": "En cuadrupedia, mano detrás de la cabeza, rota abriendo el codo al techo.", "en": "On all fours, hand behind head, rotate opening elbow to ceiling." },
+          "note": {
+            "es": "En cuadrupedia, mano detrás de la cabeza, rota abriendo el codo al techo.",
+            "en": "On all fours, hand behind head, rotate opening elbow to ceiling."
+          },
           "priority": "med",
           "isTimer": false,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["ninguno"],
+          "equipment": [
+            "ninguno"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Thoracic%20Rotation%20exercise%20tutorial",
           "youtube_query": "thoracic rotation mobility drill",
@@ -2844,17 +2758,28 @@
         },
         {
           "id": "scapular_activation",
-          "name": { "es": "Activación Escapular", "en": "Scapular Activation" },
-          "muscles": { "es": "Escápulas, espalda alta", "en": "Scapula, upper back" },
+          "name": {
+            "es": "Activación Escapular",
+            "en": "Scapular Activation"
+          },
+          "muscles": {
+            "es": "Escápulas, espalda alta",
+            "en": "Scapula, upper back"
+          },
           "sets": 2,
           "reps": "12",
           "rest": 15,
-          "note": { "es": "Protracción y retracción escapular en posición de push-up o colgado.", "en": "Scapular protraction and retraction in push-up position or hanging." },
+          "note": {
+            "es": "Protracción y retracción escapular en posición de push-up o colgado.",
+            "en": "Scapular protraction and retraction in push-up position or hanging."
+          },
           "priority": "med",
           "isTimer": false,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["ninguno"],
+          "equipment": [
+            "ninguno"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Scapular%20Activation%20exercise%20tutorial",
           "youtube_query": "scapular activation push up hang",
@@ -2862,17 +2787,28 @@
         },
         {
           "id": "hip_circles",
-          "name": { "es": "Círculos de Cadera", "en": "Hip Circles" },
-          "muscles": { "es": "Cadera, glúteos", "en": "Hips, glutes" },
+          "name": {
+            "es": "Círculos de Cadera",
+            "en": "Hip Circles"
+          },
+          "muscles": {
+            "es": "Cadera, glúteos",
+            "en": "Hips, glutes"
+          },
           "sets": 2,
           "reps": "10 cada dirección",
           "rest": 15,
-          "note": { "es": "De pie, círculos amplios con la rodilla. Lubrica la articulación de la cadera.", "en": "Standing, wide circles with knee. Lubricates the hip joint." },
+          "note": {
+            "es": "De pie, círculos amplios con la rodilla. Lubrica la articulación de la cadera.",
+            "en": "Standing, wide circles with knee. Lubricates the hip joint."
+          },
           "priority": "med",
           "isTimer": false,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["ninguno"],
+          "equipment": [
+            "ninguno"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Hip%20Circles%20exercise%20tutorial",
           "youtube_query": "hip circles warm up mobility",
@@ -2880,17 +2816,28 @@
         },
         {
           "id": "glute_bridge_warmup",
-          "name": { "es": "Puente de Glúteos (Calentamiento)", "en": "Glute Bridge Warm-up" },
-          "muscles": { "es": "Glúteos, core", "en": "Glutes, core" },
+          "name": {
+            "es": "Puente de Glúteos (Calentamiento)",
+            "en": "Glute Bridge Warm-up"
+          },
+          "muscles": {
+            "es": "Glúteos, core",
+            "en": "Glutes, core"
+          },
           "sets": 2,
           "reps": "12",
           "rest": 15,
-          "note": { "es": "Tumbado boca arriba, eleva la cadera apretando glúteos. Activación antes de piernas.", "en": "Lying face up, raise hips squeezing glutes. Activation before leg day." },
+          "note": {
+            "es": "Tumbado boca arriba, eleva la cadera apretando glúteos. Activación antes de piernas.",
+            "en": "Lying face up, raise hips squeezing glutes. Activation before leg day."
+          },
           "priority": "med",
           "isTimer": false,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["ninguno"],
+          "equipment": [
+            "ninguno"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Glute%20Bridge%20Warm-up%20exercise%20tutorial",
           "youtube_query": "glute bridge warm up activation",
@@ -2898,18 +2845,29 @@
         },
         {
           "id": "deep_breathing",
-          "name": { "es": "Respiración Profunda", "en": "Deep Breathing" },
-          "muscles": { "es": "Diafragma, recuperación", "en": "Diaphragm, recovery" },
+          "name": {
+            "es": "Respiración Profunda",
+            "en": "Deep Breathing"
+          },
+          "muscles": {
+            "es": "Diafragma, recuperación",
+            "en": "Diaphragm, recovery"
+          },
           "sets": 1,
           "reps": "2 min",
           "rest": 0,
-          "note": { "es": "Respiración diafragmática profunda. Inhala 4s, mantén 4s, exhala 6s. Vuelta a la calma.", "en": "Deep diaphragmatic breathing. Inhale 4s, hold 4s, exhale 6s. Cool down." },
+          "note": {
+            "es": "Respiración diafragmática profunda. Inhala 4s, mantén 4s, exhala 6s. Vuelta a la calma.",
+            "en": "Deep diaphragmatic breathing. Inhale 4s, hold 4s, exhale 6s. Cool down."
+          },
           "priority": "med",
           "isTimer": true,
           "timerSeconds": 120,
           "category": "movilidad",
           "difficulty": "beginner",
-          "equipment": ["ninguno"],
+          "equipment": [
+            "ninguno"
+          ],
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Deep%20Breathing%20exercise%20tutorial",
           "youtube_query": "deep breathing exercise recovery cooldown",
@@ -2918,7 +2876,7 @@
       ]
     },
     "pull": {
-      "count": 23,
+      "count": 24,
       "exercises": [
         {
           "id": "australian_pullup",
@@ -2947,7 +2905,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Australian%20Pull-up%20exercise%20tutorial",
           "youtube_query": "australian pull up inverted row tutorial",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Túmbate bajo una barra baja o una mesa firme y agárrate algo más ancho que los hombros. Pon el cuerpo recto de la cabeza a los talones. Tira hasta llevar el pecho a la barra juntando las escápulas. Baja despacio hasta estirar los brazos.",
+            "en": "Lie under a low bar or a sturdy table and grip slightly wider than your shoulders. Make your body straight from head to heels. Pull your chest to the bar, squeezing your shoulder blades together. Lower slowly until your arms are straight."
+          }
         },
         {
           "id": "chinup",
@@ -3096,42 +3058,6 @@
           "images": []
         },
         {
-          "id": "bent_high_pulls",
-          "name": {
-            "es": "Good Mornings",
-            "en": "Good Mornings"
-          },
-          "muscles": {
-            "es": "Biceps",
-            "en": "Biceps"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": ""
-          },
-          "description": {
-            "es": ""
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "pull",
-          "difficulty": "intermediate",
-          "equipment": [
-            "ninguno"
-          ],
-          "source": "wger",
-          "wger_id": 268,
-          "youtube_search": "https://www.youtube.com/results?search_query=Bent%20High%20Pulls%20exercise%20tutorial",
-          "youtube_query": "Bent High Pulls exercise tutorial",
-          "images": [
-            "https://wger.de/media/exercise-images/116/Good-mornings-2.png",
-            "https://wger.de/media/exercise-images/116/Good-mornings-1.png"
-          ],
-          "videos": []
-        },
-        {
           "id": "inverted_row_pause",
           "name": {
             "es": "Inverted Row con Pausa",
@@ -3167,19 +3093,19 @@
             "en": "Inverted Rows"
           },
           "muscles": {
-            "es": "Biceps, Core, Trapecio, Dorsal",
-            "en": "Biceps, Core, Trapecio, Dorsal"
+            "es": "Dorsales, Espalda alta, Bíceps, Core",
+            "en": "Lats, Upper back, Biceps, Core"
           },
           "sets": 3,
           "reps": "8-12",
           "rest": 60,
           "note": {
-            "es": "Maintain a straight body, retract your shoulder blades, and pull your \nchest to the bar for an effective back and upper body workout.",
-            "en": "Maintain a straight body, retract your shoulder blades, and pull your \nchest to the bar for an effective back and upper body workout."
+            "es": "",
+            "en": ""
           },
           "description": {
-            "es": "Maintain a straight body, retract your shoulder blades, and pull your \nchest to the bar for an effective back and upper body workout.",
-            "en": "Maintain a straight body, retract your shoulder blades, and pull your \nchest to the bar for an effective back and upper body workout."
+            "es": "Túmbate bajo una barra baja y sujétala algo más abierta que los hombros. Mantén el cuerpo recto de los talones a la cabeza. Tira hasta acercar el pecho a la barra y junta las escápulas. Baja con control hasta estirar los brazos.",
+            "en": "Lie under a low bar and hold it slightly wider than your shoulders. Keep your body straight from heels to head. Pull until your chest is close to the bar and squeeze your shoulder blades together. Lower with control until your arms are straight."
           },
           "priority": "med",
           "isTimer": false,
@@ -3190,8 +3116,8 @@
           ],
           "source": "wger",
           "wger_id": 1198,
-          "youtube_search": "https://www.youtube.com/results?search_query=T-Bar%20row%20exercise%20tutorial",
-          "youtube_query": "T-Bar row exercise tutorial",
+          "youtube_search": "https://www.youtube.com/results?search_query=inverted%20row%20exercise%20tutorial",
+          "youtube_query": "inverted row exercise tutorial",
           "images": [
             "https://wger.de/media/exercise-images/1198/864906ac-4ac7-4e52-a886-c6bb97950a9f.jpg"
           ],
@@ -3233,19 +3159,19 @@
             "en": "Long-Pulley (low Row)"
           },
           "muscles": {
-            "es": "Core, Biceps, Pantorrillas",
-            "en": "Core, Biceps, Pantorrillas"
+            "es": "Espalda alta, Dorsales, Bíceps",
+            "en": "Upper back, Lats, Biceps"
           },
           "sets": 3,
           "reps": "8-12",
           "rest": 60,
           "note": {
-            "es": "Siéntate, apoya los pies en los puntos de apoyo y agarra la barra con un agarre amplio. Tire de la pesa con un movimiento rápido hacia el ombligo, no hacia arriba. Durante el movimiento, mantén los brazos y los codos pegados al cuerpo. Junta los hombros. Deja que el peso baje lentamente hasta que tu",
-            "en": "Sit down, put your feet on the supporting points and grab the bar with a wide grip. Pull the weight with a rapid movement towards your belly button, not upper. Keep your arms and elbows during the movement close to your body. Your shoulders are pulled together. Let the weight slowly down till your a"
+            "es": "",
+            "en": ""
           },
           "description": {
-            "es": "Siéntate, apoya los pies en los puntos de apoyo y agarra la barra con un agarre amplio. Tire de la pesa con un movimiento rápido hacia el ombligo, no hacia arriba. Durante el movimiento, mantén los brazos y los codos pegados al cuerpo. Junta los hombros. Deja que el peso baje lentamente hasta que tus brazos estén completamente estirados.",
-            "en": "Sit down, put your feet on the supporting points and grab the bar with a wide grip. Pull the weight with a rapid movement towards your belly button, not upper. Keep your arms and elbows during the movement close to your body. Your shoulders are pulled together. Let the weight slowly down till your arms are completely stretched."
+            "es": "Siéntate con los pies en los apoyos y las rodillas algo flexionadas. Sujeta el agarre con los brazos estirados y la espalda recta. Tira hacia el ombligo con los codos cerca del cuerpo y junta las escápulas. Vuelve despacio hasta estirar los brazos, sin redondear la espalda.",
+            "en": "Sit with your feet on the supports and your knees slightly bent. Hold the handle with straight arms and a flat back. Pull towards your belly button with your elbows close to your body and squeeze your shoulder blades together. Return slowly until your arms are straight, without rounding your back."
           },
           "priority": "med",
           "isTimer": false,
@@ -3256,82 +3182,12 @@
           ],
           "source": "wger",
           "wger_id": 394,
-          "youtube_search": "https://www.youtube.com/results?search_query=Facepull%20exercise%20tutorial",
-          "youtube_query": "Facepull exercise tutorial",
+          "youtube_search": "https://www.youtube.com/results?search_query=seated%20cable%20row%20exercise%20tutorial",
+          "youtube_query": "seated cable row exercise tutorial",
           "images": [
             "https://wger.de/media/exercise-images/143/Cable-seated-rows-2.png",
             "https://wger.de/media/exercise-images/143/Cable-seated-rows-1.png"
           ],
-          "videos": []
-        },
-        {
-          "id": "chin_up",
-          "name": {
-            "es": "Extensiones de Tríceps a Un Brazo en Polea",
-            "en": "One Arm Triceps Extensions on Cable"
-          },
-          "muscles": {
-            "es": "Dorsal, Biceps, Trapecio",
-            "en": "Dorsal, Biceps, Trapecio"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Este ejercicio es ideal para aislar y concentrarse en cada cabeza del tríceps de forma individual.Descripción:Coloca la polea en una posición alta y utiliza un agarre individual (maneral). De pie, mantén tu codo pegado al costado del cuerpo; este debe actuar como una bisagra y permanecer fijo durant"
-          },
-          "description": {
-            "es": "Este ejercicio es ideal para aislar y concentrarse en cada cabeza del tríceps de forma individual.Descripción:Coloca la polea en una posición alta y utiliza un agarre individual (maneral). De pie, mantén tu codo pegado al costado del cuerpo; este debe actuar como una bisagra y permanecer fijo durante todo el movimiento.\nExtiende el brazo completamente hacia abajo hasta sentir una fuerte contracción en el tríceps. Haz una breve pausa y regresa de forma lenta y controlada a la posición inicial."
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "pull",
-          "difficulty": "intermediate",
-          "equipment": [
-            "polea"
-          ],
-          "source": "wger",
-          "wger_id": 803,
-          "youtube_search": "https://www.youtube.com/results?search_query=Chin%20Up%20exercise%20tutorial",
-          "youtube_query": "Chin Up exercise tutorial",
-          "images": [],
-          "videos": [
-            "https://wger.de/media/exercise-video/803/99e0001f-217a-4b11-823c-014d24a5415e.MOV"
-          ]
-        },
-        {
-          "id": "leg_raises_pull_up_bar",
-          "name": {
-            "es": "Flexiones a Un Solo Brazo",
-            "en": "One armed push-ups"
-          },
-          "muscles": {
-            "es": "Trapecio, Pecho, Deltoides, Core",
-            "en": "Trapecio, Pecho, Deltoides, Core"
-          },
-          "sets": 3,
-          "reps": "8-12",
-          "rest": 60,
-          "note": {
-            "es": "Perform push-ups with one hand, alternating the sides",
-            "en": "Perform push-ups with one hand, alternating the sides"
-          },
-          "description": {
-            "es": "Perform push-ups with one hand, alternating the sides",
-            "en": "Perform push-ups with one hand, alternating the sides"
-          },
-          "priority": "med",
-          "isTimer": false,
-          "category": "pull",
-          "difficulty": "intermediate",
-          "equipment": [
-            "ninguno"
-          ],
-          "source": "wger",
-          "wger_id": 1293,
-          "youtube_search": "https://www.youtube.com/results?search_query=Leg%20raises%20pull%20up%20bar%20exercise%20tutorial",
-          "youtube_query": "Leg raises pull up bar exercise tutorial",
-          "images": [],
           "videos": []
         },
         {
@@ -3391,7 +3247,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Pull-up%20Asistida%20o%20Negativas%20exercise%20tutorial",
           "youtube_query": "assisted pull up band tutorial",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Pasa una banda elástica por la barra y apoya en ella un pie o una rodilla. Cuélgate con las manos algo más abiertas que los hombros. Tira de los codos hacia abajo hasta pasar la barbilla de la barra. Si no tienes banda, sube con una silla y baja en 5 segundos.",
+            "en": "Loop a resistance band over the bar and place a foot or knee in it. Hang with your hands slightly wider than your shoulders. Pull your elbows down until your chin passes the bar. If you have no band, step up from a chair and take 5 seconds to lower."
+          }
         },
         {
           "id": "weighted_pullup",
@@ -3421,7 +3281,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Pull-up%20con%20Mochila%20exercise%20tutorial",
           "youtube_query": "weighted pull up backpack tutorial",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Ajústate una mochila con 5-10 kg bien pegada a la espalda. Cuélgate con los brazos estirados y activa los hombros hacia abajo. Tira hasta pasar la barbilla de la barra sin balancearte. Baja con control hasta estirar los brazos.",
+            "en": "Strap on a backpack with 5-10 kg close to your back. Hang with straight arms and pull your shoulders down. Pull until your chin passes the bar without swinging. Lower with control until your arms are straight."
+          }
         },
         {
           "id": "pullup_strict",
@@ -3626,11 +3490,160 @@
           "youtube_search": "https://www.youtube.com/results?search_query=Wide%20Grip%20Pull-up%20exercise%20tutorial",
           "youtube_query": "wide grip pull up tutorial",
           "images": []
+        },
+        {
+          "id": "biceps_curl_cable",
+          "name": {
+            "es": "Curl de Bíceps en Polea",
+            "en": "Biceps Curl With Cable"
+          },
+          "muscles": {
+            "es": "Bíceps, Antebrazos",
+            "en": "Biceps, Forearms"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Colócate a uno o dos pasos de una polea baja y sujeta la barra con las palmas hacia arriba. Pega los codos a los costados. Sube la barra hacia los hombros contrayendo el bíceps, sin balancear el cuerpo. Baja despacio hasta estirar casi por completo los brazos.",
+            "en": "Stand one or two steps from a low pulley and hold the bar with your palms facing up. Keep your elbows against your sides. Curl the bar towards your shoulders by squeezing your biceps, without swinging your body. Lower slowly until your arms are almost straight."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "pull",
+          "difficulty": "intermediate",
+          "equipment": [
+            "polea"
+          ],
+          "source": "wger",
+          "wger_id": 95,
+          "youtube_search": "https://www.youtube.com/results?search_query=cable%20biceps%20curl%20exercise%20tutorial",
+          "youtube_query": "cable biceps curl exercise tutorial",
+          "images": [
+            "https://wger.de/media/exercise-images/129/Standing-biceps-curl-1.png",
+            "https://wger.de/media/exercise-images/129/Standing-biceps-curl-2.png"
+          ],
+          "videos": [
+            "https://wger.de/media/exercise-video/95/ab770931-47d3-44fd-aef0-ac7a64c3b794.MOV"
+          ]
+        },
+        {
+          "id": "leg_curls_laying",
+          "name": {
+            "es": "Dominadas Supinas",
+            "en": "Chin-ups"
+          },
+          "muscles": {
+            "es": "Dorsales, Bíceps, Antebrazos",
+            "en": "Lats, Biceps, Forearms"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Cuélgate de la barra con las palmas hacia ti y las manos al ancho de los hombros. Baja los hombros y aprieta el abdomen. Tira llevando los codos hacia las costillas hasta que la barbilla pase la barra. Baja con control hasta estirar los brazos.",
+            "en": "Hang from the bar with your palms facing you and your hands shoulder-width apart. Pull your shoulders down and brace your abs. Pull by driving your elbows towards your ribs until your chin clears the bar. Lower with control until your arms are straight."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "pull",
+          "difficulty": "intermediate",
+          "equipment": [
+            "barra_dominadas"
+          ],
+          "source": "wger",
+          "wger_id": 154,
+          "youtube_search": "https://www.youtube.com/results?search_query=chin-up%20exercise%20tutorial",
+          "youtube_query": "chin-up exercise tutorial",
+          "images": [
+            "https://wger.de/media/exercise-images/181/Chin-ups-2.png",
+            "https://wger.de/media/exercise-images/181/Chin-ups-1.png"
+          ],
+          "videos": []
+        },
+        {
+          "id": "reverse_bar_curl",
+          "name": {
+            "es": "Curl con Mancuernas en Banco Scott",
+            "en": "Dumbbells on Scott Machine"
+          },
+          "muscles": {
+            "es": "Bíceps, Antebrazos",
+            "en": "Biceps, Forearms"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Siéntate en el banco Scott con la parte posterior de los brazos apoyada en la almohadilla. Sujeta una mancuerna en cada mano con las palmas hacia arriba. Flexiona los codos hasta acercar el peso a los hombros. Baja despacio hasta estirar casi por completo los brazos.",
+            "en": "Sit at the preacher bench with the back of your arms on the pad. Hold a dumbbell in each hand with your palms up. Curl until the weights are close to your shoulders. Lower slowly until your arms are almost straight."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "pull",
+          "difficulty": "intermediate",
+          "equipment": [
+            "mancuernas",
+            "banco"
+          ],
+          "source": "wger",
+          "wger_id": 208,
+          "youtube_search": "https://www.youtube.com/results?search_query=dumbbell%20preacher%20curl%20exercise%20tutorial",
+          "youtube_query": "dumbbell preacher curl exercise tutorial",
+          "images": [],
+          "videos": []
+        },
+        {
+          "id": "axe_hold",
+          "name": {
+            "es": "Tirón Alto",
+            "en": "High Pull"
+          },
+          "muscles": {
+            "es": "Trapecio, Hombros, Glúteos, Isquios",
+            "en": "Trapezius, Shoulders, Glutes, Hamstrings"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Sujeta una barra ligera justo por debajo de las rodillas, con la espalda recta y la cadera atrás. Extiende la cadera con fuerza para que la barra suba pegada al cuerpo. Acompaña el impulso llevando los codos hacia arriba hasta la altura de los hombros. Baja la barra con control.",
+            "en": "Hold a light barbell just below your knees, with a flat back and your hips pushed back. Drive your hips forward hard so the bar travels up close to your body. Follow the momentum by pulling your elbows up to shoulder height. Lower the bar with control."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "pull",
+          "difficulty": "intermediate",
+          "equipment": [
+            "barra"
+          ],
+          "source": "wger",
+          "wger_id": 289,
+          "youtube_search": "https://www.youtube.com/results?search_query=barbell%20high%20pull%20exercise%20tutorial",
+          "youtube_query": "barbell high pull exercise tutorial",
+          "images": [],
+          "videos": []
         }
       ]
     },
     "push": {
-      "count": 18,
+      "count": 23,
       "exercises": [
         {
           "id": "archer2",
@@ -4065,7 +4078,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Ring%20Dips%20(o%20Dips%20con%20peso)%20exercise%20tutorial",
           "youtube_query": "ring dips tutorial beginner progression",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Apóyate en las anillas con los brazos estirados y las manos pegadas al cuerpo. Inclina un poco el torso y baja hasta que los hombros queden a la altura de los codos. Empuja hasta estirar los brazos y gira las palmas al frente. Si las anillas aún tiemblan mucho, haz fondos en paralelas con una mochila.",
+            "en": "Support yourself on the rings with straight arms and your hands close to your body. Lean forward a little and lower until your shoulders are level with your elbows. Push until your arms are straight and turn your palms forward. If the rings still shake a lot, do parallel bar dips with a backpack."
+          }
         },
         {
           "id": "sphinx_pushup",
@@ -4153,6 +4170,187 @@
           "youtube_search": "https://www.youtube.com/results?search_query=Wide%20Push-up%20exercise%20tutorial",
           "youtube_query": "wide push up chest tutorial",
           "images": []
+        },
+        {
+          "id": "rear_delt_raises",
+          "name": {
+            "es": "Aperturas en Polea",
+            "en": "Fly With Cable"
+          },
+          "muscles": {
+            "es": "Pecho, Hombros",
+            "en": "Chest, Shoulders"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Coloca las dos poleas altas y toma un agarre en cada mano. Da un paso al frente con los codos algo flexionados. Junta las manos delante del pecho en un arco amplio y aprieta un segundo. Abre los brazos despacio, sin que los hombros se vayan hacia atrás.",
+            "en": "Set both pulleys high and take a handle in each hand. Step forward with a slight bend in your elbows. Bring your hands together in front of your chest in a wide arc and squeeze for a second. Open your arms slowly without letting your shoulders roll back."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "push",
+          "difficulty": "intermediate",
+          "equipment": [
+            "polea"
+          ],
+          "source": "wger",
+          "wger_id": 237,
+          "youtube_search": "https://www.youtube.com/results?search_query=cable%20chest%20fly%20exercise%20tutorial",
+          "youtube_query": "cable chest fly exercise tutorial",
+          "images": [
+            "https://wger.de/media/exercise-images/122/Incline-cable-flyes-1.png",
+            "https://wger.de/media/exercise-images/122/Incline-cable-flyes-2.png"
+          ],
+          "videos": []
+        },
+        {
+          "id": "preacher_curls",
+          "name": {
+            "es": "Press Diagonal para Hombros",
+            "en": "Diagonal Shoulder Press"
+          },
+          "muscles": {
+            "es": "Hombros, Pecho superior, Tríceps",
+            "en": "Shoulders, Upper chest, Triceps"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Pon el respaldo del banco bastante inclinado, entre un press inclinado y uno vertical. Siéntate con la espalda apoyada y sujeta la barra algo más abierta que los hombros. Baja la barra hacia la parte alta del pecho. Empuja en diagonal, hacia arriba y adelante, hasta casi estirar los brazos.",
+            "en": "Set the bench to a steep incline, between an incline press and an upright press. Sit with your back supported and hold the bar slightly wider than your shoulders. Lower the bar towards your upper chest. Press diagonally, up and forwards, until your arms are almost straight."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "push",
+          "difficulty": "intermediate",
+          "equipment": [
+            "barra",
+            "banco"
+          ],
+          "source": "wger",
+          "wger_id": 193,
+          "youtube_search": "https://www.youtube.com/results?search_query=incline%20barbell%20shoulder%20press%20exercise%20tutorial",
+          "youtube_query": "incline barbell shoulder press exercise tutorial",
+          "images": [],
+          "videos": []
+        },
+        {
+          "id": "shoulder_shrug",
+          "name": {
+            "es": "Extensión de Tríceps en Polea",
+            "en": "Tricep Pushdown on Cable"
+          },
+          "muscles": {
+            "es": "Tríceps",
+            "en": "Triceps"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Engancha la cuerda en una polea alta y sujétala con ambas manos. Inclina un poco el torso y pega los codos a los costados. Estira los brazos hacia abajo, separa la cuerda al final y aprieta el tríceps. Vuelve despacio hasta que los codos queden a unos 90 grados.",
+            "en": "Attach the rope to a high pulley and hold it with both hands. Lean forward slightly and keep your elbows against your sides. Straighten your arms downwards, spread the rope at the bottom and squeeze your triceps. Return slowly until your elbows are at about 90 degrees."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "push",
+          "difficulty": "intermediate",
+          "equipment": [
+            "polea"
+          ],
+          "source": "wger",
+          "wger_id": 805,
+          "youtube_search": "https://www.youtube.com/results?search_query=cable%20rope%20triceps%20pushdown%20exercise%20tutorial",
+          "youtube_query": "cable rope triceps pushdown exercise tutorial",
+          "images": [],
+          "videos": []
+        },
+        {
+          "id": "chin_up",
+          "name": {
+            "es": "Extensiones de Tríceps a Un Brazo en Polea",
+            "en": "One Arm Triceps Extensions on Cable"
+          },
+          "muscles": {
+            "es": "Tríceps",
+            "en": "Triceps"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Coloca la polea alta y toma el agarre con una mano. Pega el codo al costado. Estira el brazo hacia abajo sin mover el codo y aprieta el tríceps un segundo. Vuelve despacio hasta doblar el codo a unos 90 grados y cambia de brazo al terminar.",
+            "en": "Set the pulley high and take the handle with one hand. Keep your elbow against your side. Straighten your arm downwards without moving the elbow and squeeze your triceps for a second. Return slowly until your elbow is bent to about 90°, and switch arms when you finish."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "push",
+          "difficulty": "intermediate",
+          "equipment": [
+            "polea"
+          ],
+          "source": "wger",
+          "wger_id": 803,
+          "youtube_search": "https://www.youtube.com/results?search_query=one%20arm%20cable%20triceps%20extension%20exercise%20tutorial",
+          "youtube_query": "one arm cable triceps extension exercise tutorial",
+          "images": [],
+          "videos": [
+            "https://wger.de/media/exercise-video/803/99e0001f-217a-4b11-823c-014d24a5415e.MOV"
+          ]
+        },
+        {
+          "id": "leg_raises_pull_up_bar",
+          "name": {
+            "es": "Flexiones a Un Solo Brazo",
+            "en": "One armed push-ups"
+          },
+          "muscles": {
+            "es": "Pecho, Tríceps, Hombros, Core",
+            "en": "Chest, Triceps, Shoulders, Core"
+          },
+          "sets": 3,
+          "reps": "8-12",
+          "rest": 60,
+          "note": {
+            "es": "",
+            "en": ""
+          },
+          "description": {
+            "es": "Colócate en posición de flexión con los pies bien separados. Pon una mano bajo el pecho y la otra detrás de la espalda. Aprieta abdomen y glúteos para que la cadera no gire. Baja con el codo cerca del cuerpo y empuja hasta estirar el brazo. Termina las repeticiones y cambia de lado.",
+            "en": "Get into a push-up position with your feet wide apart. Place one hand under your chest and the other behind your back. Squeeze your abs and glutes so your hips do not twist. Lower with your elbow close to your body and push until your arm is straight. Finish your reps and switch sides."
+          },
+          "priority": "med",
+          "isTimer": false,
+          "category": "push",
+          "difficulty": "advanced",
+          "equipment": [
+            "ninguno"
+          ],
+          "source": "wger",
+          "wger_id": 1293,
+          "youtube_search": "https://www.youtube.com/results?search_query=one%20arm%20push-up%20exercise%20tutorial",
+          "youtube_query": "one arm push-up exercise tutorial",
+          "images": [],
+          "videos": []
         }
       ]
     },
@@ -4187,7 +4385,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Back%20Lever%20Progresi%C3%B3n%20exercise%20tutorial",
           "youtube_query": "back lever progression tutorial beginners",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Cuélgate de la barra, recoge las rodillas al pecho y pasa el cuerpo entre los brazos. Baja la cadera hasta que la espalda quede paralela al suelo, con los brazos estirados. Aguanta con el cuerpo encogido. Cuando controles 15 segundos, ve estirando las piernas poco a poco.",
+            "en": "Hang from the bar, tuck your knees to your chest and pass your body between your arms. Lower your hips until your back is parallel to the floor, with straight arms. Hold in the tucked position. Once you control 15 seconds, extend your legs little by little."
+          }
         },
         {
           "id": "crow_pose",
@@ -4396,7 +4598,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Handstand%20contra%20Pared%20exercise%20tutorial",
           "youtube_query": "handstand against wall tutorial beginner",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Apoya las manos a 10-15 cm de la pared, al ancho de los hombros. Lanza una pierna y deja que la otra la siga hasta tocar la pared con los talones. Empuja el suelo, aprieta abdomen y glúteos y no arquees la espalda. Baja una pierna detrás de la otra con control.",
+            "en": "Place your hands 10-15 cm from the wall, shoulder-width apart. Kick one leg up and let the other follow until your heels touch the wall. Push the floor away, squeeze your abs and glutes and do not arch your back. Come down one leg after the other with control."
+          }
         },
         {
           "id": "handstand_free",
@@ -4485,7 +4691,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Human%20Flag%20Progresi%C3%B3n%20exercise%20tutorial",
           "youtube_query": "human flag progression tutorial beginners",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Agarra una barra vertical con el brazo de abajo estirado empujando y el de arriba tirando. Despega los pies con las rodillas recogidas al pecho. Mantén la cadera a la altura de los hombros y el cuerpo de lado. Cuando aguantes 10 segundos, estira una pierna y después las dos.",
+            "en": "Grip a vertical pole with your bottom arm straight and pushing and your top arm pulling. Lift your feet with your knees tucked to your chest. Keep your hips level with your shoulders and your body side-on. Once you can hold 10 seconds, extend one leg and then both."
+          }
         },
         {
           "id": "lsit_30s",
@@ -4515,7 +4725,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=L-sit%2030s%20exercise%20tutorial",
           "youtube_query": "L-sit 30 seconds tutorial progression",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Apoya las manos junto a la cadera, en el suelo o en paralelas. Estira los brazos y empuja los hombros hacia abajo hasta despegar la cadera. Levanta las piernas rectas y juntas a la altura de la cadera. Respira corto y aguanta 30 segundos sin doblar las rodillas.",
+            "en": "Place your hands beside your hips, on the floor or on parallel bars. Straighten your arms and push your shoulders down until your hips lift. Raise your legs straight and together to hip height. Take short breaths and hold for 30 seconds without bending your knees."
+          }
         },
         {
           "id": "lsit_45",
@@ -4545,7 +4759,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=L-sit%2045s%20Objetivo%20exercise%20tutorial",
           "youtube_query": "L-sit 45 seconds tutorial",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Apoya las manos junto a la cadera, en el suelo o en paralelas. Estira los brazos y empuja los hombros hacia abajo hasta despegar la cadera. Levanta las piernas rectas y juntas a la altura de la cadera. Aguanta 45 segundos seguidos; si las piernas caen, para y descansa.",
+            "en": "Place your hands beside your hips, on the floor or on parallel bars. Straighten your arms and push your shoulders down until your hips lift. Raise your legs straight and together to hip height. Hold for 45 seconds in a row; if your legs drop, stop and rest."
+          }
         },
         {
           "id": "lsit_full",
@@ -4575,7 +4793,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=L-sit%20Paralelas%2FSillas%20exercise%20tutorial",
           "youtube_query": "L-sit on chairs tutorial progression",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Coloca unas paralelas o dos sillas firmes a los lados de la cadera. Empuja con los brazos estirados hasta despegar el cuerpo. Levanta las piernas rectas a la altura de la cadera, o con las rodillas dobladas si aún no llegas. Aguanta con los hombros lejos de las orejas.",
+            "en": "Set parallettes or two sturdy chairs at the sides of your hips. Push with straight arms until your body lifts. Raise your legs straight to hip height, or with bent knees if you are not there yet. Hold with your shoulders away from your ears."
+          }
         },
         {
           "id": "lsit_prog",
@@ -4605,7 +4827,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=L-sit%20Progresi%C3%B3n%20exercise%20tutorial",
           "youtube_query": "L-sit progression tutorial beginners",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Siéntate con las piernas estiradas y las manos junto a la cadera. Empuja el suelo con los brazos rectos hasta despegar la cadera, con los talones apoyados. Levanta una pierna y aguanta unos segundos. Alterna las piernas hasta poder levantar las dos a la vez.",
+            "en": "Sit with your legs straight and your hands beside your hips. Push the floor with straight arms until your hips lift, keeping your heels down. Raise one leg and hold for a few seconds. Alternate legs until you can lift both at once."
+          }
         },
         {
           "id": "muscleup_real",
@@ -4634,7 +4860,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Muscle-up%20exercise%20tutorial",
           "youtube_query": "muscle up tutorial step by step",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Cuélgate con las manos algo más abiertas que los hombros. Tira explosivo llevando la barra hacia la parte baja del pecho. Pasa rápido los codos por encima de la barra e inclina el pecho hacia delante. Empuja hasta estirar los brazos y baja con control; si aún no llegas, haz 5 negativas muy lentas.",
+            "en": "Hang with your hands slightly wider than your shoulders. Pull explosively, bringing the bar towards your lower chest. Move your elbows quickly over the bar and lean your chest forward. Push until your arms are straight and lower with control; if you are not there yet, do 5 very slow negatives."
+          }
         },
         {
           "id": "muscleup_neg",
@@ -4810,7 +5040,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Skill%20Complex%20(elige%203%20skills)%20exercise%20tutorial",
           "youtube_query": "calisthenics skills complex advanced",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Elige 3 skills que estés trabajando, por ejemplo handstand, L-sit y front lever. Haz una serie corta de cada una con buena técnica. Descansa lo que necesites entre ellas. Para antes de perder la forma: aquí cuenta la calidad, no el cansancio.",
+            "en": "Choose 3 skills you are working on, for example handstand, L-sit and front lever. Do a short set of each with good form. Rest as long as you need between them. Stop before your form breaks: quality matters here, not fatigue."
+          }
         },
         {
           "id": "skin_the_cat",
@@ -4868,7 +5102,11 @@
           "source": "local",
           "youtube_search": "https://www.youtube.com/results?search_query=Test%20de%20Fuerza%20Mensual%20exercise%20tutorial",
           "youtube_query": "calisthenics strength test benchmark",
-          "images": []
+          "images": [],
+          "description": {
+            "es": "Calienta bien y haz las pruebas con descanso completo entre ellas. Mide tus dominadas máximas, flexiones máximas, segundos de L-sit y pistol squats máximas. Cuenta solo las repeticiones limpias. Apunta el resultado y compáralo con el del mes anterior.",
+            "en": "Warm up well and rest fully between tests. Measure your maximum pull-ups, maximum push-ups, L-sit seconds and maximum pistol squats. Count only clean repetitions. Write down the result and compare it with last month."
+          }
         },
         {
           "id": "planche_tuck",

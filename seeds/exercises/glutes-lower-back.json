@@ -20,7 +20,7 @@
           "name": { "es": "Glute Bridge", "en": "Glute Bridge" },
           "slug": "glute-bridge",
           "tempo": { "pauseTop": 1, "concentric": 1 },
-          "description": { "es": "Elevación de cadera tumbado boca arriba con pies apoyados. Aprieta los glúteos arriba y baja controladamente.", "en": "Hip raise lying face up with feet planted. Squeeze glutes at the top and lower with control." },
+          "description": { "es": "Túmbate boca arriba con las rodillas flexionadas y los pies cerca de la cadera. Aprieta el abdomen. Empuja con los talones y sube la cadera hasta alinear hombros, cadera y rodillas. Aprieta los glúteos un segundo y baja despacio.", "en": "Lie on your back with your knees bent and your feet close to your hips. Brace your abs. Push through your heels and lift your hips until your shoulders, hips and knees line up. Squeeze your glutes for a second and lower slowly." },
           "muscles": { "es": "Glúteos, isquiotibiales, lumbar", "en": "Glutes, hamstrings, lower back" },
           "difficulty_level": "beginner",
           "equipment": [],
@@ -69,7 +69,7 @@
         {
           "name": { "es": "Glute Bridge March", "en": "Glute Bridge March" },
           "slug": "glute-bridge-march",
-          "description": { "es": "Puente de glúteos alternando elevación de rodillas como si marcharas. Desafía la estabilidad del core y la cadera.", "en": "Glute bridge alternating knee raises as if marching. Challenges core and hip stability." },
+          "description": { "es": "Túmbate boca arriba y sube la cadera a la posición de puente. Levanta un pie y lleva la rodilla hacia el pecho. Apóyalo y cambia de pierna, como si marcharas. Mantén la cadera alta y nivelada todo el tiempo.", "en": "Lie on your back and lift your hips into a bridge. Lift one foot and bring your knee towards your chest. Put it down and switch legs, as if you were marching. Keep your hips high and level the whole time." },
           "muscles": { "es": "Glúteos, core estabilizador", "en": "Glutes, core stabilizer" },
           "difficulty_level": "intermediate",
           "equipment": [],
@@ -85,7 +85,7 @@
         {
           "name": { "es": "Glute Bridge Unilateral", "en": "Single Leg Glute Bridge" },
           "slug": "single-leg-glute-bridge",
-          "description": { "es": "Puente de glúteos con una sola pierna apoyada. Duplica la carga por glúteo y corrige desbalances.", "en": "Glute bridge with one leg planted. Doubles the load per glute and corrects imbalances." },
+          "description": { "es": "Túmbate boca arriba con un pie apoyado y la otra pierna estirada. Aprieta el abdomen. Empuja con el talón y sube la cadera sin que se incline hacia un lado. Aprieta el glúteo un segundo, baja despacio y cambia de pierna al terminar.", "en": "Lie on your back with one foot planted and the other leg straight. Brace your abs. Push through your heel and lift your hips without letting them tilt. Squeeze your glute for a second, lower slowly and switch legs when you finish." },
           "muscles": { "es": "Glúteos, isquiotibiales", "en": "Glutes, hamstrings" },
           "difficulty_level": "intermediate",
           "equipment": [],
@@ -101,7 +101,7 @@
         {
           "name": { "es": "Puente de Glúteo Elevado (pies en banco)", "en": "Elevated Glute Bridge (feet on bench)" },
           "slug": "elevated-glute-bridge",
-          "description": { "es": "Puente con pies apoyados en un banco para mayor rango de movimiento. Aumenta la activación de glúteos e isquiotibiales.", "en": "Bridge with feet on a bench for greater range of motion. Increases glute and hamstring activation." },
+          "description": { "es": "Túmbate boca arriba con los talones apoyados en un banco y las rodillas flexionadas. Aprieta el abdomen. Empuja con los talones y sube la cadera hasta alinear hombros, cadera y rodillas. Aprieta un segundo y baja con control.", "en": "Lie on your back with your heels on a bench and your knees bent. Brace your abs. Push through your heels and lift your hips until your shoulders, hips and knees line up. Squeeze for a second and lower with control." },
           "muscles": { "es": "Glúteos, isquiotibiales", "en": "Glutes, hamstrings" },
           "difficulty_level": "intermediate",
           "equipment": ["bench"],
@@ -178,7 +178,7 @@
         {
           "name": { "es": "Patada de Burro", "en": "Donkey Kick" },
           "slug": "donkey-kick",
-          "description": { "es": "En cuadrupedia, extiende una pierna hacia atrás y arriba con la rodilla flexionada. Aísla el glúteo mayor en extensión de cadera.", "en": "On all fours, extend one leg back and up with knee bent. Isolates the glute max in hip extension." },
+          "description": { "es": "Ponte a cuatro patas con las manos bajo los hombros. Aprieta el abdomen. Con la rodilla flexionada, sube un talón hacia el techo hasta alinear el muslo con el torso. Aprieta el glúteo un segundo, baja despacio y no arquees la espalda.", "en": "Get on your hands and knees with your hands under your shoulders. Brace your abs. With your knee bent, drive one heel towards the ceiling until your thigh lines up with your torso. Squeeze your glute for a second, lower slowly and do not arch your back." },
           "muscles": { "es": "Glúteos", "en": "Glutes" },
           "difficulty_level": "beginner",
           "equipment": [],

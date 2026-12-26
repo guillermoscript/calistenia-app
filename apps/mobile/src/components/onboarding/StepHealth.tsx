@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
 import { Text } from '@/components/ui/text'
+import { StepHeader } from './StepHeader'
+import { StepFooter } from './StepFooter'
 
 import {
   CONDITION_IDS, INJURY_IDS,
@@ -17,12 +19,11 @@ interface Props {
   values: HealthValues
   onChange: (next: HealthValues) => void
   saving: boolean
-  onBack: () => void
   onContinue: () => void
   onSkipAsNone: () => void
 }
 
-export function StepHealth({ values, onChange, saving, onBack, onContinue, onSkipAsNone }: Props) {
+export function StepHealth({ values, onChange, saving, onContinue, onSkipAsNone }: Props) {
   const { t } = useTranslation()
 
   const toggleCondition = (id: ConditionId) => {
@@ -41,10 +42,7 @@ export function StepHealth({ values, onChange, saving, onBack, onContinue, onSki
 
   return (
     <View>
-      <View className="items-center mb-6">
-        <Text className="font-bebas text-3xl mb-1">{t('onboarding.healthTitle')}</Text>
-        <Text className="text-sm text-muted-foreground text-center">{t('onboarding.healthDesc')}</Text>
-      </View>
+      <StepHeader title={t('onboarding.healthTitle')} description={t('onboarding.healthDesc')} />
 
       {/* Prominent "No issues" shortcut */}
       <Button
@@ -98,20 +96,7 @@ export function StepHealth({ values, onChange, saving, onBack, onContinue, onSki
         {t('onboarding.healthDisclaimer')}
       </Text>
 
-      <View className="flex-row gap-3">
-        <Button variant="outline" onPress={onBack} className="flex-1 h-11">
-          <Text className="font-mono text-xs tracking-wide">{t('onboarding.back')}</Text>
-        </Button>
-        <Button
-          onPress={onContinue}
-          disabled={saving}
-          className="flex-1 h-11 bg-lime active:bg-lime/90"
-        >
-          <Text className="font-bebas text-lg tracking-wide text-lime-foreground">
-            {saving ? t('onboarding.saving') : t('onboarding.continueBtn')}
-          </Text>
-        </Button>
-      </View>
+      <StepFooter onContinue={onContinue} saving={saving} />
     </View>
   )
 }

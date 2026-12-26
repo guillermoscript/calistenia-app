@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { Card, CardContent } from '../ui/card'
 import { Button } from '../ui/button'
 import { cn } from '../../lib/utils'
 import { DISCOVERY_SOURCES, type DiscoverySourceId } from '@calistenia/core/lib/discovery-source'
@@ -20,49 +19,43 @@ export function StepWelcome({
 }: Props) {
   const { t } = useTranslation()
 
+  // Con perfil ya hecho el flujo salta directo a elegir programa: no se
+  // promete el paso de «lo básico» si no va a ocurrir.
+  const steps = [
+    ...(needsProfile ? [t('onboarding.welcomeStep1')] : []),
+    t('onboarding.welcomeStep2'),
+    t('onboarding.welcomeStep3'),
+  ]
+
   return (
-    <div className="text-center animate-[fadeUp_0.5s_ease]">
-      <div className="font-bebas text-6xl md:text-7xl text-[hsl(var(--lime))] mb-2 leading-none">
-        CALISTENIA
+    <div className="animate-[fadeUp_0.5s_ease]">
+      <div className="mb-6 flex items-center gap-2.5">
+        <img src="/logo.png" alt="" className="size-8 rounded-lg" />
+        <span className="font-bebas text-2xl tracking-[0.15em] text-foreground">CALISTENIA</span>
       </div>
-      <div className="text-muted-foreground text-sm mb-6">
+
+      <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-lime">{t('onboarding.welcomeKicker')}</p>
+      <h1 className="font-bebas text-[42px] leading-[0.95] tracking-wide text-foreground">
         {firstName ? t('onboarding.welcomeMsg', { name: firstName }) : t('onboarding.welcomeDefault')}
-      </div>
+      </h1>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('onboarding.welcomeHeadline')}</p>
 
-      <div className="flex items-center justify-center gap-2 mb-6">
-        {[
-          { icon: '📋', label: t('onboarding.programLabel') },
-          { icon: '→', label: '' },
-          { icon: '📅', label: t('onboarding.dayLabel') },
-          { icon: '→', label: '' },
-          { icon: '💪', label: t('onboarding.exercises') },
-          { icon: '→', label: '' },
-          { icon: '📈', label: t('onboarding.progress') },
-        ].map((item, i) => (
-          <div key={i} className="flex flex-col items-center">
-            <span className={cn('text-lg', item.label ? '' : 'text-muted-foreground/40 text-sm')}>{item.icon}</span>
-            {item.label && <span className="text-[9px] text-muted-foreground mt-0.5">{item.label}</span>}
-          </div>
+      <ol className="mt-5 flex flex-col gap-0">
+        {steps.map((label, i) => (
+          <li key={label} className="relative flex items-center gap-4 py-2.5">
+            {i < steps.length - 1 && <span aria-hidden className="absolute left-[15px] top-[34px] h-[calc(100%-10px)] w-px bg-border" />}
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-lime/40 bg-lime/10 font-mono text-xs text-lime">
+              {i + 1}
+            </span>
+            <span className="text-sm font-medium text-foreground">{label}</span>
+          </li>
         ))}
-      </div>
-
-      <Card className="mb-6 text-left">
-        <CardContent className="p-5">
-          <div className="text-sm text-muted-foreground leading-relaxed">
-            <p className="mb-2">
-              <strong className="text-foreground">{t('onboarding.howItWorks')}</strong> {t('onboarding.howItWorksDetail')}
-            </p>
-            <p className="text-xs">
-              {needsProfile ? t('onboarding.needsProfileHint') : t('onboarding.justChooseProgram')}
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      </ol>
 
       {/* Una sola pregunta, opcional, antes del CTA: aquí todavía la contesta
           casi todo el mundo; al final del onboarding llega menos de la mitad. */}
-      <div className="mb-6 text-left">
-        <div className="flex items-baseline justify-between mb-2">
+      <div className="mt-5">
+        <div className="mb-2.5 flex items-baseline justify-between">
           <span className="text-sm font-medium">{t('onboarding.discoveryTitle')}</span>
           <span className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
             {t('onboarding.discoveryOptional')}
@@ -79,10 +72,10 @@ export function StepWelcome({
                 onClick={() => onDiscoverySourceChange(active ? null : option.id)}
                 aria-pressed={active}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors',
+                  'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs transition-colors',
                   active
-                    ? 'border-[hsl(var(--lime))] bg-[hsl(var(--lime))]/10 text-foreground'
-                    : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+                    ? 'border-lime bg-lime/10 text-foreground'
+                    : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground',
                 )}
               >
                 <Icon className="size-3.5" aria-hidden />
@@ -93,20 +86,18 @@ export function StepWelcome({
         </div>
       </div>
 
-      <Button
-        variant="limeSolid"
-        onClick={onStart}
-        className="w-full h-12 font-bebas text-xl tracking-wide"
-      >
-        {needsProfile ? t('onboarding.startBtn') : t('onboarding.chooseProgramBtn')}
-      </Button>
-
-      <button
-        onClick={onSkipAll}
-        className="mt-4 text-xs text-muted-foreground hover:text-foreground transition-colors"
-      >
-        {t('onboarding.skipAll')}
-      </button>
+      <div className="sticky bottom-0 -mx-4 mt-8 bg-gradient-to-t from-background via-background to-transparent px-4 pb-4 pt-6">
+        <Button variant="limeSolid" onClick={onStart} className="h-12 w-full rounded-xl font-bebas text-xl tracking-wide">
+          {needsProfile ? t('onboarding.startBtn') : t('onboarding.chooseProgramBtn')}
+        </Button>
+        <button
+          type="button"
+          onClick={onSkipAll}
+          className="mt-3 w-full text-center text-xs text-muted-foreground transition-colors hover:text-foreground"
+        >
+          {t('onboarding.skipAll')}
+        </button>
+      </div>
     </div>
   )
 }

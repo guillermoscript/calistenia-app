@@ -1,10 +1,16 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Card, CardContent } from '../ui/card'
-import { Button } from '../ui/button'
-import { Input } from '../ui/input'
-import { Label } from '../ui/label'
 import { cn } from '../../lib/utils'
+import { bmiCategoryKey, bmiColorClass } from '@calistenia/core/lib/bmi'
+import {
+  bmiFromBasics,
+  validateBasics,
+  type BasicsErrors,
+  type BasicsField,
+} from '@calistenia/core/lib/onboarding-validation'
 import type { BasicsValues } from '@calistenia/core/types/onboarding'
+import { StepHeader } from './StepHeader'
+import { StepFooter } from './StepFooter'
 
 export type { BasicsValues }
 
@@ -12,92 +18,128 @@ interface Props {
   values: BasicsValues
   onChange: (next: BasicsValues) => void
   saving: boolean
-  onBack: () => void
   onContinue: () => void
   onSkip: () => void
 }
 
-export function StepBasics({ values, onChange, saving, onBack, onContinue, onSkip }: Props) {
+function NumberField({
+  id, label, unit, placeholder, value, inputMode, error, onChange, onBlur,
+}: {
+  id: string
+  label: string
+  unit: string
+  placeholder: string
+  value: string
+  inputMode: 'decimal' | 'numeric'
+  error?: string
+  onChange: (v: string) => void
+  onBlur: () => void
+}) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{label}</label>
+      <div className="relative">
+        <input
+          id={id}
+          type="text"
+          inputMode={inputMode}
+          autoComplete="off"
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onBlur={onBlur}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={cn(
+            'h-14 w-full rounded-xl border bg-background pl-3.5 pr-10 font-bebas text-2xl tracking-wide text-foreground placeholder:text-muted-foreground/40',
+            'transition-colors focus:border-lime/60 focus:outline-none focus:ring-4 focus:ring-lime/10',
+            error ? 'border-red-500/50' : 'border-border',
+          )}
+        />
+        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted-foreground">{unit}</span>
+      </div>
+    </div>
+  )
+}
+
+export function StepBasics({ values, onChange, saving, onContinue, onSkip }: Props) {
   const { t } = useTranslation()
-  const set = <K extends keyof BasicsValues>(key: K, v: BasicsValues[K]) =>
-    onChange({ ...values, [key]: v })
+  const [touched, setTouched] = useState<Partial<Record<BasicsField, boolean>>>({})
+  const set = <K extends keyof BasicsValues>(key: K, v: BasicsValues[K]) => onChange({ ...values, [key]: v })
+  const touch = (f: BasicsField) => setTouched(prev => ({ ...prev, [f]: true }))
+
+  const errors: BasicsErrors = validateBasics(values)
+  const errorFor = (f: BasicsField) => (touched[f] && errors[f] ? t(errors[f]!) : undefined)
+  const bmi = bmiFromBasics(values)
+
+  const handleContinue = () => {
+    if (Object.keys(errors).length > 0) {
+      setTouched({ weight: true, height: true, age: true })
+      return
+    }
+    onContinue()
+  }
 
   const SEX_OPTIONS = [
     { value: 'male', label: t('onboarding.male') },
     { value: 'female', label: t('onboarding.female') },
   ]
+  const fieldErrors = (['weight', 'height', 'age'] as const).filter(f => errorFor(f))
 
   return (
     <div className="animate-[fadeUp_0.5s_ease]">
-      <div className="text-center mb-6">
-        <div className="font-bebas text-3xl mb-1">{t('onboarding.aboutYou')}</div>
-        <div className="text-sm text-muted-foreground">{t('onboarding.aboutYouDesc')}</div>
+      <StepHeader title={t('onboarding.aboutYou')} description={t('onboarding.basicsWhy')} />
+
+      <div className="flex flex-col gap-5">
+        <div className="grid grid-cols-3 gap-3">
+          <NumberField id="ob-weight" label={t('onboarding.weightLabel')} unit={t('onboarding.unitKg')} placeholder="70" inputMode="decimal"
+            value={values.weight} error={errorFor('weight')} onChange={(v) => set('weight', v)} onBlur={() => touch('weight')} />
+          <NumberField id="ob-height" label={t('onboarding.heightLabel')} unit={t('onboarding.unitCm')} placeholder="175" inputMode="decimal"
+            value={values.height} error={errorFor('height')} onChange={(v) => set('height', v)} onBlur={() => touch('height')} />
+          <NumberField id="ob-age" label={t('onboarding.ageLabel')} unit={t('onboarding.unitYears')} placeholder="28" inputMode="numeric"
+            value={values.age} error={errorFor('age')} onChange={(v) => set('age', v)} onBlur={() => touch('age')} />
+        </div>
+
+        {fieldErrors.length > 0 && (
+          <div role="alert" className="-mt-2 flex flex-col gap-0.5">
+            {fieldErrors.map(f => <p key={f} id={`ob-${f}-error`} className="text-xs text-red-400">{errorFor(f)}</p>)}
+          </div>
+        )}
+
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-baseline justify-between">
+            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{t('onboarding.sex')}</span>
+            <span className="text-[11px] text-muted-foreground">{t('onboarding.sexWhy')}</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('onboarding.sex')}>
+            {SEX_OPTIONS.map(s => (
+              <button
+                key={s.value}
+                type="button"
+                onClick={() => set('sex', values.sex === s.value ? '' : s.value)}
+                aria-pressed={values.sex === s.value}
+                className={cn(
+                  'h-12 rounded-xl border text-sm font-medium transition-colors',
+                  values.sex === s.value
+                    ? 'border-lime bg-lime/10 text-lime'
+                    : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground',
+                )}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {bmi != null && (
+          <div className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3" aria-live="polite">
+            <span className="text-sm text-muted-foreground">{t('onboarding.bmiCurrent', { bmi })}</span>
+            <span className={cn('text-sm font-medium', bmiColorClass(bmi))}>{t(`onboarding.${bmiCategoryKey(bmi)}`)}</span>
+          </div>
+        )}
       </div>
 
-      <Card className="mb-6">
-        <CardContent className="p-5 flex flex-col gap-4">
-          <div className="grid grid-cols-3 gap-3">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="ob-weight" className="text-[11px] text-muted-foreground tracking-wide uppercase">{t('onboarding.weight')}</Label>
-              <Input id="ob-weight" type="number" step="0.1" min="0" placeholder="75"
-                value={values.weight} onChange={(e) => set('weight', e.target.value)} className="h-10" />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="ob-height" className="text-[11px] text-muted-foreground tracking-wide uppercase">{t('onboarding.height')}</Label>
-              <Input id="ob-height" type="number" min="0" placeholder="175"
-                value={values.height} onChange={(e) => set('height', e.target.value)} className="h-10" />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="ob-age" className="text-[11px] text-muted-foreground tracking-wide uppercase">{t('onboarding.age')}</Label>
-              <Input id="ob-age" type="number" min="13" max="99" placeholder="28"
-                value={values.age} onChange={(e) => set('age', e.target.value)} className="h-10" />
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <Label className="text-[11px] text-muted-foreground tracking-wide uppercase">{t('onboarding.sex')}</Label>
-            <div className="grid grid-cols-2 gap-2">
-              {SEX_OPTIONS.map(s => (
-                <button
-                  key={s.value}
-                  type="button"
-                  onClick={() => set('sex', s.value)}
-                  aria-pressed={values.sex === s.value}
-                  className={cn(
-                    'h-10 rounded-md border text-sm transition-colors',
-                    values.sex === s.value
-                      ? 'border-[hsl(var(--lime))] bg-[hsl(var(--lime))]/10 text-[hsl(var(--lime))]'
-                      : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground'
-                  )}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      <div className="flex gap-3">
-        <Button variant="outline" onClick={onBack} className="flex-1 h-11 font-mono text-xs tracking-wide">
-          {t('onboarding.back')}
-        </Button>
-        <Button
-          variant="limeSolid"
-          onClick={onContinue}
-          disabled={saving}
-          className="flex-1 h-11 font-bebas text-lg tracking-wide"
-        >
-          {saving ? t('onboarding.saving') : t('onboarding.continueBtn')}
-        </Button>
-      </div>
-
-      <button
-        onClick={onSkip}
-        className="mt-4 w-full text-xs text-muted-foreground hover:text-foreground transition-colors text-center"
-      >
-        {t('onboarding.skipForNow')}
-      </button>
+      <StepFooter onContinue={handleContinue} saving={saving} onSkip={onSkip} />
     </div>
   )
 }

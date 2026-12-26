@@ -632,6 +632,258 @@
         "escalon",
         "pared"
       ]
+    },
+    "janda_sit_up": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Túmbate boca arriba con las rodillas flexionadas y los pies en el suelo. Clava los talones y tira de ellos hacia los glúteos sin mover los pies, para activar los isquios y los glúteos. Manteniendo esa tensión, sube el torso despacio con el abdomen. Baja con control sin perder la presión de los talones.",
+        "en": "Lie on your back with your knees bent and your feet on the floor. Dig your heels in and pull them towards your glutes without moving your feet, to engage your hamstrings and glutes. Keeping that tension, slowly raise your torso with your abs. Lower under control without losing the heel pressure."
+      }
+    },
+    "negative_crunch": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Siéntate con las rodillas flexionadas y los pies en el suelo. Cruza los brazos sobre el pecho y mete el abdomen. Baja el torso hacia atrás muy despacio, vértebra a vértebra, durante 3 a 5 segundos. Al llegar abajo, ayúdate con las manos para volver a sentarte. Lo que cuenta es la bajada lenta.",
+        "en": "Sit with your knees bent and your feet on the floor. Cross your arms over your chest and brace your abs. Lower your torso back very slowly, one vertebra at a time, for 3 to 5 seconds. At the bottom, use your hands to help you sit up again. The slow lowering is what counts."
+      }
+    },
+    "otis_up": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Túmbate boca arriba con las rodillas flexionadas y sujeta un disco sobre el pecho. Sube el torso con el abdomen y, a la vez, empuja el disco hacia arriba. Termina sentado con los brazos estirados por encima de la cabeza. Baja el torso despacio mientras devuelves el disco al pecho.",
+        "en": "Lie on your back with your knees bent and hold a weight plate on your chest. Raise your torso with your abs while pressing the plate up. Finish sitting tall with your arms straight overhead. Lower your torso slowly as you bring the plate back to your chest."
+      }
+    },
+    "cocoons": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Túmbate boca arriba con las piernas estiradas y los brazos extendidos por detrás de la cabeza. Lleva las rodillas al pecho mientras levantas la cadera y los hombros del suelo. Acerca los brazos hacia las rodillas y encógete como un capullo. Vuelve a estirarte despacio hasta la posición inicial.",
+        "en": "Lie on your back with your legs straight and your arms stretched out behind your head. Bring your knees to your chest while lifting your hips and shoulders off the floor. Reach your arms towards your knees and curl up like a cocoon. Slowly stretch back out to the starting position."
+      }
+    },
+    "quarter_sit_up": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Túmbate boca arriba con las rodillas flexionadas y los pies en el suelo. Coloca las manos detrás de la cabeza sin tirar del cuello. Aprieta el abdomen y despega solo la cabeza y los omóplatos del suelo. La zona lumbar se queda apoyada. Aguanta un instante arriba y baja despacio.",
+        "en": "Lie on your back with your knees bent and your feet on the floor. Place your hands behind your head without pulling on your neck. Tighten your abs and lift only your head and shoulder blades off the floor. Keep your lower back on the floor. Hold briefly at the top and lower slowly."
+      }
+    },
+    "curl_up": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Túmbate boca arriba con una rodilla flexionada y la otra pierna estirada. Pon las manos debajo de la zona lumbar para conservar su curva natural. Mete el abdomen y levanta la cabeza y los hombros solo unos centímetros, sin doblar el cuello. Aguanta unos segundos respirando y baja despacio. Cambia de pierna a mitad de las repeticiones.",
+        "en": "Lie on your back with one knee bent and the other leg straight. Place your hands under your lower back to keep its natural curve. Brace your abs and lift your head and shoulders just a few centimetres, without bending your neck. Hold for a few seconds while breathing, then lower slowly. Switch legs halfway through the reps."
+      }
+    },
+    "dumbbell_over_bench_one_arm_wrist_curl": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Arrodíllate junto a un banco y sujeta una mancuerna con una mano. Apoya el antebrazo en el banco con la palma hacia arriba y la muñeca fuera del borde. Deja bajar la mancuerna con control. Flexiona la muñeca para subirla sin despegar el antebrazo. Baja despacio y repite con el otro brazo.",
+        "en": "Kneel next to a bench and hold a dumbbell in one hand. Rest your forearm on the bench with your palm facing up and your wrist over the edge. Let the dumbbell lower under control. Curl your wrist to raise it without lifting your forearm. Lower slowly and repeat with the other arm."
+      }
+    },
+    "dumbbell_over_bench_one_arm_reverse_wrist_curl": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Arrodíllate junto a un banco y sujeta una mancuerna con una mano. Apoya el antebrazo en el banco con la palma hacia abajo y la muñeca fuera del borde. Deja bajar la mancuerna con control. Sube el dorso de la mano hacia ti sin despegar el antebrazo. Baja despacio y repite con el otro brazo.",
+        "en": "Kneel next to a bench and hold a dumbbell in one hand. Rest your forearm on the bench with your palm facing down and your wrist over the edge. Let the dumbbell lower under control. Raise the back of your hand towards you without lifting your forearm. Lower slowly and repeat with the other arm."
+      }
+    },
+    "dumbbell_peacher_hammer_curl": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Siéntate en el banco Scott y apoya la parte posterior de los brazos en la almohadilla. Sujeta las mancuernas con las palmas enfrentadas. Flexiona los codos para subir el peso sin girar las muñecas. Baja despacio hasta casi estirar los brazos, sin despegarlos de la almohadilla.",
+        "en": "Sit at the preacher bench and rest the back of your upper arms on the pad. Hold the dumbbells with your palms facing each other. Bend your elbows to raise the weight without turning your wrists. Lower slowly until your arms are almost straight, keeping them on the pad."
+      }
+    },
+    "dumbbell_hammer_curl": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Ponte de pie con una mancuerna en cada mano y las palmas mirando al cuerpo. Mantén los codos pegados a los costados. Flexiona los codos para subir las mancuernas hacia los hombros sin girar las muñecas: las palmas se miran todo el recorrido. Aprieta arriba un instante. Baja despacio hasta estirar los brazos.",
+        "en": "Stand with a dumbbell in each hand and your palms facing your body. Keep your elbows close to your sides. Bend your elbows to raise the dumbbells towards your shoulders without turning your wrists: your palms face each other the whole way. Squeeze briefly at the top. Lower slowly until your arms are straight."
+      }
+    },
+    "dumbbell_hammer_curl_v_2": {
+      "_why": "El texto de origen describía otro ejercicio.",
+      "description": {
+        "es": "Ponte de pie con una mancuerna en cada mano y las palmas mirando al cuerpo. Mantén los codos pegados a los costados. Flexiona los codos para subir las mancuernas hacia los hombros sin girar las muñecas: las palmas se miran todo el recorrido. Aprieta arriba un instante. Baja despacio hasta estirar los brazos.",
+        "en": "Stand with a dumbbell in each hand and your palms facing your body. Keep your elbows close to your sides. Bend your elbows to raise the dumbbells towards your shoulders without turning your wrists: your palms face each other the whole way. Squeeze briefly at the top. Lower slowly until your arms are straight."
+      }
+    },
+    "3_4_sit_up": {
+      "_why": "Compartía el mismo texto con otras dos variantes de abdominal.",
+      "description": {
+        "es": "Túmbate boca arriba con las rodillas flexionadas y los pies apoyados. Coloca las manos junto a la cabeza, sin tirar del cuello. Sube el torso hasta unas tres cuartas partes del recorrido, sin llegar a sentarte del todo. Baja despacio y empieza la siguiente repetición sin relajar el abdomen.",
+        "en": "Lie on your back with your knees bent and your feet flat. Place your hands beside your head without pulling your neck. Raise your torso about three quarters of the way, without sitting up fully. Lower slowly and start the next rep without relaxing your abs."
+      }
+    },
+    "half_sit_up_male": {
+      "_why": "Compartía el mismo texto con otras dos variantes de abdominal.",
+      "description": {
+        "es": "Túmbate boca arriba con las rodillas flexionadas y los pies apoyados. Contrae el abdomen y despega primero los hombros y luego la espalda alta. Para a mitad del recorrido, con el torso a unos 45 grados. Haz una pausa y baja despacio, vértebra a vértebra.",
+        "en": "Lie on your back with your knees bent and your feet flat. Brace your abs and lift your shoulders first, then your upper back. Stop halfway, with your torso at about 45 degrees. Pause, then lower slowly, one vertebra at a time."
+      }
+    },
+    "prisoner_half_sit_up_male": {
+      "_why": "Compartía el mismo texto con otras dos variantes de abdominal.",
+      "description": {
+        "es": "Túmbate boca arriba con las rodillas flexionadas. Entrelaza las manos detrás de la cabeza y mantén los codos abiertos todo el tiempo. Sube el torso hasta la mitad del recorrido con la fuerza del abdomen, sin empujar la cabeza con las manos. Haz una pausa y baja despacio con los codos aún abiertos.",
+        "en": "Lie on your back with your knees bent. Lace your hands behind your head and keep your elbows wide the whole time. Raise your torso halfway using your abs, without pushing your head with your hands. Pause, then lower slowly with your elbows still wide."
+      }
+    },
+    "cable_triceps_pushdown_v_bar_with_arm_blaster": {
+      "_why": "Compartía el texto de la versión sin arm blaster.",
+      "description": {
+        "es": "Ajusta el arm blaster a la altura del abdomen y apoya los codos en sus huecos. Sujeta la barra en V de una polea alta con las palmas hacia abajo. Estira los brazos hacia abajo sin despegar los codos del soporte y aprieta el tríceps. Vuelve despacio hasta que los codos queden a unos 90 grados.",
+        "en": "Set the arm blaster at stomach height and rest your elbows in its grooves. Hold the V-bar of a high pulley with your palms facing down. Straighten your arms downwards without lifting your elbows off the support and squeeze your triceps. Return slowly until your elbows are at about 90 degrees."
+      }
+    },
+    "barbell_standing_reverse_grip_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Ponte de pie con los pies separados a la altura de los hombros y sujeta una barra con un agarre prono, con las palmas hacia abajo. Mantén los codos cerca del torso y los brazos superiores quietos. Exhala y flexiona el peso contrayendo los bíceps, llevando la barra lo más cerca posible de los hombros. Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps. Inhala y baja lentamente la barra de vuelta a la posición inicial. Repite el número de repeticiones deseado.",
+        "en": "Stand up straight with your feet shoulder-width apart and hold a barbell with an overhand grip, palms facing down. Keep your elbows close to your torso and your upper arms stationary. Exhale and curl the weights while contracting your biceps, bringing the barbell as close to your shoulders as possible. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale and slowly lower the barbell back to the starting position. Repeat for the desired number of repetitions."
+      }
+    },
+    "ez_barbell_reverse_grip_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Ponte de pie con los pies separados a la altura de los hombros y sostén la barra EZ con agarre prono. Mantén los codos cerca del torso y los brazos superiores inmóviles durante todo el ejercicio. Sube la barra contrayendo los bíceps, mientras exhalas. Continúa levantando la barra hasta que los bíceps estén completamente contraídos y la barra esté a la altura de los hombros. Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps. Comienza a regresar la barra lentamente a la posición inicial mientras inhalas. Repite el número de repeticiones deseado.",
+        "en": "Stand up straight with your feet shoulder-width apart and hold the ez barbell with an overhand grip. Keep your elbows close to your torso and your upper arms stationary throughout the exercise. Curl the barbell upwards by contracting your biceps, while exhaling. Continue to raise the barbell until your biceps are fully contracted and the barbell is at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Slowly begin to bring the barbell back to the starting position as you inhale. Repeat for the desired number of repetitions."
+      }
+    },
+    "dumbbell_seated_revers_grip_concentration_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Siéntate en un banco con los pies apoyados en el suelo y sostén una mancuerna en una mano, con la palma hacia abajo. Apoya el codo en la parte interna del muslo, justo por encima de la rodilla. Manteniendo el brazo superior quieto, exhala y flexiona la mancuerna hacia el hombro. Haz una pausa breve en la parte alta, apretando los bíceps. Inhala y baja lentamente la mancuerna de vuelta a la posición inicial. Repite el número de repeticiones deseado, luego cambia de brazo.",
+        "en": "Sit on a bench with your feet flat on the ground and hold a dumbbell in one hand, palm facing down. Rest your elbow on the inside of your thigh, just above the knee. Keeping your upper arm stationary, exhale and curl the dumbbell towards your shoulder. Pause for a moment at the top, squeezing your biceps. Inhale and slowly lower the dumbbell back to the starting position. Repeat for the desired number of repetitions, then switch arms."
+      }
+    },
+    "dumbbell_one_arm_reverse_preacher_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Siéntate en un banco scott con el pecho contra la almohadilla y el brazo extendido sobre el borde del banco, sosteniendo una mancuerna con agarre prono. Baja lentamente la mancuerna hasta que el brazo quede completamente extendido. Flexiona la mancuerna de nuevo hacia el hombro, manteniendo el brazo superior quieto. Contrae el bíceps en la parte más alta del movimiento, luego baja lentamente la mancuerna de vuelta a la posición inicial. Repite el número de repeticiones deseado, luego cambia de brazo.",
+        "en": "Sit on a preacher bench with your chest against the pad and your arm extended over the edge of the bench, holding a dumbbell with an overhand grip. Lower the dumbbell slowly until your arm is fully extended. Curl the dumbbell back up towards your shoulder, keeping your upper arm stationary. Squeeze your biceps at the top of the movement, then slowly lower the dumbbell back down to the starting position. Repeat for the desired number of repetitions, then switch arms."
+      }
+    },
+    "cable_reverse_one_arm_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Ponte de pie frente a una máquina de cable con los pies separados a la altura de los hombros. Sujeta la agarradera del cable con un agarre prono, con la palma hacia abajo. Mantén el codo cerca del costado y curva lentamente el antebrazo hacia el hombro. Haz una pausa por un momento en la parte superior, luego baja lentamente el antebrazo de vuelta a la posición inicial. Repite el número de repeticiones deseado.",
+        "en": "Stand facing a cable machine with your feet shoulder-width apart. Grasp the cable handle with an overhand grip, palm facing down. Keep your elbow close to your side and slowly curl your forearm up towards your shoulder. Pause for a moment at the top, then slowly lower your forearm back down to the starting position. Repeat for the desired number of repetitions."
+      }
+    },
+    "dumbbell_reverse_preacher_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Siéntate en un banco predicador con los brazos superiores apoyados en el cojín y el pecho contra el soporte. Sujeta una mancuerna en cada mano con agarre prono, con las palmas hacia abajo. Manteniendo la parte superior de los brazos fija, exhala y flexiona las mancuernas mientras contraes los bíceps. Continúa flexionando las mancuernas hasta que los bíceps estén completamente contraídos y las mancuernas estén a la altura de los hombros. Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps. Inhala y baja lentamente las mancuernas de vuelta a la posición inicial. Repite el número de repeticiones deseado.",
+        "en": "Sit on a preacher bench with your upper arms resting on the pad and your chest against the support. Hold a dumbbell in each hand with an overhand grip, palms facing down. Keeping your upper arms stationary, exhale and curl the dumbbells as you contract your biceps. Continue to curl the dumbbells until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale and slowly lower the dumbbells back to the starting position. Repeat for the desired number of repetitions."
+      }
+    },
+    "cable_reverse_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Coloca una barra recta en una máquina de cable con polea baja. Ponte de pie frente a la máquina con los pies separados a la altura de los hombros y las rodillas ligeramente flexionadas. Sujeta la barra con agarre prono, manos separadas a la altura de los hombros. Mantén los codos cerca de los costados y los brazos superiores quietos durante todo el ejercicio. Exhala y flexiona la barra hacia los hombros, contrayendo los bíceps. Haz una pausa breve en la parte alta, apretando los bíceps. Inhala y baja lentamente la barra de vuelta a la posición inicial, extendiendo completamente los brazos. Repite el número de repeticiones deseado.",
+        "en": "Attach a straight bar to a low pulley cable machine. Stand facing the machine with your feet shoulder-width apart and your knees slightly bent. Grasp the bar with an overhand grip, hands shoulder-width apart. Keep your elbows close to your sides and your upper arms stationary throughout the exercise. Exhale and curl the bar up towards your shoulders, contracting your biceps. Pause for a moment at the top, squeezing your biceps. Inhale and slowly lower the bar back to the starting position, fully extending your arms. Repeat for the desired number of repetitions."
+      }
+    },
+    "lever_reverse_grip_preacher_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Ajusta la altura del asiento y colócate en la máquina de palanca. Sujeta las asas con un agarre prono, con las palmas hacia abajo. Apoya los brazos superiores sobre la almohadilla de predicador, asegurándote de que los codos queden completamente extendidos. Manteniendo los brazos superiores inmóviles, exhala y flexiona las asas hacia los hombros. Haz una pausa breve en la parte más alta del movimiento, contrayendo los bíceps. Inhala y baja lentamente las agarraderas de vuelta a la posición inicial, extendiendo los codos por completo. Repite el número de repeticiones deseado.",
+        "en": "Adjust the seat height and position yourself on the leverage machine. Grasp the handles with an overhand grip, palms facing down. Rest your upper arms on the preacher pad, ensuring your elbows are fully extended. Keeping your upper arms stationary, exhale and curl the handles towards your shoulders. Pause for a moment at the top of the movement, squeezing your biceps. Inhale and slowly lower the handles back to the starting position, fully extending your elbows. Repeat for the desired number of repetitions."
+      }
+    },
+    "ez_barbell_reverse_grip_preacher_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Siéntate en un banco scott con el pecho apoyado en la almohadilla y los pies planos sobre el suelo. Sujeta la barra EZ con agarre prono, manos separadas a la altura de los hombros. Apoya los brazos superiores en la almohadilla, dejando que los antebrazos cuelguen hacia abajo. Manteniendo los brazos superiores fijos, exhala y levanta la barra hacia los hombros. Haz una pausa breve en la parte más alta, luego inhala y baja lentamente la barra de vuelta a la posición inicial. Repite el número de repeticiones deseado.",
+        "en": "Sit on a preacher bench with your chest against the pad and your feet flat on the floor. Grasp the ez barbell with an overhand grip, hands shoulder-width apart. Rest your upper arms on the pad, allowing your forearms to hang down. Keeping your upper arms stationary, exhale and curl the barbell up towards your shoulders. Pause for a moment at the top, then inhale and slowly lower the barbell back down to the starting position. Repeat for the desired number of repetitions."
+      }
+    },
+    "cable_reverse_preacher_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Ajusta la máquina de cable de modo que la almohadilla para curl en banco scott quede a la altura del pecho. Siéntate en el banco scott y coloca la parte superior de los brazos sobre la almohadilla, con las palmas hacia abajo y los codos completamente extendidos. Agarra las agarraderas del cable con un agarre prono, separadas a la altura de los hombros. Manteniendo la parte superior de los brazos inmóvil, exhala y curva las agarraderas hacia los hombros, contrayendo los bíceps. Haz una pausa breve en la parte más alta del movimiento, contrayendo los bíceps. Inhala y baja lentamente las agarraderas de vuelta a la posición inicial, extendiendo los codos por completo. Repite el número de repeticiones deseado.",
+        "en": "Adjust the cable machine so that the preacher curl pad is at chest height. Sit on the preacher curl bench and place your upper arms on the pad, with your palms facing down and your elbows fully extended. Grab the cable handles with an overhand grip, shoulder-width apart. Keeping your upper arms stationary, exhale and curl the handles towards your shoulders, contracting your biceps. Pause for a moment at the top of the movement, squeezing your biceps. Inhale and slowly lower the handles back to the starting position, fully extending your elbows. Repeat for the desired number of repetitions."
+      }
+    },
+    "cable_one_arm_reverse_preacher_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Ajusta la máquina de cable de modo que la polea quede en la posición más baja. Ponte de pie frente a la máquina de cable con los pies separados a la altura de los hombros. Sujeta la agarradera del cable con un agarre prono y coloca la parte superior del brazo contra la almohadilla del banco scott. Mantén la espalda recta y el core activado durante todo el ejercicio. Curva lentamente el antebrazo hacia el bíceps, manteniendo la parte superior del brazo inmóvil contra la almohadilla. Haz una pausa por un momento en la parte más alta del movimiento, apretando el bíceps. Baja lentamente la agarradera del cable de vuelta a la posición inicial. Repite el número de repeticiones deseado. Cambia de brazo y repite el ejercicio.",
+        "en": "Adjust the cable machine so that the pulley is at the lowest position. Stand facing the cable machine with your feet shoulder-width apart. Grasp the cable handle with an overhand grip and position your upper arm against the preacher bench pad. Keep your back straight and your core engaged throughout the exercise. Slowly curl your forearm towards your bicep, keeping your upper arm stationary against the pad. Pause for a moment at the top of the movement, squeezing your bicep. Slowly lower the cable handle back to the starting position. Repeat for the desired number of repetitions. Switch arms and repeat the exercise."
+      }
+    },
+    "dumbbell_standing_reverse_curl": {
+      "_why": "Curl inverso: es con agarre prono y el texto describía el curl normal.",
+      "description": {
+        "es": "Ponte de pie con la espalda recta y los pies separados a la altura de los hombros, sujetando una mancuerna en cada mano, con las palmas hacia abajo. Manteniendo fija la parte superior de los brazos, exhala y flexiona los pesos mientras contraes los bíceps. Continúa subiendo los pesos hasta que los bíceps estén completamente contraídos y las mancuernas estén a la altura de los hombros. Mantén la posición contraída durante una breve pausa mientras aprietas los bíceps. Inhala y comienza a bajar lentamente las mancuernas de vuelta a la posición inicial. Repite el número de repeticiones deseado.",
+        "en": "Stand up straight with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing down. Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps. Inhale and slowly begin to lower the dumbbells back to the starting position. Repeat for the desired number of repetitions."
+      }
+    },
+    "lever_reverse_grip_lateral_pulldown": {
+      "_why": "Agarre inverso: es supino y el texto decía prono.",
+      "description": {
+        "es": "Ajusta la altura del asiento y colócate en la máquina con las rodillas debajo de las almohadillas y los pies planos en el suelo. Agarra las agarraderas con un agarre supino, un poco más separadas que el ancho de los hombros. Siéntate erguido con el pecho hacia afuera y los hombros hacia atrás, manteniendo un ligero arco en la zona lumbar. Tira de las asas hacia el pecho, liderando con los codos y juntando los omóplatos. Haz una pausa breve en la parte baja del movimiento, luego suelta lentamente las asas de vuelta a la posición inicial. Repite el número de repeticiones deseado.",
+        "en": "Adjust the seat height and position yourself on the machine with your knees under the pads and your feet flat on the ground. Grasp the handles with an underhand grip, slightly wider than shoulder-width apart. Sit upright with your chest out and shoulders back, maintaining a slight arch in your lower back. Pull the handles down towards your chest, leading with your elbows and squeezing your shoulder blades together. Pause for a moment at the bottom of the movement, then slowly release the handles back to the starting position. Repeat for the desired number of repetitions."
+      }
+    },
+    "dumbbell_reverse_grip_row_female": {
+      "_why": "Agarre inverso: es supino y el texto decía prono.",
+      "description": {
+        "es": "Ponte de pie con los pies separados a la altura de los hombros y las rodillas ligeramente flexionadas. Sujeta una mancuerna en cada mano con agarre supino, con las palmas hacia delante. Inclínate hacia adelante desde la cintura, manteniendo la espalda recta y el core activado. Deja que tus brazos cuelguen rectos hacia abajo, completamente extendidos, con una ligera flexión en los codos. Tira de las mancuernas hacia arriba, hacia el pecho, apretando los omóplatos entre sí. Haz una pausa breve en la parte alta, luego baja lentamente las mancuernas de vuelta a la posición inicial. Repite el número de repeticiones deseado.",
+        "en": "Stand with your feet shoulder-width apart and knees slightly bent. Hold a dumbbell in each hand with an underhand grip, palms facing forward. Bend forward at the waist, keeping your back straight and your core engaged. Let your arms hang straight down, fully extended, with a slight bend in your elbows. Pull the dumbbells up towards your chest, squeezing your shoulder blades together. Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position. Repeat for the desired number of repetitions."
+      }
+    },
+    "lever_t_bar_reverse_grip_row": {
+      "_why": "Agarre inverso: es supino y el texto decía prono.",
+      "description": {
+        "es": "Ajusta la altura del asiento y colócate en la máquina con el pecho contra la almohadilla y los pies planos en el suelo. Agarra las agarraderas con un agarre supino, un poco más separadas que el ancho de los hombros. Mantén la espalda recta y activa el core. Tira de las asas hacia el pecho, juntando los omóplatos. Haz una pausa breve en la parte alta del movimiento, luego suelta lentamente y extiende los brazos de vuelta a la posición inicial. Repite el número de repeticiones deseado.",
+        "en": "Adjust the seat height and position yourself on the machine with your chest against the pad and your feet flat on the floor. Grasp the handles with an underhand grip, slightly wider than shoulder-width apart. Keep your back straight and engage your core. Pull the handles towards your chest, squeezing your shoulder blades together. Pause for a moment at the top of the movement, then slowly release and extend your arms back to the starting position. Repeat for the desired number of repetitions."
+      }
+    },
+    "barbell_reverse_grip_bent_over_row": {
+      "_why": "Agarre inverso: es supino y el texto decía prono.",
+      "description": {
+        "es": "Ponte de pie con los pies separados a la altura de los hombros y las rodillas ligeramente flexionadas. Sujeta una barra con un agarre supino, palmas hacia arriba, y las manos un poco más separadas que el ancho de los hombros. Inclínate hacia delante desde las caderas, manteniendo la espalda recta y el pecho elevado, hasta que el torso quede casi paralelo al suelo. Tira de la barra hacia la parte inferior del pecho, juntando los omóplatos. Haz una pausa breve en la parte alta y luego baja lentamente la barra de vuelta a la posición inicial. Repite el número de repeticiones deseado.",
+        "en": "Stand with your feet shoulder-width apart and knees slightly bent. Hold a barbell with an underhand grip, palms facing up, and hands slightly wider than shoulder-width apart. Bend forward at the hips, keeping your back straight and chest up, until your torso is almost parallel to the floor. Pull the barbell towards your lower chest, squeezing your shoulder blades together. Pause for a moment at the top, then slowly lower the barbell back to the starting position. Repeat for the desired number of repetitions."
+      }
+    },
+    "smith_reverse_grip_press": {
+      "_why": "Agarre inverso: es supino y el texto decía prono.",
+      "description": {
+        "es": "Ajusta la altura de la barra de la máquina Smith a la altura del pecho. Ponte de pie frente a la barra con los pies separados a la altura de los hombros. Sujeta la barra con un agarre supino, con las manos un poco más separadas que el ancho de los hombros. Da un paso atrás y colócate con una ligera flexión en las rodillas. Mantén el pecho elevado y el core activado durante todo el ejercicio. Baja la barra hacia el pecho, manteniendo los codos pegados al cuerpo. Haz una pausa por un momento en la posición baja, luego empuja la barra de vuelta a la posición inicial. Repite el número de repeticiones deseado.",
+        "en": "Adjust the height of the smith machine bar to chest level. Stand facing the bar with your feet shoulder-width apart. Grasp the bar with an underhand grip, hands slightly wider than shoulder-width apart. Step back and position yourself with a slight bend in your knees. Keep your chest up and core engaged throughout the exercise. Lower the bar towards your chest, keeping your elbows tucked in. Pause for a moment at the bottom, then push the bar back up to the starting position. Repeat for the desired number of repetitions."
+      }
+    },
+    "smith_incline_reverse_grip_press": {
+      "_why": "Agarre inverso: es supino y el texto decía prono.",
+      "description": {
+        "es": "Ajusta el asiento de la máquina Smith a un ángulo de inclinación cómodo. Siéntate en la máquina con la espalda contra la almohadilla y los pies planos sobre el suelo. Sujeta la barra con un agarre supino un poco más ancho que el ancho de los hombros. Suelta la barra y bájala lentamente hacia el pecho, manteniendo los codos pegados al cuerpo. Haz una pausa por un momento cuando la barra esté justo por encima del pecho. Empuja la barra de vuelta a la posición inicial, extendiendo los brazos por completo. Repite el número de repeticiones deseado.",
+        "en": "Adjust the seat of the smith machine to a comfortable incline angle. Sit on the machine with your back against the pad and your feet flat on the ground. Grasp the bar with an underhand grip that is slightly wider than shoulder-width apart. Unrack the bar and lower it slowly towards your chest, keeping your elbows tucked in. Pause for a moment when the bar is just above your chest. Push the bar back up to the starting position, fully extending your arms. Repeat for the desired number of repetitions."
+      }
+    },
+    "cable_rope_one_arm_hammer_preacher_curl": {
+      "_why": "El curl martillo es con agarre neutro.",
+      "description": {
+        "es": "Sujeta una agarradera de cuerda a una máquina de cable con polea baja. Ponte de pie frente a la máquina con los pies separados a la altura de los hombros. Sujeta la agarradera de cuerda con un agarre neutro, con el pulgar hacia arriba. Coloca la parte superior del brazo contra la almohadilla del banco scott, manteniendo el codo ligeramente flexionado. Mantén la espalda recta y el core activado durante todo el ejercicio. Curva lentamente la agarradera de cuerda hacia el hombro, manteniendo la parte superior del brazo inmóvil. Aprieta el bíceps en la parte más alta del movimiento y luego baja lentamente la agarradera de cuerda de vuelta a la posición inicial. Repite el número de repeticiones deseado, luego cambia de brazo.",
+        "en": "Attach a rope handle to a low pulley cable machine. Stand facing the machine with your feet shoulder-width apart. Grasp the rope handle with a neutral grip, thumb pointing up. Position your upper arm against the preacher bench pad, keeping your elbow slightly bent. Keep your back straight and your core engaged throughout the exercise. Slowly curl the rope handle towards your shoulder, keeping your upper arm stationary. Squeeze your biceps at the top of the movement, then slowly lower the rope handle back to the starting position. Repeat for the desired number of repetitions, then switch arms."
+      }
+    },
+    "dumbbell_reverse_spider_curl": {
+      "_why": "El texto describía un curl normal de pie.",
+      "description": {
+        "es": "Túmbate boca abajo en un banco inclinado, con el pecho apoyado y los brazos colgando. Sujeta una mancuerna en cada mano con las palmas hacia abajo. Flexiona los codos sin mover la parte superior de los brazos. Aprieta un segundo y baja despacio hasta estirar los brazos.",
+        "en": "Lie face down on an incline bench with your chest supported and your arms hanging. Hold a dumbbell in each hand with your palms facing down. Curl the weights without moving your upper arms. Squeeze for a second and lower slowly until your arms are straight."
+      }
+    },
+    "side_lying_hip_adduction_male": {
+      "_why": "El texto describía la abducción (pierna de arriba).",
+      "description": {
+        "es": "Túmbate de lado con la pierna de abajo estirada. Cruza la pierna de arriba por delante y apoya ese pie en el suelo. Sube la pierna de abajo con la fuerza de la cara interna del muslo. Haz una pausa, baja despacio y cambia de lado al terminar.",
+        "en": "Lie on your side with your bottom leg straight. Cross your top leg in front and place that foot on the floor. Lift your bottom leg using your inner thigh. Pause, lower slowly and switch sides when you finish."
+      }
     }
   }
 }

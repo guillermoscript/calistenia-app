@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { Card, CardContent } from '../ui/card'
-import { Button } from '../ui/button'
-import { Label } from '../ui/label'
+import { Dumbbell, Flame, HeartPulse, RefreshCw, Timer, Trophy, type LucideIcon } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import type { PrimaryGoal } from '@calistenia/core/types/onboarding'
+import { StepHeader } from './StepHeader'
+import { StepFooter } from './StepFooter'
 
 /**
  * Paso «lo esencial» (#820): fusiona los antiguos StepGoals + StepTraining en
@@ -20,24 +20,22 @@ interface Props {
   level: string
   onLevelChange: (level: string) => void
   saving: boolean
-  onBack: () => void
   onContinue: () => void
   onSkip: () => void
 }
 
 export function StepEssentials({
-  primaryGoal, onPrimaryGoalChange, level, onLevelChange, saving,
-  onBack, onContinue, onSkip,
+  primaryGoal, onPrimaryGoalChange, level, onLevelChange, saving, onContinue, onSkip,
 }: Props) {
   const { t } = useTranslation()
 
-  const PRIMARY_GOALS: { value: PrimaryGoal; label: string }[] = [
-    { value: 'ganar_musculo', label: t('onboarding.primaryGoalMuscle') },
-    { value: 'perder_grasa', label: t('onboarding.primaryGoalFatLoss') },
-    { value: 'recomposicion', label: t('onboarding.primaryGoalRecomp') },
-    { value: 'resistencia', label: t('onboarding.primaryGoalEndurance') },
-    { value: 'habilidades', label: t('onboarding.primaryGoalSkills') },
-    { value: 'salud_general', label: t('onboarding.primaryGoalHealth') },
+  const PRIMARY_GOALS: { value: PrimaryGoal; label: string; desc: string; icon: LucideIcon }[] = [
+    { value: 'ganar_musculo', label: t('onboarding.primaryGoalMuscle'), desc: t('onboarding.primaryGoalMuscleDesc'), icon: Dumbbell },
+    { value: 'perder_grasa', label: t('onboarding.primaryGoalFatLoss'), desc: t('onboarding.primaryGoalFatLossDesc'), icon: Flame },
+    { value: 'recomposicion', label: t('onboarding.primaryGoalRecomp'), desc: t('onboarding.primaryGoalRecompDesc'), icon: RefreshCw },
+    { value: 'resistencia', label: t('onboarding.primaryGoalEndurance'), desc: t('onboarding.primaryGoalEnduranceDesc'), icon: Timer },
+    { value: 'habilidades', label: t('onboarding.primaryGoalSkills'), desc: t('onboarding.primaryGoalSkillsDesc'), icon: Trophy },
+    { value: 'salud_general', label: t('onboarding.primaryGoalHealth'), desc: t('onboarding.primaryGoalHealthDesc'), icon: HeartPulse },
   ]
 
   const LEVELS = [
@@ -48,92 +46,70 @@ export function StepEssentials({
 
   return (
     <div className="animate-[fadeUp_0.5s_ease]">
-      <div className="text-center mb-6">
-        <div className="font-bebas text-3xl mb-1">{t('onboarding.essentialsTitle')}</div>
-        <div className="text-sm text-muted-foreground">{t('onboarding.essentialsDesc')}</div>
-      </div>
+      <StepHeader title={t('onboarding.essentialsTitle')} description={t('onboarding.essentialsDesc')} />
 
-      <Card className="mb-6">
-        <CardContent className="p-5 flex flex-col gap-5">
-          {/* Primary goal */}
-          <div className="flex flex-col gap-1.5">
-            <Label className="text-[11px] text-muted-foreground tracking-wide uppercase">{t('onboarding.primaryGoal')}</Label>
-            <div className="grid grid-cols-2 gap-2">
-              {PRIMARY_GOALS.map(opt => (
+      <div className="flex flex-col gap-7">
+        <section aria-labelledby="ob-goal">
+          <h2 id="ob-goal" className="mb-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            {t('onboarding.primaryGoal')}
+          </h2>
+          <div className="grid grid-cols-2 gap-2.5">
+            {PRIMARY_GOALS.map(({ value, label, desc, icon: Icon }) => {
+              const active = primaryGoal === value
+              return (
                 <button
-                  key={opt.value}
+                  key={value}
                   type="button"
-                  onClick={() => onPrimaryGoalChange(opt.value)}
-                  aria-pressed={primaryGoal === opt.value}
+                  onClick={() => onPrimaryGoalChange(value)}
+                  aria-pressed={active}
                   className={cn(
-                    'rounded-md border px-3 py-2 text-left text-sm font-medium transition-colors',
-                    primaryGoal === opt.value
-                      ? 'border-[hsl(var(--lime))] bg-[hsl(var(--lime))]/10 text-[hsl(var(--lime))]'
-                      : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+                    'flex flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-all active:scale-[0.98]',
+                    active ? 'border-lime bg-lime/10' : 'border-border bg-card hover:border-foreground/25',
                   )}
                 >
-                  {opt.label}
+                  <Icon className={cn('size-5', active ? 'text-lime' : 'text-muted-foreground')} aria-hidden />
+                  <span>
+                    <span className={cn('block text-sm font-medium', active ? 'text-lime' : 'text-foreground')}>{label}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{desc}</span>
+                  </span>
                 </button>
-              ))}
-            </div>
+              )
+            })}
           </div>
+        </section>
 
-          {/* Level */}
-          <div className="flex flex-col gap-1.5">
-            <Label className="text-[11px] text-muted-foreground tracking-wide uppercase">{t('onboarding.level')}</Label>
-            <div className="flex flex-col gap-2">
-              {LEVELS.map(l => (
+        <section aria-labelledby="ob-level">
+          <h2 id="ob-level" className="mb-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            {t('onboarding.level')}
+          </h2>
+          <div className="flex flex-col gap-2">
+            {LEVELS.map(l => {
+              const active = level === l.value
+              return (
                 <button
                   key={l.value}
                   type="button"
                   onClick={() => onLevelChange(l.value)}
-                  aria-pressed={level === l.value}
+                  aria-pressed={active}
                   className={cn(
-                    'flex items-center gap-3 px-3.5 py-2.5 rounded-md border text-left transition-colors',
-                    level === l.value
-                      ? 'border-[hsl(var(--lime))] bg-[hsl(var(--lime))]/5'
-                      : 'border-border hover:border-foreground/30'
+                    'flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all active:scale-[0.99]',
+                    active ? 'border-lime bg-lime/10' : 'border-border bg-card hover:border-foreground/25',
                   )}
                 >
-                  <div className={cn(
-                    'w-3 h-3 rounded-full border-2 shrink-0',
-                    level === l.value ? 'border-[hsl(var(--lime))] bg-[hsl(var(--lime))]' : 'border-muted-foreground/40'
-                  )} />
-                  <div>
-                    <p className={cn('text-sm', level === l.value ? 'text-[hsl(var(--lime))]' : 'text-foreground')}>{l.label}</p>
-                    <p className="text-xs text-muted-foreground">{l.desc}</p>
-                  </div>
+                  <span className={cn('size-4 shrink-0 rounded-full border-2', active ? 'border-lime bg-lime' : 'border-muted-foreground/40')} />
+                  <span>
+                    <span className={cn('block text-sm font-medium', active ? 'text-lime' : 'text-foreground')}>{l.label}</span>
+                    <span className="block text-xs text-muted-foreground">{l.desc}</span>
+                  </span>
                 </button>
-              ))}
-            </div>
+              )
+            })}
           </div>
-        </CardContent>
-      </Card>
-
-      <div className="flex gap-3">
-        <Button
-          variant="outline"
-          onClick={onBack}
-          className="flex-1 h-11 font-mono text-xs tracking-wide"
-        >
-          {t('onboarding.back')}
-        </Button>
-        <Button
-          variant="limeSolid"
-          onClick={onContinue}
-          disabled={saving}
-          className="flex-1 h-11 font-bebas text-lg tracking-wide"
-        >
-          {saving ? t('onboarding.saving') : t('onboarding.continueBtn')}
-        </Button>
+          <p className="mt-2.5 text-xs text-muted-foreground">{t('onboarding.essentialsLevelWhy')}</p>
+        </section>
       </div>
 
-      <button
-        onClick={onSkip}
-        className="mt-4 w-full text-xs text-muted-foreground hover:text-foreground transition-colors text-center"
-      >
-        {t('onboarding.skipForNow')}
-      </button>
+      <StepFooter onContinue={onContinue} saving={saving} disabled={!primaryGoal} onSkip={onSkip} />
     </div>
   )
 }

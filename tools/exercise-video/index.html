@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calistenia · Exercise video</title>
+  <script type="importmap">{ "imports": { "three": "./src/vendor/three.module.js" } }</script>
+  <style>
+    @font-face { font-family: Bebas; src: url('../../mcp-server/public/fonts/BebasNeue_400Regular.ttf'); }
+    @font-face { font-family: DM; src: url('../../mcp-server/public/fonts/DMSans_500Medium.ttf'); }
+    :root { --bg: #0c0a09; --lime: #baff00; --red: #ff4a3d; --ink: #fff; --muted: rgba(255,255,255,.66); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #050404; color: var(--ink); font-family: DM, system-ui, sans-serif; overflow: hidden; }
+
+    /* The frame is authored at the output resolution and CSS-scaled to fit in preview. */
+    #frame { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: var(--bg); }
+    #frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    body.render #frame { transform: none !important; }
+
+    #overlay { position: absolute; inset: 0; pointer-events: none; }
+    #overlay .top-rule { position: absolute; inset: 0 0 auto; height: 10px; background: var(--lime); }
+    #overlay[data-tone="bad"] .top-rule { background: var(--red); }
+    #brand { position: absolute; top: 64px; left: 64px; font: 34px Bebas, sans-serif; letter-spacing: 6px; color: rgba(255,255,255,.9); }
+    #head { position: absolute; top: 150px; left: 64px; right: 64px; }
+    #kicker { font: 26px DM, sans-serif; letter-spacing: 5px; text-transform: uppercase; color: var(--lime); }
+    #overlay[data-tone="bad"] #kicker { color: var(--red); }
+    #title { margin: 14px 0 0; font: 150px/.86 Bebas, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+    #title span { display: block; color: var(--lime); }
+    #overlay[data-tone="bad"] #title span { color: var(--red); }
+
+    #foot { position: absolute; left: 64px; right: 64px; bottom: 150px; }
+    #verdict { display: inline-flex; align-items: center; gap: 16px; font: 44px Bebas, sans-serif; letter-spacing: 3px; }
+    #verdict:empty { display: none; }
+    #verdict .icon { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; font: 36px DM, sans-serif; color: var(--bg); background: var(--lime); }
+    #overlay[data-tone="bad"] #verdict .icon { background: var(--red); color: #fff; }
+    #tip { margin: 22px 0 0; max-width: 900px; font: 38px/1.3 DM, sans-serif; color: rgba(255,255,255,.88); }
+    #tip:empty { display: none; }
+    #checks { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 16px; }
+    #checks:empty { display: none; }
+    #checks li { display: flex; align-items: center; gap: 20px; font: 36px DM, sans-serif; }
+    #checks .box { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; border: 3px solid rgba(186,255,0,.5); color: transparent; font-size: 30px; }
+    #checks li.on .box { background: var(--lime); border-color: var(--lime); color: var(--bg); }
+    #checks li.now { color: var(--lime); }
+    #checks li.now .box { box-shadow: 0 0 0 6px rgba(186,255,0,.25); }
+    #muscles { margin-top: 30px; display: grid; gap: 12px; }
+    #muscles:empty { display: none; }
+    #muscles .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    #muscles em { font: 22px DM, sans-serif; letter-spacing: 3px; text-transform: uppercase; font-style: normal; color: var(--muted); width: 220px; }
+    #muscles b { font: 26px DM, sans-serif; font-weight: 500; padding: 8px 18px; border-radius: 999px; border: 2px solid rgba(186,255,0,.45); color: rgba(255,255,255,.9); }
+    #muscles b.p { background: var(--lime); border-color: var(--lime); color: var(--bg); }
+
+    #progress { position: absolute; left: 64px; right: 64px; bottom: 80px; display: flex; gap: 12px; }
+    #progress i { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; }
+    #progress b { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--red); }
+    #progress i.good b { background: var(--lime); }
+
+    #endcard { position: absolute; left: 64px; right: 64px; top: 50%; translate: 0 -50%; text-align: center; opacity: 0; }
+    #endcard .logo { display: inline-block; font: 40px Bebas, sans-serif; letter-spacing: 8px; padding: 12px 28px; border: 3px solid var(--lime); color: var(--lime); }
+    #endcard .big { margin-top: 36px; font: 160px/.86 Bebas, sans-serif; }
+    #endcard .big span { display: block; color: var(--lime); }
+    #endcard .sub { margin-top: 30px; font: 40px DM, sans-serif; color: var(--muted); }
+    #dim { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 50% 50%, rgba(12,10,9,.7) 0%, rgba(12,10,9,1) 75%); }
+
+    /* preview controls (hidden when rendering) */
+    #controls { position: fixed; left: 50%; bottom: 16px; translate: -50% 0; display: flex; gap: 10px; align-items: center;
+      padding: 10px 14px; border-radius: 14px; background: rgba(20,18,16,.92); border: 1px solid rgba(255,255,255,.12); font: 13px DM, sans-serif; z-index: 10; }
+    #controls button, #controls select { font: inherit; color: #fff; background: #2a2622; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    #controls input[type=range] { width: min(420px, 50vw); accent-color: var(--lime); }
+    #controls .time { font-variant-numeric: tabular-nums; min-width: 90px; color: var(--muted); }
+    body.render #controls { display: none; }
+
+    /* base-model mode */
+    #panel { position: fixed; top: 16px; right: 16px; width: 250px; max-height: calc(100% - 32px); overflow: auto; padding: 14px; border-radius: 14px;
+      background: rgba(20,18,16,.92); border: 1px solid rgba(255,255,255,.12); font: 13px DM, sans-serif; z-index: 10; }
+    #panel h2 { margin: 0 0 10px; font: 22px Bebas, sans-serif; letter-spacing: 2px; }
+    #panel label { display: flex; gap: 8px; align-items: center; padding: 4px 0; cursor: pointer; }
+    #panel input { accent-color: var(--lime); }
+    #panel select { width: 100%; margin: 4px 0 12px; font: inherit; color: #fff; background: #2a2622; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 6px; }
+  </style>
+</head>
+<body>
+  <div id="frame">
+    <canvas id="c"></canvas>
+    <div id="overlay" data-tone="neutral">
+      <div class="top-rule"></div>
+      <div id="brand"></div>
+      <div id="head"><div id="kicker"></div><h1 id="title"></h1></div>
+      <div id="foot"><div id="verdict"></div><p id="tip"></p><ul id="checks"></ul><div id="muscles"></div></div>
+      <div id="progress"></div>
+      <div id="dim"></div>
+      <div id="endcard"></div>
+    </div>
+  </div>
+  <div id="controls" hidden>
+    <button id="play">Pause</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0">
+    <span class="time" id="time"></span>
+    <select id="jump"></select>
+  </div>
+  <div id="panel" hidden></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

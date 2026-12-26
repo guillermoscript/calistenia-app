@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Calistenia — Google Play Store Assets v3</title>
+  <style>
+    @font-face {
+      font-family: 'Bebas';
+      src: url('../mcp-server/public/fonts/BebasNeue_400Regular.ttf') format('truetype');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'DM';
+      src: url('../mcp-server/public/fonts/DMSans_500Medium.ttf') format('truetype');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'Mono';
+      src: url('../mcp-server/public/fonts/JetBrainsMono_700Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #0c0a09;
+      color: #ffffff;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --bg: #0c0a09;
+      --lime: #baff00;
+      --lime-soft: rgba(186, 255, 0, 0.16);
+      --lime-border: rgba(186, 255, 0, 0.45);
+      --muted: rgba(255, 255, 255, 0.78);
+    }
+
+    /* ── Vertical Phone Slides (1080 x 1920) ───────────────────────── */
+    .slide {
+      display: none;
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .slide:target { display: block; }
+
+    .backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.86) contrast(1.06);
+    }
+
+    /* Readability gradient: keeps top typography razor-sharp and bottom grounded */
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 85% 40% at 50% 0%, rgba(12, 10, 9, 0.88) 0%, rgba(12, 10, 9, 0.48) 65%, rgba(12, 10, 9, 0.12) 100%),
+        linear-gradient(180deg, rgba(12, 10, 9, 0.78) 0%, rgba(12, 10, 9, 0.25) 36%, rgba(12, 10, 9, 0.15) 70%, rgba(12, 10, 9, 0.82) 100%);
+    }
+
+    /* Subtle tactical grid in upper header */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, transparent 45%);
+    }
+
+    .top-bar-accent {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--lime) 0%, #86efac 50%, var(--lime) 100%);
+      z-index: 20;
+    }
+
+    /* Header lockup */
+    .header {
+      position: relative;
+      z-index: 10;
+      padding: 64px 72px 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 34px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(186, 255, 0, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-family: 'Bebas', sans-serif;
+      font-size: 32px;
+      letter-spacing: 5px;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(186, 255, 0, 0.12);
+      border: 1.5px solid rgba(186, 255, 0, 0.42);
+      font-family: 'Mono', monospace;
+      font-size: 16px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--lime);
+      backdrop-filter: blur(10px);
+    }
+
+    .top-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 10px var(--lime);
+    }
+
+    h1 {
+      font-family: 'Bebas', sans-serif;
+      font-size: 118px;
+      line-height: 0.9;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    h1 span {
+      display: block;
+      color: var(--lime);
+    }
+
+    .subtitle {
+      margin-top: 20px;
+      font-family: 'DM', sans-serif;
+      font-size: 29px;
+      line-height: 1.35;
+      color: var(--muted);
+      max-width: 860px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ── Flagship Android Phone Mockup ─────────────────────────────── */
+    .phone-stage {
+      position: absolute;
+      left: 0; right: 0;
+      top: 492px;
+      display: flex;
+      justify-content: center;
+      z-index: 8;
+    }
+
+    /* Ambient lime under-glow behind the phone */
+    .phone-glow {
+      position: absolute;
+      width: 580px;
+      height: 980px;
+      top: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(186, 255, 0, 0.22) 0%, rgba(186, 255, 0, 0.05) 45%, transparent 72%);
+      filter: blur(45px);
+      z-index: 1;
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 2;
+      width: 654px;
+      padding: 13px;
+      border-radius: 58px;
+      background: linear-gradient(145deg, #2b2d2a 0%, #141514 45%, #232720 100%);
+      border: 2px solid rgba(186, 255, 0, 0.34);
+      box-shadow:
+        0 44px 96px rgba(0, 0, 0, 0.92),
+        0 12px 32px rgba(0, 0, 0, 0.75),
+        0 0 70px rgba(186, 255, 0, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    /* Side hardware buttons */
+    .phone-frame::before {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 220px;
+      width: 4px;
+      height: 110px;
+      border-radius: 0 4px 4px 0;
+      background: #2f332c;
+    }
+    .phone-frame::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 360px;
+      width: 4px;
+      height: 68px;
+      border-radius: 0 4px 4px 0;
+      background: #2f332c;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 628px;
+      height: 1272px; /* Exact 1220 : (2712 * 0.903) aspect ratio */
+      border-radius: 46px;
+      overflow: hidden;
+      background: #0c0a09;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    /* Crop out raw Android status bar (top 4.3%) & 3-button nav bar (bottom 5.4%) */
+    .phone-screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: -58px;
+    }
+
+    /* Subtle clean top bezel + punch-hole camera */
+    .camera-dot {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #060606;
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+      z-index: 5;
+    }
+
+    /* Subtle bottom spacing */
+    .gesture-bar {
+      display: none;
+    }
+
+    /* Dynamic angles per slide */
+    .tilt-left { transform: rotate(-1.8deg); }
+    .tilt-right { transform: rotate(1.6deg); }
+    .tilt-none { transform: rotate(0deg); }
+    .tilt-soft-left { transform: rotate(-1.3deg); }
+
+    /* Floating glassmorphic callout badges */
+    .float-badge {
+      position: absolute;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 26px;
+      border-radius: 18px;
+      background: rgba(16, 16, 15, 0.88);
+      border: 1.5px solid rgba(186, 255, 0, 0.52);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), 0 0 24px rgba(186, 255, 0, 0.14);
+      backdrop-filter: blur(14px);
+    }
+
+    .float-badge.solid-lime {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #0c0a09;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), 0 0 30px rgba(186, 255, 0, 0.35);
+    }
+
+    .float-badge .badge-title {
+      font-family: 'Bebas', sans-serif;
+      font-size: 32px;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .float-badge.solid-lime .badge-title { color: #0c0a09; }
+
+    .float-badge .badge-sub {
+      font-family: 'Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-top: 4px;
+    }
+    .float-badge.solid-lime .badge-sub { color: rgba(12, 10, 9, 0.78); }
+
+    /* Bottom subtle brand footer */
+    .footer-tag {
+      position: absolute;
+      bottom: 34px;
+      left: 0; right: 0;
+      text-align: center;
+      font-family: 'Mono', monospace;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      z-index: 12;
+    }
+
+    /* ── Feature Graphic (1024 x 500) ──────────────────────────────── */
+    .feature-graphic {
+      display: none;
+      position: relative;
+      width: 1024px;
+      height: 500px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .feature-graphic:target { display: block; }
+
+    .fg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      filter: brightness(0.88) contrast(1.06);
+    }
+
+    .fg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12, 10, 9, 0.94) 0%, rgba(12, 10, 9, 0.82) 48%, rgba(12, 10, 9, 0.24) 100%);
+    }
+
+    .fg-accent {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 8px;
+      background: var(--lime);
+      z-index: 10;
+    }
+
+    .fg-left {
+      position: relative;
+      z-index: 5;
+      width: 560px;
+      padding: 48px 0 0 56px;
+    }
+
+    .fg-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .fg-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(186, 255, 0, 0.4);
+    }
+
+    .fg-brand-text {
+      font-family: 'Bebas', sans-serif;
+      font-size: 32px;
+      letter-spacing: 5px;
+      color: #ffffff;
+    }
+
+    .fg-title {
+      font-family: 'Bebas', sans-serif;
+      font-size: 86px;
+      line-height: 0.9;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .fg-title span {
+      display: block;
+      color: var(--lime);
+    }
+
+    .fg-sub {
+      margin-top: 16px;
+      font-family: 'DM', sans-serif;
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .fg-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .fg-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(186, 255, 0, 0.12);
+      border: 1px solid rgba(186, 255, 0, 0.42);
+      font-family: 'Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .fg-phones {
+      position: absolute;
+      right: 46px;
+      top: 38px;
+      width: 420px;
+      height: 500px;
+      z-index: 6;
+    }
+
+    .fg-phone {
+      position: absolute;
+      width: 230px;
+      padding: 6px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #2b2d2a, #121312);
+      border: 1.5px solid rgba(186, 255, 0, 0.4);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.88), 0 0 36px rgba(186, 255, 0, 0.16);
+    }
+
+    .fg-phone-screen {
+      width: 215px;
+      height: 436px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0c0a09;
+    }
+
+    .fg-phone-screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: -20px;
+    }
+
+    .fg-phone-back {
+      right: 0;
+      top: 26px;
+      transform: rotate(6deg) scale(0.92);
+      opacity: 0.92;
+      z-index: 1;
+    }
+
+    .fg-phone-front {
+      left: 26px;
+      top: 0;
+      transform: rotate(-4deg);
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: HOY / HOOK -->
+  <section id="today" class="slide">
+    <img class="backdrop" src="../apps/mobile/store-assets/google-play/backgrounds/bg-01-today.jpg" alt="">
+    <div class="scrim"></div>
+    <div class="grid-overlay"></div>
+    <div class="top-bar-accent"></div>
+
+    <div class="header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <img class="app-icon" src="../apps/mobile/assets/images/icon.png" alt="">
+          <span class="brand-name">CALISTENIA</span>
+        </div>
+        <div class="top-pill"><span class="dot"></span> SIN ANUNCIOS</div>
+      </div>
+      <h1>ENTRENA CON<span>TU PROPIO PESO.</span></h1>
+      <div class="subtitle">Tu rutina diaria lista al abrir la app. Empieza sin improvisar.</div>
+    </div>
+
+    <div class="float-badge solid-lime" style="top: 468px; right: 52px; transform: rotate(2.5deg);">
+      <div>
+        <div class="badge-title">PLAN DIARIO</div>
+        <div class="badge-sub">RUTINAS GUIADAS</div>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone-glow"></div>
+      <div class="phone-frame tilt-left">
+        <div class="phone-screen">
+          <div class="camera-dot"></div>
+          <img src="../apps/mobile/store-assets/google-play/raw/shot1.jpg" alt="Pantalla Hoy de Calistenia">
+          <div class="gesture-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-tag">CALISTENIA · ANDROID</div>
+  </section>
+
+  <!-- SLIDE 2: PROGRAMAS & MODALIDADES -->
+  <section id="program" class="slide">
+    <img class="backdrop" src="../apps/mobile/store-assets/google-play/backgrounds/bg-02-program.jpg" alt="">
+    <div class="scrim"></div>
+    <div class="grid-overlay"></div>
+    <div class="top-bar-accent"></div>
+
+    <div class="header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <img class="app-icon" src="../apps/mobile/assets/images/icon.png" alt="">
+          <span class="brand-name">CALISTENIA</span>
+        </div>
+        <div class="top-pill"><span class="dot"></span> FUERZA · GPS · IA</div>
+      </div>
+      <h1>PROGRAMAS POR<span>TU NIVEL.</span></h1>
+      <div class="subtitle">De principiante a avanzado. Fuerza, circuitos y cardio con GPS.</div>
+    </div>
+
+    <div class="float-badge" style="top: 462px; right: 56px; transform: rotate(2.5deg);">
+      <div>
+        <div class="badge-title">12 SEMANAS</div>
+        <div class="badge-sub">PROGRESIÓN POR FASES</div>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone-glow"></div>
+      <div class="phone-frame tilt-right">
+        <div class="phone-screen">
+          <div class="camera-dot"></div>
+          <img src="../apps/mobile/store-assets/google-play/raw/shot2.jpg" alt="Programas de entrenamiento de Calistenia">
+          <div class="gesture-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-tag">CALISTENIA · ANDROID</div>
+  </section>
+
+  <!-- SLIDE 3: PROGRESO Y CONSTANCIA -->
+  <section id="progress" class="slide">
+    <img class="backdrop" src="../apps/mobile/store-assets/google-play/backgrounds/bg-03-progress.jpg" alt="">
+    <div class="scrim"></div>
+    <div class="grid-overlay"></div>
+    <div class="top-bar-accent"></div>
+
+    <div class="header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <img class="app-icon" src="../apps/mobile/assets/images/icon.png" alt="">
+          <span class="brand-name">CALISTENIA</span>
+        </div>
+        <div class="top-pill"><span class="dot"></span> PROGRESO REAL</div>
+      </div>
+      <h1>CONSTANCIA<span>QUE SE VE.</span></h1>
+      <div class="subtitle">Controla tus rachas, tu calendario y cada sesión completada.</div>
+    </div>
+
+    <div class="float-badge solid-lime" style="top: 462px; right: 52px; transform: rotate(2.5deg);">
+      <div>
+        <div class="badge-title">RACHAS Y SALUD</div>
+        <div class="badge-sub">HEALTH CONNECT</div>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone-glow"></div>
+      <div class="phone-frame tilt-none">
+        <div class="phone-screen">
+          <div class="camera-dot"></div>
+          <img src="../apps/mobile/store-assets/google-play/raw/shot3.jpg" alt="Progreso y calendario de Calistenia">
+          <div class="gesture-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-tag">CALISTENIA · ANDROID</div>
+  </section>
+
+  <!-- SLIDE 4: COMUNIDAD -->
+  <section id="community" class="slide">
+    <img class="backdrop" src="../apps/mobile/store-assets/google-play/backgrounds/bg-04-community.jpg" alt="">
+    <div class="scrim"></div>
+    <div class="grid-overlay"></div>
+    <div class="top-bar-accent"></div>
+
+    <div class="header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <img class="app-icon" src="../apps/mobile/assets/images/icon.png" alt="">
+          <span class="brand-name">CALISTENIA</span>
+        </div>
+        <div class="top-pill"><span class="dot"></span> COMUNIDAD</div>
+      </div>
+      <h1>ENTRENA SOLO<span>O EN EQUIPO.</span></h1>
+      <div class="subtitle">Retos, batallas, rankings semanales y carreras con amigos.</div>
+    </div>
+
+    <div class="float-badge" style="top: 462px; right: 48px; transform: rotate(2.2deg);">
+      <div>
+        <div class="badge-title">RETOS Y RANKING</div>
+        <div class="badge-sub">CARRERAS EN VIVO</div>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone-glow"></div>
+      <div class="phone-frame tilt-soft-left">
+        <div class="phone-screen">
+          <div class="camera-dot"></div>
+          <img src="../apps/mobile/store-assets/google-play/raw/shot4.jpg" alt="Comunidad y ranking de Calistenia">
+          <div class="gesture-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-tag">CALISTENIA · ANDROID</div>
+  </section>
+
+  <!-- FEATURE GRAPHIC (1024 x 500) -->
+  <section id="feature-graphic" class="feature-graphic">
+    <img class="fg-bg" src="../apps/mobile/store-assets/google-play/backgrounds/bg-feature-graphic.jpg" alt="">
+    <div class="fg-scrim"></div>
+    <div class="fg-accent"></div>
+
+    <div class="fg-left">
+      <div class="fg-brand">
+        <img class="fg-icon" src="../apps/mobile/assets/images/icon.png" alt="">
+        <span class="fg-brand-text">CALISTENIA</span>
+      </div>
+      <div class="fg-title">TU CUERPO ES<span>TU GIMNASIO.</span></div>
+      <div class="fg-sub">Rutinas guiadas, nutrición con IA, cardio GPS y progreso real.</div>
+      <div class="fg-pills">
+        <span class="fg-pill">PROGRAMAS POR NIVEL</span>
+        <span class="fg-pill">SIN ANUNCIOS</span>
+        <span class="fg-pill">COMUNIDAD</span>
+      </div>
+    </div>
+
+    <div class="fg-phones">
+      <div class="fg-phone fg-phone-back">
+        <div class="fg-phone-screen">
+          <img src="../apps/mobile/store-assets/google-play/raw/shot2.jpg" alt="">
+        </div>
+      </div>
+      <div class="fg-phone fg-phone-front">
+        <div class="fg-phone-screen">
+          <img src="../apps/mobile/store-assets/google-play/raw/shot1.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

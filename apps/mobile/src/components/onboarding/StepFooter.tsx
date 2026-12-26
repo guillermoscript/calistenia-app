@@ -1,0 +1,39 @@
+import { Pressable, View } from 'react-native'
+import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/button'
+import { Text } from '@/components/ui/text'
+
+interface Props {
+  onContinue: () => void
+  saving?: boolean
+  disabled?: boolean
+  continueLabel?: string
+  onSkip?: () => void
+  skipLabel?: string
+}
+
+/** CTA lima a todo el ancho + enlace «saltar». Sustituye a la fila Atrás/Continuar:
+ *  «atrás» vive ahora en la cabecera del flujo. */
+export function StepFooter({ onContinue, saving, disabled, continueLabel, onSkip, skipLabel }: Props) {
+  const { t } = useTranslation()
+  return (
+    <View className="mt-6">
+      <Button
+        onPress={onContinue}
+        disabled={saving || disabled}
+        className="h-12 w-full bg-lime active:bg-lime/90"
+      >
+        <Text className="font-bebas text-xl tracking-wide text-lime-foreground">
+          {saving ? t('onboarding.saving') : (continueLabel ?? t('onboarding.continueBtn'))}
+        </Text>
+      </Button>
+      {onSkip ? (
+        <Pressable onPress={onSkip} hitSlop={8} className="mt-4 active:opacity-60">
+          <Text className="text-center text-xs text-muted-foreground">
+            {skipLabel ?? t('onboarding.skipForNow')}
+          </Text>
+        </Pressable>
+      ) : null}
+    </View>
+  )
+}

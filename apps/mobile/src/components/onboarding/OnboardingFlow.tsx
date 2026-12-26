@@ -153,6 +153,17 @@ export function OnboardingFlow() {
     return `step_${s}`
   }
 
+  // Destino de «atrás» desde cada paso. null = no se puede volver (bienvenida y
+  // cierre: el perfil ya se guardó y no tiene sentido rehacerlo desde ahí).
+  const backTarget: number | null =
+    step === 0 || step === personalizingStep ? null
+    : step === profileStep ? 0
+    : step === essentialsStep ? profileStep
+    : step === healthStep ? essentialsStep
+    : step === programStep ? (needsProfile ? healthStep : 0)
+    : step === reminderStep ? programStep
+    : null
+
   // Al llegar al paso del recordatorio, si ya hay permiso denegado a nivel OS
   // (p. ej. lo rechazó antes en Ajustes), avisamos de una vez en vez de que
   // lo descubra al tocar «Activar recordatorio».
@@ -357,34 +368,40 @@ export function OnboardingFlow() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {/* Selector de idioma: visible durante todo el onboarding */}
-        <View className="mb-3 flex-row justify-end gap-2">
-          {([['es', 'ES'], ['en', 'EN']] as const).map(([code, label]) => (
-            <Pressable
-              key={code}
-              onPress={() => {
-                haptics.light()
-                i18n.changeLanguage(code)
-              }}
-              className={
-                currentLang === code
-                  ? 'h-9 items-center justify-center rounded-md border border-lime/40 bg-lime/10 px-4'
-                  : 'h-9 items-center justify-center rounded-md border border-border px-4'
-              }
-            >
-              <Text
-                className={
-                  currentLang === code
-                    ? 'font-mono text-xs tracking-wide text-lime'
-                    : 'font-mono text-xs tracking-wide text-muted-foreground'
-                }
-              >
-                {label}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-        <OnboardingProgress step={step} totalSteps={totalSteps} />
+        <OnboardingProgress
+          step={step}
+          totalSteps={totalSteps}
+          onBack={backTarget === null ? null : () => goToStep(backTarget)}
+          right={(
+            /* Selector de idioma: visible durante todo el onboarding */
+            <View className="flex-row gap-2">
+              {([['es', 'ES'], ['en', 'EN']] as const).map(([code, label]) => (
+                <Pressable
+                  key={code}
+                  onPress={() => {
+                    haptics.light()
+                    i18n.changeLanguage(code)
+                  }}
+                  className={
+                    currentLang === code
+                      ? 'h-8 items-center justify-center rounded-md border border-lime/40 bg-lime/10 px-3'
+                      : 'h-8 items-center justify-center rounded-md border border-border px-3'
+                  }
+                >
+                  <Text
+                    className={
+                      currentLang === code
+                        ? 'font-mono text-[11px] tracking-wide text-lime'
+                        : 'font-mono text-[11px] tracking-wide text-muted-foreground'
+                    }
+                  >
+                    {label}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
+        />
 
         {saveError ? (
           <View className="mb-3 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2">
@@ -411,7 +428,6 @@ export function OnboardingFlow() {
               values={basics}
               onChange={setBasics}
               saving={savingProfile}
-              onBack={() => goToStep(0)}
               onContinue={handleSaveBasics}
               onSkip={() => goToStep(essentialsStep)}
             />
@@ -424,7 +440,6 @@ export function OnboardingFlow() {
               level={training.level}
               onLevelChange={(level) => setTraining({ ...training, level })}
               saving={savingGoals || savingTraining}
-              onBack={() => goToStep(profileStep)}
               onContinue={handleSaveEssentials}
               onSkip={() => goToStep(healthStep)}
             />
@@ -435,7 +450,6 @@ export function OnboardingFlow() {
               values={health}
               onChange={setHealth}
               saving={savingHealth}
-              onBack={() => goToStep(essentialsStep)}
               onContinue={handleSaveHealth}
               onSkipAsNone={handleNoIssues}
             />
@@ -457,7 +471,6 @@ export function OnboardingFlow() {
                 op.track('onboarding_create_own_program')
                 router.replace('/program-editor')
               }}
-              onBack={() => goToStep(needsProfile ? healthStep : 0)}
               onContinue={() => goToStep(nextAfterProgram)}
             />
           ) : null}
@@ -466,7 +479,6 @@ export function OnboardingFlow() {
             <StepReminder
               preset={reminderPreset}
               onChange={setReminderPreset}
-              onBack={() => goToStep(programStep)}
               onContinue={handleSaveReminder}
               onSkip={handleSkipReminder}
               saving={savingReminder}

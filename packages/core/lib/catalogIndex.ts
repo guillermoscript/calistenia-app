@@ -66,6 +66,8 @@ export interface CatalogIndexEntry {
   youtube_query?: string
   youtube_search?: string
   images?: string[]
+  /** Copia oculta de otra ficha: se resuelve por id (historial), pero no se lista. */
+  duplicate_of?: string
   [key: string]: unknown
 }
 
@@ -83,7 +85,7 @@ export interface CatalogIndex {
    * compartido en vez de volver a importar el JSON. No mutar.
    */
   raw: RawCatalog
-  /** Todas las entradas, en orden de categoría. No mutar. */
+  /** Todas las entradas, copias ocultas incluidas, en orden de categoría. No mutar. */
   all: CatalogIndexEntry[]
   /** Nombres de categoría, en el orden del fichero. */
   categories: string[]

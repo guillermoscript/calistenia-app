@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../components/ui/button'
 import type { ProgramMeta } from '@calistenia/core/types'
 import { useLocalize } from '@calistenia/core/hooks/useLocalize'
+import { localizeReps } from '@calistenia/core/lib/localize-reps'
 import { usePublicProgramPreview } from '@calistenia/core/hooks/usePublicProgramPreview'
 import { capturePendingSharedProgram } from '@calistenia/core/lib/sharedProgramHandoff'
 import ProgramDetailPage from './ProgramDetailPage'
@@ -65,7 +66,7 @@ function SharedLanding({
   onBack: () => void
   onLogin: () => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const l = useLocalize()
 
   /**
@@ -186,7 +187,7 @@ function SharedLanding({
             {exercises.map((ex, idx) => (
               <div key={idx} className="flex items-center gap-4 px-5 py-3.5">
                 <span className="font-bebas text-base text-lime-400 w-14 text-center shrink-0 tracking-wide">
-                  {ex.sets}x{ex.reps}
+                  {ex.sets}x{localizeReps(ex.reps, i18n.language)}
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="text-[13px] font-medium text-foreground truncate">{l(ex.name)}</div>

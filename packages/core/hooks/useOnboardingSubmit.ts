@@ -11,6 +11,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { pb } from '../lib/pocketbase'
 import { op } from '../lib/analytics'
 import { parseDecimal } from '../lib/bmi'
+import { parseHeightCm } from '../lib/onboarding-validation'
 import { inferNutritionGoalType, ONBOARDING_ACTIVITY_TO_NUTRITION } from '../lib/nutritionGoal'
 import { seedAutoNutritionGoal } from '../lib/nutrition-profile'
 import { upsertUserHealth } from './useUserHealth'
@@ -48,7 +49,8 @@ export function useOnboardingSubmit({ userId, captureException, onSaveError }: O
       // metas, que es el primer punto del flujo con todos los datos a mano.
       await pb.collection('users').update(userId, {
         weight: parseDecimal(basics.weight),
-        height: parseDecimal(basics.height),
+        // «1.75» (metros) se guarda como 175 cm: antes llegaba tal cual y rompía IMC y macros.
+        height: parseHeightCm(basics.height),
       })
     } catch (e) {
       handleSaveFailed(e, 'profile')
@@ -73,7 +75,7 @@ export function useOnboardingSubmit({ userId, captureException, onSaveError }: O
   const seedNutritionGoal = async (basics: BasicsValues, goals: GoalsValues): Promise<void> => {
     if (!userId) return
     const weight = parseDecimal(basics.weight)
-    const height = parseDecimal(basics.height)
+    const height = parseHeightCm(basics.height)
     const age = parseInt(basics.age, 10)
     const sex = basics.sex
     if (!weight || !height || !age || (sex !== 'male' && sex !== 'female')) return

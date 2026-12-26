@@ -21,6 +21,7 @@ vi.mock('./ProgressionChip', () => ({ default: () => null }))
 vi.mock('../MediaViewer', () => ({ default: () => null }))
 vi.mock('../YoutubeModal', () => ({ default: () => null }))
 vi.mock('../Timer', () => ({ default: () => null }))
+vi.mock('../ExerciseThumbnail', () => ({ default: () => null }))
 
 // El panel real carga MediaPipe; aquí solo importa el contrato `onUseReps`.
 vi.mock('../formcheck/FormCheckPanel', () => ({
@@ -79,5 +80,31 @@ describe('ExerciseScreen · revisión de técnica', () => {
     const reps = (await screen.findByLabelText('exercise.repsAriaLabel')) as HTMLInputElement
     expect(reps.value).toBe('7')
     expect(onLogged).not.toHaveBeenCalled()
+  })
+})
+
+describe('ExerciseScreen · registro de la serie', () => {
+  it('registra lo prefijado con un toque, y − / + cambian solo las repeticiones', async () => {
+    const onLogged = vi.fn()
+    render(<ExerciseScreen step={step('pullup_strict')} onLogged={onLogged} />)
+
+    await userEvent.click(screen.getByRole('button', { name: 'session.logRowRepsMore' }))
+    await userEvent.click(screen.getByRole('button', { name: 'session.logRowWeightMore' }))
+    await userEvent.click(screen.getByRole('button', { name: '8' }))
+    await userEvent.click(screen.getByRole('button', { name: 'session.logSetAriaLabel' }))
+
+    expect(onLogged).toHaveBeenCalledWith({ reps: '11', note: '', weight: 2.5, rpe: 8 })
+  })
+
+  it('sin tocar nada registra las repeticiones del plan y sin lastre', async () => {
+    const onLogged = vi.fn()
+    render(<ExerciseScreen step={step('pullup_strict')} onLogged={onLogged} />)
+    await userEvent.click(screen.getByRole('button', { name: 'session.logSetAriaLabel' }))
+    expect(onLogged).toHaveBeenCalledWith({ reps: '10', note: '', weight: undefined, rpe: undefined })
+  })
+
+  it('«Video» abre el tutorial y siempre está disponible', () => {
+    render(<ExerciseScreen step={step('pullup_strict')} onLogged={vi.fn()} />)
+    expect(screen.getByRole('button', { name: 'session.helpVideo' })).toBeTruthy()
   })
 })

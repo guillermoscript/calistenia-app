@@ -47,6 +47,17 @@ registerRoute(
   })
 )
 
+// Ejercicios en 3D: cuerpo (~2 MB, compartido) y un clip de ~160 KB por ejercicio. Tampoco van al
+// precache: se guardan al verlos, y así la rutina de siempre se explica también sin conexión.
+// Si se regeneran los ficheros (scripts/build-exercise-3d.mjs), sube la versión de la caché.
+registerRoute(
+  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/exercise-3d/'),
+  new CacheFirst({
+    cacheName: 'exercise-3d-v1',
+    plugins: [new ExpirationPlugin({ maxEntries: 300, maxAgeSeconds: 31536000, purgeOnQuotaError: true })],
+  })
+)
+
 // Google Fonts — CacheFirst, 1 year
 registerRoute(
   /^https:\/\/fonts\.googleapis\.com\/.*/i,

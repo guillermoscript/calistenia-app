@@ -1,8 +1,9 @@
 import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Text } from '@/components/ui/text'
+import { StepHeader } from './StepHeader'
+import { StepFooter } from './StepFooter'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import {
@@ -16,7 +17,6 @@ export type { TrainingTimePresetId }
 interface Props {
   preset: TrainingTimePresetId
   onChange: (preset: TrainingTimePresetId) => void
-  onBack: () => void
   onContinue: () => void
   onSkip: () => void
   saving: boolean
@@ -29,16 +29,13 @@ interface Props {
  * descubría entrando a Ajustes, y casi nadie volvía a ver la app un segundo día.
  */
 export function StepReminder({
-  preset, onChange, onBack, onContinue, onSkip, saving, permissionDenied,
+  preset, onChange, onContinue, onSkip, saving, permissionDenied,
 }: Props) {
   const { t } = useTranslation()
 
   return (
     <View>
-      <View className="items-center mb-6">
-        <Text className="font-bebas text-3xl mb-1">{t('onboarding.reminderTitle')}</Text>
-        <Text className="text-sm text-muted-foreground text-center">{t('onboarding.reminderSubtitle')}</Text>
-      </View>
+      <StepHeader title={t('onboarding.reminderTitle')} description={t('onboarding.reminderSubtitle')} />
 
       <Card className="mb-6">
         <CardContent className="p-5">
@@ -78,26 +75,13 @@ export function StepReminder({
         </View>
       ) : null}
 
-      <View className="flex-row gap-3">
-        <Button variant="outline" onPress={onBack} className="flex-1 h-11">
-          <Text className="font-mono text-xs tracking-wide">{t('onboarding.back')}</Text>
-        </Button>
-        <Button
-          onPress={onContinue}
-          disabled={saving}
-          className="flex-1 h-11 bg-lime active:bg-lime/90"
-        >
-          <Text className="font-bebas text-lg tracking-wide text-lime-foreground">
-            {saving ? t('onboarding.saving') : t('onboarding.reminderContinue')}
-          </Text>
-        </Button>
-      </View>
-
-      <Pressable onPress={onSkip} className="mt-4 active:opacity-60">
-        <Text className="text-xs text-muted-foreground text-center">
-          {t('onboarding.reminderSkip')}
-        </Text>
-      </Pressable>
+      <StepFooter
+        onContinue={onContinue}
+        saving={saving}
+        continueLabel={t('onboarding.reminderContinue')}
+        onSkip={onSkip}
+        skipLabel={t('onboarding.reminderSkip')}
+      />
     </View>
   )
 }

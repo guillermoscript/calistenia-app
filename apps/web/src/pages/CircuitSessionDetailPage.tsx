@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { pb } from '@calistenia/core/lib/pocketbase'
 import type { TranslatableField } from '@calistenia/core/lib/i18n-db'
 import { useLocalize } from '@calistenia/core/hooks/useLocalize'
+import { localizeReps } from '@calistenia/core/lib/localize-reps'
 import { formatCountdown } from '@calistenia/core/lib/countdown'
 
 // ── Types for the PB record ────────────────────────────────────────────────
@@ -191,7 +192,7 @@ export default function CircuitSessionDetailPage() {
                   <span className="text-sm text-foreground">{l(ex.name)}</span>
                 </div>
                 {ex.reps && (
-                  <span className="text-xs text-muted-foreground">{ex.reps}</span>
+                  <span className="text-xs text-muted-foreground">{localizeReps(ex.reps, i18n.language)}</span>
                 )}
               </div>
             ))}

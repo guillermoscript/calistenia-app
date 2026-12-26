@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Text } from '@/components/ui/text'
+import { StepHeader } from './StepHeader'
+import { StepFooter } from './StepFooter'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import type { ProgramMeta } from '@calistenia/core/types'
@@ -26,7 +28,6 @@ interface Props {
   onSelectProgram: (programId: string) => void
   /** Abre el editor de programas nativo (#224, paridad con web). */
   onCreateProgram: () => void
-  onBack: () => void
   onContinue: () => void
   /** Atajo «elígelo por mí» (#820): selecciona y avanza en un solo toque. */
   onPickForMe: (programId: string) => Promise<void>
@@ -157,7 +158,7 @@ const ProgramItem = memo(function ProgramItem({ item, isSelected, userId, onSele
 
 export function StepProgram({
   programs, selectedProgramId, selecting, userId, user, invitedProgramId,
-  onSelectProgram, onCreateProgram, onBack, onContinue, onPickForMe,
+  onSelectProgram, onCreateProgram, onContinue, onPickForMe,
 }: Props) {
   const { t } = useTranslation()
   const [pickingForMe, setPickingForMe] = useState(false)
@@ -216,18 +217,16 @@ export function StepProgram({
 
   return (
     <View className="flex-1">
-      <View className="items-center mb-4">
-        <Text className="font-bebas text-3xl mb-1">{t('onboarding.chooseProgramTitle')}</Text>
-        <Text className="text-sm text-muted-foreground text-center">{t('onboarding.chooseProgramDesc')}</Text>
-      </View>
+      <StepHeader title={t('onboarding.chooseProgramTitle')} description={t('onboarding.chooseProgramDesc')} />
 
       {recommended ? (
         <Button
           onPress={handlePickForMe}
           disabled={pickingForMe || selecting}
-          className="h-11 mb-3 bg-lime active:bg-lime/90"
+          variant="outline"
+          className="h-11 mb-3 border-lime/40 bg-lime/10 active:bg-lime/20"
         >
-          <Text className="font-bebas text-lg tracking-wide text-lime-foreground">
+          <Text className="font-bebas text-lg tracking-wide text-lime">
             {pickingForMe ? t('onboarding.saving') : t('onboarding.pickForMe')}
           </Text>
         </Button>
@@ -265,20 +264,7 @@ export function StepProgram({
         </Text>
       </Pressable>
 
-      <View className="flex-row gap-3 mt-3">
-        <Button variant="outline" onPress={onBack} className="flex-1 h-11">
-          <Text className="font-mono text-xs tracking-wide">{t('onboarding.back')}</Text>
-        </Button>
-        <Button
-          onPress={onContinue}
-          disabled={!selectedProgramId || selecting}
-          className="flex-1 h-11 bg-lime active:bg-lime/90"
-        >
-          <Text className="font-bebas text-lg tracking-wide text-lime-foreground">
-            {selecting ? t('onboarding.saving') : t('onboarding.continueBtn')}
-          </Text>
-        </Button>
-      </View>
+      <StepFooter onContinue={onContinue} saving={selecting} disabled={!selectedProgramId} />
     </View>
   )
 }

@@ -4,6 +4,8 @@ import { Card, CardContent } from '../ui/card'
 import { Button } from '../ui/button'
 import { Badge } from '../ui/badge'
 import { cn } from '../../lib/utils'
+import { StepFooter } from './StepFooter'
+import { StepHeader } from './StepHeader'
 import type { ProgramMeta } from '@calistenia/core/types'
 import { matchUserToPrograms, type MatchUserInput } from '@calistenia/core/lib/matchPrograms'
 
@@ -24,7 +26,6 @@ interface Props {
   invitedProgramId?: string | null
   onSelectProgram: (programId: string) => void
   onCreateProgram: () => void
-  onBack: () => void
   onContinue: () => void
   /** Atajo «elígelo por mí» (#820): selecciona y avanza en un solo toque. */
   onPickForMe: (programId: string) => Promise<void>
@@ -32,7 +33,7 @@ interface Props {
 
 export function StepProgram({
   programs, selectedProgramId, selecting, userId, user, invitedProgramId,
-  onSelectProgram, onCreateProgram, onBack, onContinue, onPickForMe,
+  onSelectProgram, onCreateProgram, onContinue, onPickForMe,
 }: Props) {
   const { t } = useTranslation()
   const [pickingForMe, setPickingForMe] = useState(false)
@@ -80,17 +81,14 @@ export function StepProgram({
 
   return (
     <div className="animate-[fadeUp_0.5s_ease]">
-      <div className="text-center mb-4">
-        <div className="font-bebas text-3xl mb-1">{t('onboarding.chooseProgramTitle')}</div>
-        <div className="text-sm text-muted-foreground">{t('onboarding.chooseProgramDesc')}</div>
-      </div>
+      <StepHeader title={t('onboarding.chooseProgramTitle')} description={t('onboarding.chooseProgramDesc')} />
 
       {recommended && (
         <Button
-          variant="limeSolid"
+          variant="lime"
           onClick={handlePickForMe}
           disabled={pickingForMe || selecting}
-          className="w-full h-11 mb-3 font-bebas text-lg tracking-wide"
+          className="w-full h-12 mb-3 rounded-xl font-bebas text-lg tracking-wide"
         >
           {pickingForMe ? t('onboarding.saving') : t('onboarding.pickForMe')}
         </Button>
@@ -221,23 +219,7 @@ export function StepProgram({
         </CardContent>
       </Card>
 
-      <div className="flex gap-3 mt-6">
-        <Button
-          variant="outline"
-          onClick={onBack}
-          className="flex-1 h-11 font-mono text-xs tracking-wide"
-        >
-          {t('onboarding.back')}
-        </Button>
-        <Button
-          variant="limeSolid"
-          onClick={onContinue}
-          disabled={!selectedProgramId || selecting}
-          className="flex-1 h-11 font-bebas text-lg tracking-wide disabled:opacity-40"
-        >
-          {selecting ? t('onboarding.saving') : t('onboarding.continueBtn')}
-        </Button>
-      </div>
+      <StepFooter onContinue={onContinue} saving={selecting} disabled={!selectedProgramId} />
     </div>
   )
 }

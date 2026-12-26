@@ -46,6 +46,25 @@ export const restCues: TrainingCueHandler = (cue) => {
   }
 }
 
+/**
+ * Cuenta de «prepárate» al arrancar la sesión (`SessionIntro`): tic en los
+ * últimos 3 s y un pitido largo y más agudo al llegar a cero.
+ */
+export const introCues: TrainingCueHandler = (cue) => {
+  switch (cue) {
+    case 'tick':
+      sounds.playCountdownTick()
+      sounds.vibrate([50])
+      break
+    case 'complete':
+      sounds.playGo()
+      sounds.vibrate([200])
+      break
+    default:
+      break
+  }
+}
+
 /** Ejercicio por tiempo (`Timer`), incluida la cuenta de «prepárate». */
 export const timerCues: TrainingCueHandler = (cue) => {
   switch (cue) {

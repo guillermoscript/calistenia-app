@@ -1,13 +1,14 @@
 import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import Animated, { FadeInDown } from 'react-native-reanimated'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { Image } from 'expo-image'
 import { Text } from '@/components/ui/text'
+import { Kicker } from '@/components/ui/kicker'
 import { haptics } from '@/lib/haptics'
 import { cn } from '@/lib/utils'
 import { DISCOVERY_SOURCES, type DiscoverySourceId } from '@calistenia/core/lib/discovery-source'
 import { DISCOVERY_SOURCE_ICONS } from '@/lib/discovery-icons'
+import { StepFooter } from './StepFooter'
 
 interface Props {
   firstName: string
@@ -19,66 +20,51 @@ interface Props {
   onSkipAll: () => void
 }
 
-const FLOW_ITEMS = [
-  { icon: '📋', labelKey: 'onboarding.programLabel' },
-  { icon: '→', labelKey: '' },
-  { icon: '📅', labelKey: 'onboarding.dayLabel' },
-  { icon: '→', labelKey: '' },
-  { icon: '💪', labelKey: 'onboarding.exercises' },
-  { icon: '→', labelKey: '' },
-  { icon: '📈', labelKey: 'onboarding.progress' },
-] as const
-
 export function StepWelcome({
   firstName, needsProfile, discoverySource, onDiscoverySourceChange, onStart, onSkipAll,
 }: Props) {
   const { t } = useTranslation()
 
+  // Con perfil ya hecho el flujo salta directo a elegir programa: no se
+  // promete el paso de «lo básico» si no va a ocurrir.
+  const steps = [
+    ...(needsProfile ? [t('onboarding.welcomeStep1')] : []),
+    t('onboarding.welcomeStep2'),
+    t('onboarding.welcomeStep3'),
+  ]
+
   return (
-    <Animated.View entering={FadeInDown.duration(500)} className="items-center">
-      <Text className="font-bebas text-7xl leading-none text-lime mb-2">
-        CALISTENIA
-      </Text>
+    <Animated.View entering={FadeInDown.duration(450)}>
+      <View className="mb-6 flex-row items-center gap-2.5">
+        <Image
+          source={require('../../../assets/images/splash-icon.png')}
+          style={{ width: 32, height: 32 }}
+          contentFit="contain"
+        />
+        <Text className="font-bebas text-2xl tracking-[4px] text-foreground">CALISTENIA</Text>
+      </View>
 
-      <Text className="text-muted-foreground text-sm mb-6 text-center">
-        {firstName
-          ? t('onboarding.welcomeMsg', { name: firstName })
-          : t('onboarding.welcomeDefault')}
+      <Kicker tone="lime" className="mb-2">{t('onboarding.welcomeKicker')}</Kicker>
+      <Text className="font-bebas text-[42px] leading-[42px] tracking-wide text-foreground">
+        {firstName ? t('onboarding.welcomeMsg', { name: firstName }) : t('onboarding.welcomeDefault')}
       </Text>
+      <Text className="mt-3 text-sm leading-5 text-muted-foreground">{t('onboarding.welcomeHeadline')}</Text>
 
-      <View className="flex-row items-center justify-center gap-2 mb-6">
-        {FLOW_ITEMS.map((item, i) => (
-          <View key={i} className="items-center">
-            <Text className={item.labelKey ? 'text-lg' : 'text-muted-foreground/40 text-sm'}>
-              {item.icon}
-            </Text>
-            {item.labelKey ? (
-              <Text className="text-[9px] text-muted-foreground mt-0.5">
-                {t(item.labelKey)}
-              </Text>
-            ) : null}
+      <View className="mt-5">
+        {steps.map((label, i) => (
+          <View key={label} className="flex-row items-center gap-4 py-2.5">
+            <View className="size-8 items-center justify-center rounded-full border border-lime/40 bg-lime/10">
+              <Text className="font-mono text-xs text-lime">{i + 1}</Text>
+            </View>
+            <Text className="text-sm font-sans-medium text-foreground">{label}</Text>
           </View>
         ))}
       </View>
 
-      <Card className="mb-6 w-full">
-        <CardContent className="p-5">
-          <Text className="text-sm text-muted-foreground leading-relaxed">
-            <Text className="text-foreground font-sans-medium">{t('onboarding.howItWorks')} </Text>
-            {t('onboarding.howItWorksDetail')}
-          </Text>
-          <Text className="text-xs text-muted-foreground mt-2">
-            {needsProfile
-              ? t('onboarding.needsProfileHint')
-              : t('onboarding.justChooseProgram')}
-          </Text>
-        </CardContent>
-      </Card>
-
       {/* Una sola pregunta, opcional, antes del CTA: aquí todavía la contesta
           casi todo el mundo; al final del onboarding llega menos de la mitad. */}
-      <View className="mb-6 w-full">
-        <View className="mb-2 flex-row items-baseline justify-between">
+      <View className="mt-5">
+        <View className="mb-2.5 flex-row items-baseline justify-between">
           <Text className="text-sm font-sans-medium text-foreground">{t('onboarding.discoveryTitle')}</Text>
           <Text className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
             {t('onboarding.discoveryOptional')}
@@ -95,8 +81,8 @@ export function StepWelcome({
                 accessibilityState={{ selected: active }}
                 onPress={() => { haptics.selection(); onDiscoverySourceChange(active ? null : option.id) }}
                 className={cn(
-                  'flex-row items-center gap-1.5 rounded-full border px-3 py-1.5 active:opacity-70',
-                  active ? 'border-lime bg-lime/10' : 'border-border bg-card',
+                  'flex-row items-center gap-1.5 rounded-full border px-3.5 py-2 active:opacity-70',
+                  active ? 'border-lime bg-lime/10' : 'border-border',
                 )}
               >
                 <Icon size={13} color={active ? 'hsl(74 90% 57%)' : 'rgba(255,255,255,0.55)'} />
@@ -109,20 +95,12 @@ export function StepWelcome({
         </View>
       </View>
 
-      <Button
-        className="w-full h-12 bg-lime active:bg-lime/90"
-        onPress={onStart}
-      >
-        <Text className="font-bebas text-xl tracking-wide text-lime-foreground">
-          {needsProfile ? t('onboarding.startBtn') : t('onboarding.chooseProgramBtn')}
-        </Text>
-      </Button>
-
-      <Pressable onPress={onSkipAll} className="mt-4 active:opacity-60">
-        <Text className="text-xs text-muted-foreground text-center">
-          {t('onboarding.skipAll')}
-        </Text>
-      </Pressable>
+      <StepFooter
+        onContinue={onStart}
+        continueLabel={needsProfile ? t('onboarding.startBtn') : t('onboarding.chooseProgramBtn')}
+        onSkip={onSkipAll}
+        skipLabel={t('onboarding.skipAll')}
+      />
     </Animated.View>
   )
 }

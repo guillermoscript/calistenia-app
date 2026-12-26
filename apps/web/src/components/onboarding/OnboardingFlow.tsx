@@ -297,6 +297,17 @@ export default function OnboardingFlow({
     }
   }
 
+  // Destino del botón «volver» de la cabecera; null = sin volver (bienvenida y
+  // cierre, donde ya no hay nada que deshacer).
+  const backTarget: number | null =
+    step === 0 || step === personalizingStep ? null
+    : step === profileStep ? 0
+    : step === essentialsStep ? profileStep
+    : step === healthStep ? essentialsStep
+    : step === programStep ? (needsProfile ? healthStep : 0)
+    : step === reminderStep ? programStep
+    : null
+
   const { t, i18n } = useTranslation()
   const currentLang = i18n.language.startsWith('en') ? 'en' : 'es'
 
@@ -304,28 +315,25 @@ export default function OnboardingFlow({
   const currentWeightNum = parseDecimal(basics.weight)
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="min-h-screen bg-background flex justify-center px-4 pt-4 pb-0 sm:items-center">
       <style>{`@keyframes fadeUp { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }`}</style>
-      <div className="w-full max-w-lg">
-        {/* Selector de idioma: visible durante todo el onboarding */}
-        <div className="flex justify-end gap-1 mb-3">
-          {([['es', 'ES'], ['en', 'EN']] as const).map(([code, label]) => (
+      <div className="w-full max-w-md">
+        <OnboardingProgress
+          step={step}
+          totalSteps={totalSteps}
+          onBack={backTarget === null ? undefined : () => goToStep(backTarget)}
+          // Selector de idioma: visible durante todo el onboarding.
+          right={
             <button
-              key={code}
               type="button"
-              onClick={() => i18n.changeLanguage(code)}
-              aria-pressed={currentLang === code}
-              className={`h-8 px-3 rounded-md border font-mono text-xs tracking-wide transition-colors ${
-                currentLang === code
-                  ? 'border-lime/40 bg-lime/10 text-lime'
-                  : 'border-border text-muted-foreground hover:text-foreground'
-              }`}
+              onClick={() => i18n.changeLanguage(currentLang === 'es' ? 'en' : 'es')}
+              aria-label={currentLang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+              className="h-8 rounded-full border border-border px-3 font-mono text-[11px] uppercase tracking-wide text-muted-foreground transition-colors hover:text-foreground"
             >
-              {label}
+              {currentLang === 'es' ? 'EN' : 'ES'}
             </button>
-          ))}
-        </div>
-        <OnboardingProgress step={step} totalSteps={totalSteps} />
+          }
+        />
 
         {saveError && (
           <div className="mb-3 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 font-mono text-xs tracking-wide text-red-400">
@@ -349,7 +357,6 @@ export default function OnboardingFlow({
             values={basics}
             onChange={setBasics}
             saving={savingProfile}
-            onBack={() => goToStep(0)}
             onContinue={handleSaveBasics}
             onSkip={() => goToStep(essentialsStep)}
           />
@@ -362,7 +369,6 @@ export default function OnboardingFlow({
             level={training.level}
             onLevelChange={(level) => setTraining({ ...training, level })}
             saving={savingGoals || savingTraining}
-            onBack={() => goToStep(profileStep)}
             onContinue={handleSaveEssentials}
             onSkip={() => goToStep(healthStep)}
           />
@@ -373,7 +379,6 @@ export default function OnboardingFlow({
             values={health}
             onChange={setHealth}
             saving={savingHealth}
-            onBack={() => goToStep(essentialsStep)}
             onContinue={handleSaveHealth}
             onSkipAsNone={handleNoIssues}
           />
@@ -406,7 +411,6 @@ export default function OnboardingFlow({
               if (userId) markOnboardingDone(userId)
               onCreateProgram()
             }}
-            onBack={() => goToStep(needsProfile ? healthStep : 0)}
             onContinue={() => goToStep(nextAfterProgram)}
           />
         )}
@@ -416,7 +420,6 @@ export default function OnboardingFlow({
             preset={reminderPreset}
             onChange={setReminderPreset}
             saving={savingReminder}
-            onBack={() => goToStep(programStep)}
             onContinue={handleSaveReminder}
             onSkip={handleSkipReminder}
           />
