@@ -4,7 +4,7 @@
  * Ruta apilada file-based: /program-editor (con ?id= edita uno existente).
  */
 import { useEffect, useMemo, useState } from 'react'
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native'
+import { Alert, Pressable, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
@@ -14,6 +14,7 @@ import { X } from 'lucide-react-native'
 import { Text } from '@/components/ui/text'
 import { Kicker } from '@/components/ui/kicker'
 import { Button } from '@/components/ui/button'
+import { FORM_FOOTER_OFFSET, FormFooter, FormScrollView } from '@/components/ui/form-scroll-view'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { useAuthUser } from '@/lib/use-auth-user'
@@ -184,52 +185,52 @@ export default function ProgramEditorScreen() {
         </View>
       )}
 
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} className="flex-1">
-        <ScrollView contentContainerClassName="px-4 pb-6" keyboardShouldPersistTaps="handled">
-          <Animated.View key={step} entering={FadeInRight.duration(280)}>
-            {step === 1 && (
-              <StepInfo
-                info={state.info}
-                updateInfo={updateInfo}
-                redistributeWeeks={redistributeWeeks}
-                derivedDaysPerWeek={derivedDaysPerWeek}
-              />
-            )}
-            {step === 2 && (
-              <StepPhases phases={state.phases} addPhase={addPhase} removePhase={removePhase} updatePhase={updatePhase} />
-            )}
-            {step === 3 && (
-              <StepDays
-                phases={state.phases}
-                days={state.days}
-                selectedPhaseTab={selectedPhase}
-                onSelectPhaseTab={setSelectedPhaseTab}
-                updateDay={updateDay}
-                copyDay={copyDay}
-                copyPhase={copyPhase}
-              />
-            )}
-            {step === 4 && (
-              <StepExercises
-                phases={state.phases}
-                days={state.days}
-                selectedPhaseTab={selectedPhase}
-                onSelectPhaseTab={setSelectedPhaseTab}
-                selectedDayId={selectedDayId}
-                onSelectDayId={setSelectedDayId}
-                updateExercise={updateExercise}
-                removeExercise={removeExercise}
-                moveExercise={moveExercise}
-                addExercise={addExercise}
-                copyDay={copyDay}
-                onOpenCatalog={section => { setCatalogSection(section); setShowCatalog(true) }}
-              />
-            )}
-          </Animated.View>
-        </ScrollView>
+      <FormScrollView bottomOffset={FORM_FOOTER_OFFSET} contentContainerClassName="px-4 pb-6">
+        <Animated.View key={step} entering={FadeInRight.duration(280)}>
+          {step === 1 && (
+            <StepInfo
+              info={state.info}
+              updateInfo={updateInfo}
+              redistributeWeeks={redistributeWeeks}
+              derivedDaysPerWeek={derivedDaysPerWeek}
+            />
+          )}
+          {step === 2 && (
+            <StepPhases phases={state.phases} addPhase={addPhase} removePhase={removePhase} updatePhase={updatePhase} />
+          )}
+          {step === 3 && (
+            <StepDays
+              phases={state.phases}
+              days={state.days}
+              selectedPhaseTab={selectedPhase}
+              onSelectPhaseTab={setSelectedPhaseTab}
+              updateDay={updateDay}
+              copyDay={copyDay}
+              copyPhase={copyPhase}
+            />
+          )}
+          {step === 4 && (
+            <StepExercises
+              phases={state.phases}
+              days={state.days}
+              selectedPhaseTab={selectedPhase}
+              onSelectPhaseTab={setSelectedPhaseTab}
+              selectedDayId={selectedDayId}
+              onSelectDayId={setSelectedDayId}
+              updateExercise={updateExercise}
+              removeExercise={removeExercise}
+              moveExercise={moveExercise}
+              addExercise={addExercise}
+              copyDay={copyDay}
+              onOpenCatalog={section => { setCatalogSection(section); setShowCatalog(true) }}
+            />
+          )}
+        </Animated.View>
+      </FormScrollView>
 
-        {/* Nav inferior */}
-        <View className="flex-row items-center gap-3 border-t border-border px-4 pb-2 pt-3">
+      {/* Nav inferior */}
+      <FormFooter>
+        <View className="flex-row items-center gap-3 border-t border-border bg-background px-4 pb-2 pt-3">
           <Button variant="outline" disabled={step === 1} onPress={handleBack} className={cn(step === 1 && 'opacity-40')}>
             <Text className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
               ← {t('common.back')}
@@ -252,7 +253,7 @@ export default function ProgramEditorScreen() {
             </Button>
           )}
         </View>
-      </KeyboardAvoidingView>
+      </FormFooter>
 
       <ExercisePickerSheet
         visible={showCatalog}

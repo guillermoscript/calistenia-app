@@ -17,6 +17,7 @@ import {
   Suggestion,
   Suggestions,
 } from '@/components/ai-elements'
+import { KeyboardSpacer } from '@/components/ui/keyboard-spacer'
 import { Text } from '@/components/ui/text'
 import { COLORS } from '@/lib/theme'
 import {
@@ -27,6 +28,7 @@ import {
   type SearchPart,
 } from '@/lib/ai-message-parts'
 import { useFreeSessionChat } from '@/lib/use-free-session-chat'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActivityIndicator, View } from 'react-native'
@@ -90,6 +92,7 @@ function StreamingLoader({ messages }: { messages: FreeSessionUIMessage[] }) {
 
 export function AISessionTab() {
   const { t } = useTranslation()
+  const insets = useSafeAreaInsets()
   const [input, setInput] = useState('')
 
   const {
@@ -230,6 +233,7 @@ export function AISessionTab() {
           </PromptInputToolbar>
         </PromptInput>
       </View>
+      <KeyboardSpacer offset={insets.bottom} />
     </View>
   )
 }

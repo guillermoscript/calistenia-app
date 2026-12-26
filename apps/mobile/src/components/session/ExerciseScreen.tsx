@@ -1,11 +1,12 @@
 import { memo, useState } from 'react'
-import { View, ScrollView, Pressable, Linking } from 'react-native'
+import { View, Pressable, Linking } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { Image } from 'expo-image'
 
 import { Text } from '@/components/ui/text'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { cn } from '@/lib/utils'
 import * as sounds from '@/lib/sounds'
 import { haptics as haptic } from '@/lib/haptics'
@@ -86,7 +87,7 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
   const mediaImages = mediaSequence ? [] : resolvedMedia.images
 
   return (
-    <ScrollView className="flex-1" contentContainerClassName="flex-grow px-5 pb-6 pt-4">
+    <FormScrollView bottomOffset={80} className="flex-1" contentContainerClassName="flex-grow px-5 pb-6 pt-4">
       {/* Nombre + meta */}
       <View className="mb-2">
         <Text className="font-bebas text-[40px] leading-none tracking-[2px] text-foreground">{exercise.name}</Text>
@@ -318,7 +319,7 @@ const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] 
           </View>
         )}
       </View>
-    </ScrollView>
+    </FormScrollView>
   )
 })
 

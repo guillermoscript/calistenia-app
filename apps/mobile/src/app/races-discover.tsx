@@ -1,6 +1,6 @@
 /** Races públicas cerca — port móvil de RacesDiscoverPage (useDiscoverRaces de core). */
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { View, ScrollView, Pressable, TextInput, RefreshControl } from 'react-native'
+import { View, Pressable, TextInput, RefreshControl } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
@@ -8,6 +8,7 @@ import { X, MapPin, Flag } from 'lucide-react-native'
 import * as Location from 'expo-location'
 import { Text } from '@/components/ui/text'
 import { EmptyState } from '@/components/ui/empty-state'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { useDiscoverRaces } from '@calistenia/core/hooks/useDiscoverRaces'
@@ -61,9 +62,8 @@ export default function RacesDiscoverScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top', 'bottom']}>
-      <ScrollView
+      <FormScrollView
         contentContainerClassName="px-4 pb-10 gap-4"
-        keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor="#a3e635" colors={['#a3e635']} />}
       >
@@ -165,7 +165,7 @@ export default function RacesDiscoverScreen() {
             ))}
           </View>
         )}
-      </ScrollView>
+      </FormScrollView>
     </SafeAreaView>
   )
 }
