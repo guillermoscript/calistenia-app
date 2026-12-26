@@ -1,6 +1,80 @@
 {
-  "generated": "2026-12-14T19:30:11.849Z",
+  "generated": "2026-12-26T15:16:02.235Z",
   "versions": [
+    {
+      "version": "1.17.0",
+      "date": "2026-12-26",
+      "summary": {
+        "es": "Empezar es más fácil: registro y bienvenida rediseñados, y el teclado ya no tapa lo que escribes.",
+        "en": "Getting started is easier: redesigned sign-up and welcome, and the keyboard no longer covers what you type."
+      },
+      "highlights": [
+        {
+          "icon": "👋",
+          "type": "feat",
+          "title": {
+            "es": "Registro y bienvenida nuevos",
+            "en": "New sign-up and welcome"
+          },
+          "body": {
+            "es": "Pantallas más claras, con barra de progreso, botón para volver y tu programa recomendado ya elegido.",
+            "en": "Clearer screens with a progress bar, a back button and your recommended program already picked."
+          }
+        },
+        {
+          "icon": "⌨️",
+          "type": "fix",
+          "title": {
+            "es": "El teclado ya no tapa los campos",
+            "en": "The keyboard no longer covers fields"
+          },
+          "body": {
+            "es": "Al escribir, la pantalla sube para que veas el campo: contraseña, comidas, sueño, notas y más.",
+            "en": "As you type, the screen scrolls so you can see the field: password, meals, sleep, notes and more."
+          }
+        },
+        {
+          "icon": "✅",
+          "type": "feat",
+          "title": {
+            "es": "Avisos al momento",
+            "en": "Instant checks"
+          },
+          "body": {
+            "es": "Si un dato no cuadra, te lo decimos en el propio campo. Y puedes escribir tu altura en metros.",
+            "en": "If something looks off, we tell you right in the field. You can also enter your height in meters."
+          }
+        }
+      ],
+      "groups": [
+        {
+          "label": "Nuevas funciones",
+          "emoji": "✨",
+          "type": "feat",
+          "items": [
+            {
+              "description": "Registro, acceso y bienvenida rediseñados (#960)",
+              "scope": "mobile",
+              "breaking": false,
+              "hash": "356c266"
+            }
+          ]
+        },
+        {
+          "label": "Correcciones",
+          "emoji": "🐛",
+          "type": "fix",
+          "items": [
+            {
+              "description": "El teclado ya no tapa los campos de texto (#963)",
+              "scope": "mobile",
+              "breaking": false,
+              "hash": "dc00333"
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "1.16.0",
       "date": "2026-12-14",

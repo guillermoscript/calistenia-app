@@ -9,6 +9,19 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y
 
 _Nada por ahora._
 
+## [1.17.0] - 2026-12-26
+
+_Empezar es más fácil: registro y bienvenida rediseñados, y el teclado ya no tapa lo que escribes._
+
+### Añadido
+
+- **Registro y bienvenida nuevos** — Pantallas más claras, con barra de progreso, botón para volver y tu programa recomendado ya elegido.
+- **Avisos al momento** — Si un dato no cuadra, te lo decimos en el propio campo. Y puedes escribir tu altura en metros.
+
+### Corregido
+
+- **El teclado ya no tapa los campos** — Al escribir, la pantalla sube para que veas el campo: contraseña, comidas, sueño, notas y más.
+
 ## [1.16.0] - 2026-12-14
 
 _Nutrición, más limpia y más rápida: lo que te queda del día y el botón para registrar, a primera vista._
@@ -488,7 +501,8 @@ _Primera versión de la app móvil: onboarding, programas, nutrición con IA y s
 - **Registro de comidas con IA** — Registra comidas describiéndolas en texto y deja que la IA calcule los macros.
 - **Sesiones guiadas** — Entrena con sesiones paso a paso que respetan tus articulaciones lesionadas.
 
-[unreleased]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.16.0...HEAD
+[unreleased]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.17.0...HEAD
+[1.17.0]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.16.0...mobile-v1.17.0
 [1.16.0]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.15.0...mobile-v1.16.0
 [1.15.0]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.2...mobile-v1.15.0
 [1.14.2]: https://github.com/guillermoscript/calistenia-app/compare/mobile-v1.14.1...mobile-v1.14.2
