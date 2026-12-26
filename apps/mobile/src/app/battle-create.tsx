@@ -7,7 +7,7 @@
  * por la API del servidor.
  */
 import { useEffect, useMemo, useState } from 'react'
-import { View, ScrollView, Pressable, ActivityIndicator } from 'react-native'
+import { View, Pressable, ActivityIndicator } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouter, useLocalSearchParams } from 'expo-router'
 import { useTranslation } from 'react-i18next'
@@ -19,6 +19,7 @@ import { Kicker } from '@/components/ui/kicker'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { Chip } from '@/components/ui/chip'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { useAuthUser } from '@/lib/use-auth-user'
 import { useBattleProgramDay } from '@/lib/use-battle-program-day'
 import { ExercisePickerSheet } from '@/components/program-editor/ExercisePickerSheet'
@@ -262,7 +263,7 @@ export default function BattleCreateScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top', 'bottom']}>
-      <ScrollView contentContainerClassName="px-4 pb-10">
+      <FormScrollView contentContainerClassName="px-4 pb-10">
         <View className="flex-row justify-end pt-2">
           <Pressable
             onPress={() => router.back()}
@@ -536,7 +537,7 @@ export default function BattleCreateScreen() {
         <Text className="mt-3 text-center font-mono text-[10px] uppercase tracking-[1px] text-muted-foreground">
           {t('battle.needTwoReady')}
         </Text>
-      </ScrollView>
+      </FormScrollView>
       <ExercisePickerSheet visible={pickerOpen} onClose={() => setPickerOpen(false)} onAdd={addCustom} />
     </SafeAreaView>
   )

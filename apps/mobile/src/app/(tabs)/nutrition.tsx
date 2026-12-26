@@ -7,7 +7,6 @@
 import { useState, useEffect, useMemo, useCallback } from 'react'
 import {
   View,
-  ScrollView,
   Pressable,
   Alert,
 } from 'react-native'
@@ -17,6 +16,7 @@ import { CalendarDays, Package } from 'lucide-react-native'
 
 import { Text } from '@/components/ui/text'
 import { DisclosureChevron } from '@/components/ui/disclosure-chevron'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { ProfileAvatarButton } from '@/components/ProfileAvatarButton'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
@@ -436,11 +436,11 @@ export default function NutritionTab() {
   if (activeTab === 'fasting') {
     return (
       <SafeAreaView className="flex-1 bg-background" edges={['top']}>
-        <ScrollView contentContainerClassName="px-4 pb-10" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <FormScrollView contentContainerClassName="px-4 pb-10" showsVerticalScrollIndicator={false}>
           {nutritionHeader}
           {nutritionTabs}
           <FastingPanel fasting={fasting} />
-        </ScrollView>
+        </FormScrollView>
       </SafeAreaView>
     )
   }
@@ -469,7 +469,7 @@ export default function NutritionTab() {
   if (!goals || showGoalSetup) {
     return (
       <SafeAreaView className="flex-1 bg-background" edges={['top']}>
-        <ScrollView contentContainerClassName="px-4 pb-10" keyboardShouldPersistTaps="handled">
+        <FormScrollView contentContainerClassName="px-4 pb-10">
           {nutritionHeader}
           {nutritionTabs}
           <FastingOverview fasting={fasting} onOpen={() => setActiveTab('fasting')} />
@@ -485,7 +485,7 @@ export default function NutritionTab() {
             initialGoal={goals ? (pendingGoal ?? goals.goal) : profileData.goalType}
             initialPace={profileData.pace}
           />
-        </ScrollView>
+        </FormScrollView>
       </SafeAreaView>
     )
   }
@@ -502,10 +502,9 @@ export default function NutritionTab() {
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top']}>
-      <ScrollView
+      <FormScrollView
         contentContainerClassName="px-4 pb-10"
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
       >
         {nutritionHeader}
         {nutritionTabs}
@@ -594,7 +593,7 @@ export default function NutritionTab() {
             )}
           </View>
         )}
-      </ScrollView>
+      </FormScrollView>
 
       <DayDetailModal
         visible={showDetail}

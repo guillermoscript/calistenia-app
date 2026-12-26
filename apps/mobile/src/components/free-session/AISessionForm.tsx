@@ -1,11 +1,12 @@
 /** Formulario de configuración para el coach IA. Prellenado desde el perfil del
  *  usuario + nutrition_goals (igual que la web `SessionForm.tsx`). */
 import { useState, useEffect } from 'react'
-import { View, ScrollView } from 'react-native'
+import { View } from 'react-native'
 import { Text } from '@/components/ui/text'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Chip } from '@/components/ui/chip'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { COLORS } from '@/lib/theme'
 import { useAuthUser } from '@/lib/use-auth-user'
 import { Sentry } from '@/lib/instrument'
@@ -140,10 +141,9 @@ export function AISessionForm({ onSubmit, isLoading }: Props) {
   }
 
   return (
-    <ScrollView
+    <FormScrollView
       className="flex-1"
       contentContainerClassName="px-4 pb-8 gap-5"
-      keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
     >
       {/* Datos físicos */}
@@ -237,6 +237,6 @@ export function AISessionForm({ onSubmit, isLoading }: Props) {
           {isLoading ? 'Generando…' : 'Generar sesión'}
         </Text>
       </Button>
-    </ScrollView>
+    </FormScrollView>
   )
 }

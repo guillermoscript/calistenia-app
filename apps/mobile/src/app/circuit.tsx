@@ -5,7 +5,7 @@
  * (avances de fase, persistencia, guardado en PB) vive en el contexto.
  */
 import { memo, useState, useEffect, useCallback, useMemo, useRef } from 'react'
-import { View, Pressable, Alert, ScrollView, KeyboardAvoidingView, Platform } from 'react-native'
+import { View, Pressable, Alert, ScrollView } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouter } from 'expo-router'
 import { useKeepAwake } from 'expo-keep-awake'
@@ -15,6 +15,7 @@ import { X, Pause } from 'lucide-react-native'
 import { Text } from '@/components/ui/text'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import Confetti from '@/components/Confetti'
 import CountdownRing from '@/components/circuit/CountdownRing'
 import { useCircuitSession } from '@/contexts/CircuitSessionContext'
@@ -198,78 +199,72 @@ export default function CircuitScreen() {
     return (
       <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-background">
         <Confetti />
-        <KeyboardAvoidingView
-          className="flex-1"
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        <FormScrollView
+          contentContainerClassName="flex-grow items-center justify-center px-6 py-8 gap-6"
         >
-          <ScrollView
-            contentContainerClassName="flex-grow items-center justify-center px-6 py-8 gap-6"
-            keyboardShouldPersistTaps="handled"
+          {/* Check mark */}
+          <View className="h-[88px] w-[88px] items-center justify-center rounded-full border border-border bg-muted">
+            <Text className="text-[40px] leading-none text-lime">✓</Text>
+          </View>
+
+          {/* Título + stats */}
+          <View className="items-center">
+            <Text className="mb-2 text-center font-bebas text-5xl leading-none tracking-[3px] text-foreground">
+              {t('circuit.circuitComplete')}
+            </Text>
+            <Text className="text-center font-mono text-[11px] tracking-[2px] text-muted-foreground">
+              {l(circuit.name).toUpperCase()}
+              {'  ·  '}
+              {t('circuit.roundsCompleted', { completed: circuit.rounds, total: circuit.rounds })}
+              {'  ·  '}
+              {t('circuit.totalExercises', { count: progress.completedExercises })}
+              {'  ·  '}
+              {t('circuit.duration', { minutes: elapsedMin, seconds: elapsedSec })}
+            </Text>
+          </View>
+
+          {/* Quote */}
+          {quote && (
+            <View className="max-w-[320px]">
+              <Text className="mb-1.5 text-center text-base italic leading-relaxed text-foreground/70">
+                &ldquo;{quote.q}&rdquo;
+              </Text>
+              <Text className="text-center font-mono text-[11px] tracking-wide text-muted-foreground">
+                — {quote.a}
+              </Text>
+            </View>
+          )}
+
+          {/* Note */}
+          <View className="w-full max-w-[360px]">
+            <View className="mb-4 h-px bg-border" />
+            <Text className="mb-1.5 font-mono text-[10px] tracking-[2px] text-muted-foreground">
+              {t('circuit.noteLabel').toUpperCase()}
+            </Text>
+            <Input
+              value={note}
+              onChangeText={setNote}
+              placeholder={t('circuit.notePlaceholder')}
+              placeholderTextColor={COLORS.placeholder}
+              maxLength={500}
+              multiline
+              className="h-auto min-h-[80px] py-3 text-sm"
+              style={{ textAlignVertical: 'top' }}
+            />
+            <View className="mt-4 h-px bg-border" />
+          </View>
+
+          {/* Finish */}
+          <Button
+            onPress={handleComplete}
+            disabled={saving}
+            className="min-w-[200px] bg-lime px-9 active:bg-lime/90"
           >
-            {/* Check mark */}
-            <View className="h-[88px] w-[88px] items-center justify-center rounded-full border border-border bg-muted">
-              <Text className="text-[40px] leading-none text-lime">✓</Text>
-            </View>
-
-            {/* Título + stats */}
-            <View className="items-center">
-              <Text className="mb-2 text-center font-bebas text-5xl leading-none tracking-[3px] text-foreground">
-                {t('circuit.circuitComplete')}
-              </Text>
-              <Text className="text-center font-mono text-[11px] tracking-[2px] text-muted-foreground">
-                {l(circuit.name).toUpperCase()}
-                {'  ·  '}
-                {t('circuit.roundsCompleted', { completed: circuit.rounds, total: circuit.rounds })}
-                {'  ·  '}
-                {t('circuit.totalExercises', { count: progress.completedExercises })}
-                {'  ·  '}
-                {t('circuit.duration', { minutes: elapsedMin, seconds: elapsedSec })}
-              </Text>
-            </View>
-
-            {/* Quote */}
-            {quote && (
-              <View className="max-w-[320px]">
-                <Text className="mb-1.5 text-center text-base italic leading-relaxed text-foreground/70">
-                  &ldquo;{quote.q}&rdquo;
-                </Text>
-                <Text className="text-center font-mono text-[11px] tracking-wide text-muted-foreground">
-                  — {quote.a}
-                </Text>
-              </View>
-            )}
-
-            {/* Note */}
-            <View className="w-full max-w-[360px]">
-              <View className="mb-4 h-px bg-border" />
-              <Text className="mb-1.5 font-mono text-[10px] tracking-[2px] text-muted-foreground">
-                {t('circuit.noteLabel').toUpperCase()}
-              </Text>
-              <Input
-                value={note}
-                onChangeText={setNote}
-                placeholder={t('circuit.notePlaceholder')}
-                placeholderTextColor={COLORS.placeholder}
-                maxLength={500}
-                multiline
-                className="h-auto min-h-[80px] py-3 text-sm"
-                style={{ textAlignVertical: 'top' }}
-              />
-              <View className="mt-4 h-px bg-border" />
-            </View>
-
-            {/* Finish */}
-            <Button
-              onPress={handleComplete}
-              disabled={saving}
-              className="min-w-[200px] bg-lime px-9 active:bg-lime/90"
-            >
-              <Text className="font-bebas text-xl tracking-[2px] text-lime-foreground">
-                {saving ? '...' : t('circuit.finish')}
-              </Text>
-            </Button>
-          </ScrollView>
-        </KeyboardAvoidingView>
+            <Text className="font-bebas text-xl tracking-[2px] text-lime-foreground">
+              {saving ? '...' : t('circuit.finish')}
+            </Text>
+          </Button>
+        </FormScrollView>
       </SafeAreaView>
     )
   }

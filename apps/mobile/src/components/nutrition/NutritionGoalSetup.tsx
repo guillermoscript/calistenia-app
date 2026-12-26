@@ -3,7 +3,7 @@
  * Port móvil de apps/web/src/components/nutrition/NutritionGoalSetup.tsx
  */
 import { useState } from 'react'
-import { View, ScrollView, Pressable } from 'react-native'
+import { View, Pressable } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { Text } from '@/components/ui/text'
 import { Kicker } from '@/components/ui/kicker'
@@ -210,12 +210,9 @@ export default function NutritionGoalSetup({
         <StepIndicator step={step} />
       </View>
 
-      <ScrollView
-        className="flex-1"
-        contentContainerClassName="px-4 pb-6 gap-4"
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
+      {/* View y no ScrollView: ya vive dentro del scroll de Nutrición, y un segundo
+          scroll anidado impide que el de fuera lleve a la vista el campo enfocado. */}
+      <View className="px-4 pb-6 gap-4">
         {/* Step counter */}
         <Text className="font-mono text-[10px] text-muted-foreground tracking-widest">
           {step + 1} / {TOTAL_STEPS}
@@ -491,7 +488,7 @@ export default function NutritionGoalSetup({
             </Card>
           </>
         )}
-      </ScrollView>
+      </View>
 
       {/* Navigation buttons */}
       <View className="flex-row gap-3 px-4 pb-6 pt-3 border-t border-border">

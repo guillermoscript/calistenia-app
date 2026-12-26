@@ -7,10 +7,10 @@
  * el screen dueño del hook) — este componente NO toca PocketBase directamente.
  *
  * Shell de Modal nativo mirror de MealLoggerSheet (header + SafeAreaView +
- * KeyboardAvoidingView + ScrollView), NO gorhom (ver CLAUDE.md).
+ * FormScrollView), NO gorhom (ver CLAUDE.md).
  */
 import { useEffect, useState } from 'react'
-import { Modal, View, ScrollView, Pressable, Platform, KeyboardAvoidingView, TextInput } from 'react-native'
+import { Modal, View, Pressable, Platform, TextInput } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useTranslation } from 'react-i18next'
 import { X, Star, ChevronDown, ChevronUp } from 'lucide-react-native'
@@ -18,6 +18,7 @@ import { X, Star, ChevronDown, ChevronUp } from 'lucide-react-native'
 import { Text } from '@/components/ui/text'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import { FORM_FOOTER_OFFSET, FormFooter, FormScrollView } from '@/components/ui/form-scroll-view'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { op } from '@calistenia/core/lib/analytics'
@@ -252,195 +253,195 @@ export default function SleepLoggerSheet({
       onRequestClose={handleClose}
     >
       <SafeAreaView className="flex-1 bg-background">
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="flex-1">
-          {/* ── Header ── */}
-          <View className="flex-row items-center justify-between px-4 py-3 border-b border-border/50">
-            <View className="size-9" />
-            <Text className="font-bebas text-xl tracking-widest text-foreground">
-              {entry ? t('sleep.editEntry') : t('sleep.register')}
-            </Text>
-            <Pressable
-              onPress={handleClose}
-              className="size-9 items-center justify-center rounded-lg active:bg-muted"
-              accessibilityRole="button"
-              accessibilityLabel={t('common.cancel')}
-            >
-              <X size={18} color="#a1a1aa" />
-            </Pressable>
+        {/* ── Header ── */}
+        <View className="flex-row items-center justify-between px-4 py-3 border-b border-border/50">
+          <View className="size-9" />
+          <Text className="font-bebas text-xl tracking-widest text-foreground">
+            {entry ? t('sleep.editEntry') : t('sleep.register')}
+          </Text>
+          <Pressable
+            onPress={handleClose}
+            className="size-9 items-center justify-center rounded-lg active:bg-muted"
+            accessibilityRole="button"
+            accessibilityLabel={t('common.cancel')}
+          >
+            <X size={18} color="#a1a1aa" />
+          </Pressable>
+        </View>
+
+        <FormScrollView
+          bottomOffset={FORM_FOOTER_OFFSET}
+          className="flex-1"
+          contentContainerClassName="px-4 py-4 gap-5"
+          showsVerticalScrollIndicator={false}
+        >
+          {/* ── Duración (preview) ── */}
+          <View className="items-center py-2">
+            <Text className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{t('sleep.duration')}</Text>
+            <Text className="mt-1 font-bebas text-4xl leading-none text-indigo-400">{formatDuration(duration)}</Text>
+            {awakeMinutes > 0 && totalInBed > 0 && (
+              <Text className="mt-1 font-mono text-[10px] text-muted-foreground">
+                {t('sleep.inBed')}: {formatDuration(totalInBed)} · {t('sleep.awakeFor')}: {formatDuration(awakeMinutes)}
+              </Text>
+            )}
           </View>
 
-          <ScrollView
-            className="flex-1"
-            contentContainerClassName="px-4 py-4 gap-5"
-            keyboardShouldPersistTaps="handled"
-            showsVerticalScrollIndicator={false}
-          >
-            {/* ── Duración (preview) ── */}
-            <View className="items-center py-2">
-              <Text className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">{t('sleep.duration')}</Text>
-              <Text className="mt-1 font-bebas text-4xl leading-none text-indigo-400">{formatDuration(duration)}</Text>
-              {awakeMinutes > 0 && totalInBed > 0 && (
-                <Text className="mt-1 font-mono text-[10px] text-muted-foreground">
-                  {t('sleep.inBed')}: {formatDuration(totalInBed)} · {t('sleep.awakeFor')}: {formatDuration(awakeMinutes)}
-                </Text>
-              )}
-            </View>
+          {/* ── Bedtime / wake time ── */}
+          <View className="flex-row gap-3">
+            <TimeField label={t('sleep.bedtime')} hour={bedHour} minute={bedMinute} setHour={setBedHour} setMinute={setBedMinute} presets={BED_PRESETS} />
+            <TimeField label={t('sleep.wakeTime')} hour={wakeHour} minute={wakeMinute} setHour={setWakeHour} setMinute={setWakeMinute} presets={WAKE_PRESETS} />
+          </View>
 
-            {/* ── Bedtime / wake time ── */}
-            <View className="flex-row gap-3">
-              <TimeField label={t('sleep.bedtime')} hour={bedHour} minute={bedMinute} setHour={setBedHour} setMinute={setBedMinute} presets={BED_PRESETS} />
-              <TimeField label={t('sleep.wakeTime')} hour={wakeHour} minute={wakeMinute} setHour={setWakeHour} setMinute={setWakeMinute} presets={WAKE_PRESETS} />
+          {/* ── Awakenings ── */}
+          <View>
+            <Text className="mb-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t('sleep.awakenings')}</Text>
+            <View className="flex-row items-center gap-3">
+              <Stepper
+                value={awakenings}
+                onChange={(v) => { setAwakenings(v); if (v === 0) setAwakeMinutes(0) }}
+                min={0}
+                max={20}
+              />
+              <Text className="font-mono text-[11px] text-muted-foreground">
+                {awakenings === 0 ? t('sleep.none') : t('sleep.times', { count: awakenings })}
+              </Text>
             </View>
+          </View>
 
-            {/* ── Awakenings ── */}
+          {/* ── Awake minutes (solo si hay despertares) ── */}
+          {awakenings > 0 && (
             <View>
-              <Text className="mb-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t('sleep.awakenings')}</Text>
+              <Text className="mb-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t('sleep.awakeTime')}</Text>
               <View className="flex-row items-center gap-3">
                 <Stepper
-                  value={awakenings}
-                  onChange={(v) => { setAwakenings(v); if (v === 0) setAwakeMinutes(0) }}
+                  value={awakeMinutes}
+                  onChange={setAwakeMinutes}
+                  step={15}
                   min={0}
-                  max={20}
+                  max={480}
+                  format={(v) => (v >= 60 ? `${Math.floor(v / 60)}h${v % 60 > 0 ? v % 60 : ''}` : `${v}m`)}
                 />
-                <Text className="font-mono text-[11px] text-muted-foreground">
-                  {awakenings === 0 ? t('sleep.none') : t('sleep.times', { count: awakenings })}
-                </Text>
+                <Text className="flex-1 font-mono text-[10px] text-muted-foreground">{t('sleep.awakeTimeHint')}</Text>
               </View>
             </View>
+          )}
 
-            {/* ── Awake minutes (solo si hay despertares) ── */}
-            {awakenings > 0 && (
+          {/* ── Quality ── */}
+          <View>
+            <Text className="mb-2 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t('sleep.quality')}</Text>
+            <View className="flex-row gap-2">
+              {[1, 2, 3, 4, 5].map((q) => {
+                const active = quality === q
+                const colors = QUALITY_COLORS[q]
+                return (
+                  <Pressable
+                    key={q}
+                    onPress={() => { haptics.selection(); setQuality(q) }}
+                    className={cn(
+                      'flex-1 items-center justify-center gap-0.5 rounded-lg border-2 py-2.5',
+                      active ? colors.border : 'border-border',
+                      active && colors.bg,
+                    )}
+                  >
+                    <View className="flex-row">
+                      {Array.from({ length: q }).map((_, i) => (
+                        <Star key={i} size={11} color={active ? colors.text : 'rgba(255,255,255,0.35)'} fill={active ? colors.text : 'none'} />
+                      ))}
+                    </View>
+                    <Text className="font-mono text-[8px] leading-none" style={{ color: active ? colors.text : 'rgba(255,255,255,0.4)' }}>
+                      {t(QUALITY_LABEL_KEYS[q])}
+                    </Text>
+                  </Pressable>
+                )
+              })}
+            </View>
+          </View>
+
+          {/* ── Expand toggle ── */}
+          <Pressable
+            onPress={() => setExpanded(!expanded)}
+            className="flex-row items-center gap-1.5 self-start"
+          >
+            {expanded ? <ChevronUp size={14} color="#a1a1aa" /> : <ChevronDown size={14} color="#a1a1aa" />}
+            <Text className="font-mono text-[11px] tracking-wide text-muted-foreground">
+              {expanded ? t('sleep.lessDetail') : t('sleep.moreDetail')}
+            </Text>
+          </Pressable>
+
+          {/* ── Expanded fields ── */}
+          {expanded && (
+            <View className="gap-4 border-t border-border/60 pt-3">
+              {/* Caffeine toggle */}
+              <View className="flex-row items-center justify-between gap-3">
+                <View className="flex-1">
+                  <Text className="text-[13px] text-foreground">{t('sleep.caffeineAfter14')}</Text>
+                  <Text className="mt-0.5 font-mono text-[10px] text-muted-foreground">{t('sleep.caffeineExamples')}</Text>
+                </View>
+                <Pressable
+                  onPress={() => { haptics.selection(); setCaffeine(!caffeine) }}
+                  className={cn('h-7 w-12 rounded-full', caffeine ? 'bg-indigo-500' : 'bg-muted')}
+                >
+                  <View className={cn('absolute top-1 size-5 rounded-full bg-white shadow-sm', caffeine ? 'left-6' : 'left-1')} />
+                </Pressable>
+              </View>
+
+              {/* Screen before bed toggle */}
+              <View className="flex-row items-center justify-between gap-3">
+                <View className="flex-1">
+                  <Text className="text-[13px] text-foreground">{t('sleep.screenBeforeBed')}</Text>
+                  <Text className="mt-0.5 font-mono text-[10px] text-muted-foreground">{t('sleep.screenLastHour')}</Text>
+                </View>
+                <Pressable
+                  onPress={() => { haptics.selection(); setScreenBed(!screenBed) }}
+                  className={cn('h-7 w-12 rounded-full', screenBed ? 'bg-indigo-500' : 'bg-muted')}
+                >
+                  <View className={cn('absolute top-1 size-5 rounded-full bg-white shadow-sm', screenBed ? 'left-6' : 'left-1')} />
+                </Pressable>
+              </View>
+
+              {/* Stress level */}
               <View>
-                <Text className="mb-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t('sleep.awakeTime')}</Text>
-                <View className="flex-row items-center gap-3">
-                  <Stepper
-                    value={awakeMinutes}
-                    onChange={setAwakeMinutes}
-                    step={15}
-                    min={0}
-                    max={480}
-                    format={(v) => (v >= 60 ? `${Math.floor(v / 60)}h${v % 60 > 0 ? v % 60 : ''}` : `${v}m`)}
-                  />
-                  <Text className="flex-1 font-mono text-[10px] text-muted-foreground">{t('sleep.awakeTimeHint')}</Text>
+                <Text className="mb-2 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t('sleep.stressLevel')}</Text>
+                <View className="flex-row gap-2">
+                  {[1, 2, 3, 4, 5].map((s) => {
+                    const active = stressLevel === s
+                    const color = s <= 2 ? '#10b981' : s === 3 ? '#fbbf24' : '#ef4444'
+                    return (
+                      <Pressable
+                        key={s}
+                        onPress={() => { haptics.selection(); setStressLevel(stressLevel === s ? 0 : s) }}
+                        className={cn('flex-1 items-center justify-center rounded-lg border py-2', active ? '' : 'border-border')}
+                        style={active ? { borderColor: color, backgroundColor: `${color}1A` } : undefined}
+                      >
+                        <Text className="font-mono text-[10px]" style={{ color: active ? color : 'rgba(255,255,255,0.4)' }}>
+                          {t(STRESS_LABEL_KEYS[s])}
+                        </Text>
+                      </Pressable>
+                    )
+                  })}
                 </View>
               </View>
-            )}
 
-            {/* ── Quality ── */}
-            <View>
-              <Text className="mb-2 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t('sleep.quality')}</Text>
-              <View className="flex-row gap-2">
-                {[1, 2, 3, 4, 5].map((q) => {
-                  const active = quality === q
-                  const colors = QUALITY_COLORS[q]
-                  return (
-                    <Pressable
-                      key={q}
-                      onPress={() => { haptics.selection(); setQuality(q) }}
-                      className={cn(
-                        'flex-1 items-center justify-center gap-0.5 rounded-lg border-2 py-2.5',
-                        active ? colors.border : 'border-border',
-                        active && colors.bg,
-                      )}
-                    >
-                      <View className="flex-row">
-                        {Array.from({ length: q }).map((_, i) => (
-                          <Star key={i} size={11} color={active ? colors.text : 'rgba(255,255,255,0.35)'} fill={active ? colors.text : 'none'} />
-                        ))}
-                      </View>
-                      <Text className="font-mono text-[8px] leading-none" style={{ color: active ? colors.text : 'rgba(255,255,255,0.4)' }}>
-                        {t(QUALITY_LABEL_KEYS[q])}
-                      </Text>
-                    </Pressable>
-                  )
-                })}
+              {/* Note */}
+              <View>
+                <Text className="mb-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t('sleep.noteOptional')}</Text>
+                <Textarea
+                  value={note}
+                  onChangeText={setNote}
+                  placeholder={t('sleep.notePlaceholder')}
+                  className="h-20 text-sm"
+                  maxLength={500}
+                />
               </View>
             </View>
+          )}
 
-            {/* ── Expand toggle ── */}
-            <Pressable
-              onPress={() => setExpanded(!expanded)}
-              className="flex-row items-center gap-1.5 self-start"
-            >
-              {expanded ? <ChevronUp size={14} color="#a1a1aa" /> : <ChevronDown size={14} color="#a1a1aa" />}
-              <Text className="font-mono text-[11px] tracking-wide text-muted-foreground">
-                {expanded ? t('sleep.lessDetail') : t('sleep.moreDetail')}
-              </Text>
-            </Pressable>
+          <View style={{ height: 8 }} />
+        </FormScrollView>
 
-            {/* ── Expanded fields ── */}
-            {expanded && (
-              <View className="gap-4 border-t border-border/60 pt-3">
-                {/* Caffeine toggle */}
-                <View className="flex-row items-center justify-between gap-3">
-                  <View className="flex-1">
-                    <Text className="text-[13px] text-foreground">{t('sleep.caffeineAfter14')}</Text>
-                    <Text className="mt-0.5 font-mono text-[10px] text-muted-foreground">{t('sleep.caffeineExamples')}</Text>
-                  </View>
-                  <Pressable
-                    onPress={() => { haptics.selection(); setCaffeine(!caffeine) }}
-                    className={cn('h-7 w-12 rounded-full', caffeine ? 'bg-indigo-500' : 'bg-muted')}
-                  >
-                    <View className={cn('absolute top-1 size-5 rounded-full bg-white shadow-sm', caffeine ? 'left-6' : 'left-1')} />
-                  </Pressable>
-                </View>
-
-                {/* Screen before bed toggle */}
-                <View className="flex-row items-center justify-between gap-3">
-                  <View className="flex-1">
-                    <Text className="text-[13px] text-foreground">{t('sleep.screenBeforeBed')}</Text>
-                    <Text className="mt-0.5 font-mono text-[10px] text-muted-foreground">{t('sleep.screenLastHour')}</Text>
-                  </View>
-                  <Pressable
-                    onPress={() => { haptics.selection(); setScreenBed(!screenBed) }}
-                    className={cn('h-7 w-12 rounded-full', screenBed ? 'bg-indigo-500' : 'bg-muted')}
-                  >
-                    <View className={cn('absolute top-1 size-5 rounded-full bg-white shadow-sm', screenBed ? 'left-6' : 'left-1')} />
-                  </Pressable>
-                </View>
-
-                {/* Stress level */}
-                <View>
-                  <Text className="mb-2 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t('sleep.stressLevel')}</Text>
-                  <View className="flex-row gap-2">
-                    {[1, 2, 3, 4, 5].map((s) => {
-                      const active = stressLevel === s
-                      const color = s <= 2 ? '#10b981' : s === 3 ? '#fbbf24' : '#ef4444'
-                      return (
-                        <Pressable
-                          key={s}
-                          onPress={() => { haptics.selection(); setStressLevel(stressLevel === s ? 0 : s) }}
-                          className={cn('flex-1 items-center justify-center rounded-lg border py-2', active ? '' : 'border-border')}
-                          style={active ? { borderColor: color, backgroundColor: `${color}1A` } : undefined}
-                        >
-                          <Text className="font-mono text-[10px]" style={{ color: active ? color : 'rgba(255,255,255,0.4)' }}>
-                            {t(STRESS_LABEL_KEYS[s])}
-                          </Text>
-                        </Pressable>
-                      )
-                    })}
-                  </View>
-                </View>
-
-                {/* Note */}
-                <View>
-                  <Text className="mb-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{t('sleep.noteOptional')}</Text>
-                  <Textarea
-                    value={note}
-                    onChangeText={setNote}
-                    placeholder={t('sleep.notePlaceholder')}
-                    className="h-20 text-sm"
-                    maxLength={500}
-                  />
-                </View>
-              </View>
-            )}
-
-            <View style={{ height: 8 }} />
-          </ScrollView>
-
-          {/* ── Actions ── */}
-          <View className="flex-row gap-3 border-t border-border/50 px-4 py-3">
+        {/* ── Actions ── */}
+        <FormFooter>
+          <View className="flex-row gap-3 border-t border-border/50 bg-background px-4 py-3">
             <Button variant="outline" className="h-11 flex-1" onPress={handleClose} disabled={saving}>
               <Text className="font-mono text-xs tracking-wide">{t('common.cancel').toUpperCase()}</Text>
             </Button>
@@ -454,7 +455,7 @@ export default function SleepLoggerSheet({
               </Text>
             </Button>
           </View>
-        </KeyboardAvoidingView>
+        </FormFooter>
       </SafeAreaView>
     </Modal>
   )

@@ -190,6 +190,7 @@ export default function LibraryScreen() {
         keyExtractor={ex => ex.id}
         contentContainerClassName="px-4 pb-8 gap-2"
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         ListEmptyComponent={
           <View className="py-6">
             <EmptyState

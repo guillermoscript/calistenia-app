@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, View, type TextInput } from 'react-native'
+import { Linking, Pressable, View, type TextInput } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
@@ -27,6 +27,7 @@ import { haptics } from '@/lib/haptics'
 import { COLORS } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { Input } from '@/components/ui/input'
 import { Text } from '@/components/ui/text'
 import { Kicker } from '@/components/ui/kicker'
@@ -209,195 +210,193 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView className="bg-background flex-1">
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="flex-1">
-        <ScrollView contentContainerClassName="flex-grow px-6 pb-5 pt-4" keyboardShouldPersistTaps="handled">
-          <Animated.View entering={FadeInDown.duration(450)} className="flex-1">
-            <View className="h-11 flex-row items-center gap-2">
-              <Image
-                source={require('../../assets/images/splash-icon.png')}
-                style={{ width: 52, height: 52, marginLeft: -10 }}
-                contentFit="contain"
-              />
-              <Text className="font-bebas text-[22px] tracking-[3px] text-foreground">CALISTENIA</Text>
+      <FormScrollView bottomOffset={108} className="flex-1" contentContainerClassName="flex-grow px-6 pb-5 pt-4">
+        <Animated.View entering={FadeInDown.duration(450)} className="flex-1">
+          <View className="h-11 flex-row items-center gap-2">
+            <Image
+              source={require('../../assets/images/splash-icon.png')}
+              style={{ width: 52, height: 52, marginLeft: -10 }}
+              contentFit="contain"
+            />
+            <Text className="font-bebas text-[22px] tracking-[3px] text-foreground">CALISTENIA</Text>
+          </View>
+
+          <View className="mb-6 mt-7">
+            <Text className="font-bebas text-[54px] leading-[56px] tracking-wide text-foreground">{title}</Text>
+            <Text className="mt-2.5 text-sm leading-5 text-muted-foreground">{lead}</Text>
+          </View>
+
+          {error ? (
+            <View accessibilityRole="alert" className="mb-4 rounded-md border border-red-500/25 bg-red-500/10 px-3.5 py-2.5">
+              <Text className="text-sm text-red-400">{error}</Text>
             </View>
+          ) : null}
 
-            <View className="mb-6 mt-7">
-              <Text className="font-bebas text-[54px] leading-[56px] tracking-wide text-foreground">{title}</Text>
-              <Text className="mt-2.5 text-sm leading-5 text-muted-foreground">{lead}</Text>
+          {mode !== 'reset' ? (
+            <>
+              <Pressable
+                onPress={handleGoogleLogin}
+                disabled={busy}
+                className="h-[52px] w-full flex-row items-center justify-center gap-3 rounded-[14px] border border-border active:bg-lime/10 disabled:opacity-50"
+              >
+                <GoogleIcon size={18} />
+                <Text className="font-sans-medium text-[15px] text-foreground">
+                  {googleLoading ? t('auth.connecting') : t('auth.continueWithGoogle')}
+                </Text>
+              </Pressable>
+
+              <View className="my-5 flex-row items-center gap-3">
+                <View className="bg-border h-px flex-1" />
+                <Kicker>{t('auth.orEmail')}</Kicker>
+                <View className="bg-border h-px flex-1" />
+              </View>
+            </>
+          ) : null}
+
+          {mode === 'reset' && resetState === 'sent' ? (
+            <View accessibilityRole="alert" className="items-center gap-3 rounded-md border border-lime/30 bg-lime/5 px-4 py-5">
+              <View className="size-9 items-center justify-center rounded-full bg-lime">
+                <Check size={20} color="black" />
+              </View>
+              <Text className="text-center text-sm text-foreground">{t('auth.resetSent')}</Text>
             </View>
-
-            {error ? (
-              <View accessibilityRole="alert" className="mb-4 rounded-md border border-red-500/25 bg-red-500/10 px-3.5 py-2.5">
-                <Text className="text-sm text-red-400">{error}</Text>
-              </View>
-            ) : null}
-
-            {mode !== 'reset' ? (
-              <>
-                <Pressable
-                  onPress={handleGoogleLogin}
-                  disabled={busy}
-                  className="h-[52px] w-full flex-row items-center justify-center gap-3 rounded-[14px] border border-border active:bg-lime/10 disabled:opacity-50"
-                >
-                  <GoogleIcon size={18} />
-                  <Text className="font-sans-medium text-[15px] text-foreground">
-                    {googleLoading ? t('auth.connecting') : t('auth.continueWithGoogle')}
-                  </Text>
-                </Pressable>
-
-                <View className="my-5 flex-row items-center gap-3">
-                  <View className="bg-border h-px flex-1" />
-                  <Kicker>{t('auth.orEmail')}</Kicker>
-                  <View className="bg-border h-px flex-1" />
-                </View>
-              </>
-            ) : null}
-
-            {mode === 'reset' && resetState === 'sent' ? (
-              <View accessibilityRole="alert" className="items-center gap-3 rounded-md border border-lime/30 bg-lime/5 px-4 py-5">
-                <View className="size-9 items-center justify-center rounded-full bg-lime">
-                  <Check size={20} color="black" />
-                </View>
-                <Text className="text-center text-sm text-foreground">{t('auth.resetSent')}</Text>
-              </View>
-            ) : (
-              <View className="gap-4">
-                {mode === 'signup' ? (
-                  <Field label={t('auth.name')} error={shown('displayName')}>
-                    <Input
-                      ref={refs.displayName}
-                      accessibilityLabel={t('auth.name')}
-                      autoCapitalize="words"
-                      autoComplete="name"
-                      placeholder={t('auth.namePlaceholder')}
-                      value={displayName}
-                      onChangeText={setDisplayName}
-                      onBlur={() => touch('displayName')}
-                      returnKeyType="next"
-                      onSubmitEditing={() => refs.email.current?.focus()}
-                      className={inputCls('displayName')}
-                    />
-                  </Field>
-                ) : null}
-
-                <Field label={t('auth.email')} error={shown('email')}>
+          ) : (
+            <View className="gap-4">
+              {mode === 'signup' ? (
+                <Field label={t('auth.name')} error={shown('displayName')}>
                   <Input
-                    ref={refs.email}
-                    accessibilityLabel={t('auth.email')}
-                    autoCapitalize="none"
-                    autoComplete="email"
-                    autoCorrect={false}
-                    keyboardType="email-address"
-                    placeholder={t('auth.emailPlaceholder')}
-                    value={email}
-                    onChangeText={setEmail}
-                    onBlur={() => touch('email')}
-                    returnKeyType={mode === 'reset' ? 'send' : 'next'}
-                    onSubmitEditing={() => (mode === 'reset' ? handleReset() : refs.password.current?.focus())}
-                    className={inputCls('email')}
+                    ref={refs.displayName}
+                    accessibilityLabel={t('auth.name')}
+                    autoCapitalize="words"
+                    autoComplete="name"
+                    placeholder={t('auth.namePlaceholder')}
+                    value={displayName}
+                    onChangeText={setDisplayName}
+                    onBlur={() => touch('displayName')}
+                    returnKeyType="next"
+                    onSubmitEditing={() => refs.email.current?.focus()}
+                    className={inputCls('displayName')}
                   />
                 </Field>
+              ) : null}
 
-                {mode !== 'reset' ? (
-                  <Field
-                    label={t('auth.password')}
-                    error={shown('password')}
-                    trailing={mode === 'login' ? (
-                      <Pressable onPress={() => switchMode('reset')} hitSlop={8} className="active:opacity-60">
-                        <Text className="text-xs text-muted-foreground">{t('auth.forgotPassword')}</Text>
-                      </Pressable>
-                    ) : undefined}
-                  >
-                    <View className="justify-center">
-                      <Input
-                        ref={refs.password}
-                        accessibilityLabel={t('auth.password')}
-                        secureTextEntry={!showPassword}
-                        autoCapitalize="none"
-                        autoCorrect={false}
-                        autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                        placeholder={mode === 'signup' ? t('auth.passwordPlaceholderSignup') : '••••••••'}
-                        value={password}
-                        onChangeText={setPassword}
-                        onBlur={() => touch('password')}
-                        returnKeyType="go"
-                        onSubmitEditing={handleEmailSubmit}
-                        className={cn(inputCls('password'), 'pr-12')}
-                      />
-                      <Pressable
-                        onPress={() => setShowPassword((v) => !v)}
-                        accessibilityRole="button"
-                        accessibilityLabel={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
-                        className="absolute right-0 h-12 w-12 items-center justify-center"
-                      >
-                        {showPassword
-                          ? <EyeOff size={18} color={COLORS.mutedIcon} />
-                          : <Eye size={18} color={COLORS.mutedIcon} />}
-                      </Pressable>
-                    </View>
-                    {mode === 'signup' && password.length > 0 ? (
-                      <StrengthMeter level={strength} label={strength ? strengthLabel : ''} />
-                    ) : null}
-                  </Field>
-                ) : null}
+              <Field label={t('auth.email')} error={shown('email')}>
+                <Input
+                  ref={refs.email}
+                  accessibilityLabel={t('auth.email')}
+                  autoCapitalize="none"
+                  autoComplete="email"
+                  autoCorrect={false}
+                  keyboardType="email-address"
+                  placeholder={t('auth.emailPlaceholder')}
+                  value={email}
+                  onChangeText={setEmail}
+                  onBlur={() => touch('email')}
+                  returnKeyType={mode === 'reset' ? 'send' : 'next'}
+                  onSubmitEditing={() => (mode === 'reset' ? handleReset() : refs.password.current?.focus())}
+                  className={inputCls('email')}
+                />
+              </Field>
 
-                {mode === 'reset' && resetState === 'error' ? (
-                  <Text accessibilityRole="alert" className="text-xs text-destructive">{t('auth.resetError')}</Text>
-                ) : null}
-
-                <Button
-                  className="mt-3 h-14 rounded-[14px] bg-lime active:bg-lime/90"
-                  onPress={mode === 'reset' ? handleReset : handleEmailSubmit}
-                  disabled={busy}
+              {mode !== 'reset' ? (
+                <Field
+                  label={t('auth.password')}
+                  error={shown('password')}
+                  trailing={mode === 'login' ? (
+                    <Pressable onPress={() => switchMode('reset')} hitSlop={8} className="active:opacity-60">
+                      <Text className="text-xs text-muted-foreground">{t('auth.forgotPassword')}</Text>
+                    </Pressable>
+                  ) : undefined}
                 >
-                  <Text className="font-bebas text-[22px] uppercase tracking-wider text-lime-foreground">
-                    {busy ? t('common.loading') : submitLabel}
-                  </Text>
-                </Button>
-              </View>
-            )}
+                  <View className="justify-center">
+                    <Input
+                      ref={refs.password}
+                      accessibilityLabel={t('auth.password')}
+                      secureTextEntry={!showPassword}
+                      autoCapitalize="none"
+                      autoCorrect={false}
+                      autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                      placeholder={mode === 'signup' ? t('auth.passwordPlaceholderSignup') : '••••••••'}
+                      value={password}
+                      onChangeText={setPassword}
+                      onBlur={() => touch('password')}
+                      returnKeyType="go"
+                      onSubmitEditing={handleEmailSubmit}
+                      className={cn(inputCls('password'), 'pr-12')}
+                    />
+                    <Pressable
+                      onPress={() => setShowPassword((v) => !v)}
+                      accessibilityRole="button"
+                      accessibilityLabel={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
+                      className="absolute right-0 h-12 w-12 items-center justify-center"
+                    >
+                      {showPassword
+                        ? <EyeOff size={18} color={COLORS.mutedIcon} />
+                        : <Eye size={18} color={COLORS.mutedIcon} />}
+                    </Pressable>
+                  </View>
+                  {mode === 'signup' && password.length > 0 ? (
+                    <StrengthMeter level={strength} label={strength ? strengthLabel : ''} />
+                  ) : null}
+                </Field>
+              ) : null}
 
-            <View className="mt-auto pt-4">
+              {mode === 'reset' && resetState === 'error' ? (
+                <Text accessibilityRole="alert" className="text-xs text-destructive">{t('auth.resetError')}</Text>
+              ) : null}
+
+              <Button
+                className="mt-3 h-14 rounded-[14px] bg-lime active:bg-lime/90"
+                onPress={mode === 'reset' ? handleReset : handleEmailSubmit}
+                disabled={busy}
+              >
+                <Text className="font-bebas text-[22px] uppercase tracking-wider text-lime-foreground">
+                  {busy ? t('common.loading') : submitLabel}
+                </Text>
+              </Button>
+            </View>
+          )}
+
+          <View className="mt-auto pt-4">
+          {mode === 'signup' ? (
+            <Text className="mb-3.5 text-center text-[11px] leading-4 text-muted-foreground">
+              {t('auth.consentPrefix')}{' '}
+              <Text className="text-[11px] text-foreground/80 underline" onPress={() => openLegal('terms')}>
+                {t('auth.terms')}
+              </Text>{' '}
+              {t('common.and')}{' '}
+              <Text className="text-[11px] text-foreground/80 underline" onPress={() => openLegal('privacy')}>
+                {t('auth.privacy')}
+              </Text>.
+            </Text>
+          ) : null}
+
+          <View className="flex-row flex-wrap justify-center gap-1">
+            {mode === 'login' ? (
+              <>
+                <Text className="text-sm text-muted-foreground">{t('auth.noAccount')}</Text>
+                <Text className="text-sm font-sans-medium text-lime" onPress={() => switchMode('signup')}>
+                  {t('auth.register')}
+                </Text>
+              </>
+            ) : null}
             {mode === 'signup' ? (
-              <Text className="mb-3.5 text-center text-[11px] leading-4 text-muted-foreground">
-                {t('auth.consentPrefix')}{' '}
-                <Text className="text-[11px] text-foreground/80 underline" onPress={() => openLegal('terms')}>
-                  {t('auth.terms')}
-                </Text>{' '}
-                {t('common.and')}{' '}
-                <Text className="text-[11px] text-foreground/80 underline" onPress={() => openLegal('privacy')}>
-                  {t('auth.privacy')}
-                </Text>.
+              <>
+                <Text className="text-sm text-muted-foreground">{t('auth.hasAccount')}</Text>
+                <Text className="text-sm font-sans-medium text-lime" onPress={() => switchMode('login')}>
+                  {t('auth.loginLink')}
+                </Text>
+              </>
+            ) : null}
+            {mode === 'reset' ? (
+              <Text className="text-sm font-sans-medium text-lime" onPress={() => switchMode('login')}>
+                {t('auth.backToLogin')}
               </Text>
             ) : null}
-
-            <View className="flex-row flex-wrap justify-center gap-1">
-              {mode === 'login' ? (
-                <>
-                  <Text className="text-sm text-muted-foreground">{t('auth.noAccount')}</Text>
-                  <Text className="text-sm font-sans-medium text-lime" onPress={() => switchMode('signup')}>
-                    {t('auth.register')}
-                  </Text>
-                </>
-              ) : null}
-              {mode === 'signup' ? (
-                <>
-                  <Text className="text-sm text-muted-foreground">{t('auth.hasAccount')}</Text>
-                  <Text className="text-sm font-sans-medium text-lime" onPress={() => switchMode('login')}>
-                    {t('auth.loginLink')}
-                  </Text>
-                </>
-              ) : null}
-              {mode === 'reset' ? (
-                <Text className="text-sm font-sans-medium text-lime" onPress={() => switchMode('login')}>
-                  {t('auth.backToLogin')}
-                </Text>
-              ) : null}
-            </View>
-            </View>
-          </Animated.View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+          </View>
+          </View>
+        </Animated.View>
+      </FormScrollView>
     </SafeAreaView>
   )
 }

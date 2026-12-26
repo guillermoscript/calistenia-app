@@ -7,8 +7,8 @@
  *    ENCIMA de la barra de navegación → el compositor nunca colisiona con los
  *    botones de Android (sin cálculos de insets, que en MIUI edge-to-edge
  *    llegan a 0).
- *  - KeyboardProvider + KeyboardAvoidingView (react-native-keyboard-controller)
- *    dentro del Modal mantienen el input SIEMPRE sobre el teclado y la lista
+ *  - KeyboardAvoidingView (react-native-keyboard-controller, SIN provider propio)
+ *    dentro del Modal mantiene el input SIEMPRE sobre el teclado y la lista
  *    scrollable encima — el flujo de comentarios real de Instagram.
  */
 import { memo, useState, useEffect, useCallback, useRef, forwardRef, useImperativeHandle } from 'react'
@@ -26,7 +26,7 @@ import {
 import { useColorScheme } from 'nativewind'
 import { Image } from 'expo-image'
 import { useTranslation } from 'react-i18next'
-import { KeyboardProvider, KeyboardAvoidingView } from 'react-native-keyboard-controller'
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller'
 import { Text } from '@/components/ui/text'
 import { Loader } from '@/components/ui/loader'
 import { cn } from '@/lib/utils'
@@ -246,247 +246,243 @@ export const CommentsSheet = forwardRef<CommentsSheetMethods, CommentsSheetProps
         // navegación de Android, así el compositor nunca colisiona con ella.
         onRequestClose={close}
       >
-        {/* KeyboardProvider DENTRO del Modal: el Modal es otra ventana nativa,
-            necesita su propio provider para que KeyboardAvoidingView funcione. */}
-        <KeyboardProvider>
-          <View style={{ flex: 1 }} pointerEvents="box-none">
-            {/* Backdrop */}
-            <Pressable
-              onPress={close}
-              style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.55)' }]}
-            />
+        <View style={{ flex: 1 }} pointerEvents="box-none">
+          {/* Backdrop */}
+          <Pressable
+            onPress={close}
+            style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.55)' }]}
+          />
 
-            {/* Hoja anclada abajo; KeyboardAvoidingView la sube con el teclado */}
-            <KeyboardAvoidingView
-              behavior="padding"
-              style={{ flex: 1, justifyContent: 'flex-end' }}
-              pointerEvents="box-none"
+          {/* Hoja anclada abajo; KeyboardAvoidingView la sube con el teclado */}
+          <KeyboardAvoidingView
+            behavior="padding"
+            style={{ flex: 1, justifyContent: 'flex-end' }}
+            pointerEvents="box-none"
+          >
+            <View
+              style={{
+                height: '92%',
+                backgroundColor: sheetBg,
+                borderTopLeftRadius: 22,
+                borderTopRightRadius: 22,
+                overflow: 'hidden',
+              }}
             >
-              <View
-                style={{
-                  height: '92%',
-                  backgroundColor: sheetBg,
-                  borderTopLeftRadius: 22,
-                  borderTopRightRadius: 22,
-                  overflow: 'hidden',
-                }}
-              >
-                {/* Indicador de arrastre */}
-                <View className="items-center pt-2.5 pb-1">
-                  <View
-                    style={{
-                      width: 36,
-                      height: 4,
-                      borderRadius: 2,
-                      backgroundColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)',
-                    }}
-                  />
-                </View>
-
-                {/* ── Cabecera ───────────────────────────────────────────── */}
-                <View className="flex-row items-center justify-between px-5 pt-1 pb-3">
-                  <View className="flex-row items-center gap-2">
-                    <Text className="font-bebas text-lg tracking-wide text-foreground">
-                      Comentarios
-                    </Text>
-                    {totalComments > 0 && (
-                      <View className="rounded-full bg-muted/60 px-1.5 py-0.5">
-                        <Text className="font-mono text-[10px] text-muted-foreground">
-                          {String(totalComments)}
-                        </Text>
-                      </View>
-                    )}
-                  </View>
-                  <Pressable
-                    onPress={close}
-                    className="size-7 items-center justify-center rounded-full bg-muted/50 active:opacity-60"
-                    hitSlop={8}
-                  >
-                    <Text className="font-mono text-xs text-muted-foreground">✕</Text>
-                  </Pressable>
-                </View>
-
-                {/* ── Barra de reacciones del post ───────────────────────── */}
-                <View className="px-5 pb-3">
-                  <View className="flex-row items-center gap-1.5 flex-wrap">
-                    {REACTION_EMOJIS.map((emoji) => {
-                      const data = reactions[emoji]
-                      const active = data?.hasReacted || false
-                      const count = data?.count || 0
-                      const styles = EMOJI_STYLES[emoji]
-                      return (
-                        <Pressable
-                          key={emoji}
-                          onPress={() => onReact(emoji)}
-                          className={cn(
-                            'flex-row items-center gap-1 rounded-full px-2.5 py-1.5 border active:opacity-65',
-                            active && styles
-                              ? cn(styles, 'border-transparent')
-                              : 'border-border/50 bg-muted/20',
-                          )}
-                          hitSlop={4}
-                        >
-                          <Text className="text-[15px] leading-none">{emoji}</Text>
-                          {count > 0 && (
-                            <Text className="font-mono text-[11px] text-muted-foreground">
-                              {String(count)}
-                            </Text>
-                          )}
-                        </Pressable>
-                      )
-                    })}
-                    {totalReactions > 0 && (
-                      <View className="ml-auto flex-row items-center gap-1">
-                        <Text className="font-mono text-[10px] text-muted-foreground/50">
-                          {String(totalReactions)}
-                        </Text>
-                        <Text className="font-mono text-[10px] text-muted-foreground/30">total</Text>
-                      </View>
-                    )}
-                  </View>
-                </View>
-
-                <View className="mx-5 h-px bg-border/40 rounded-full mb-1" />
-
-                {/* ── Lista de comentarios ───────────────────────────────── */}
-                {loading ? (
-                  <View className="flex-1 items-center justify-center py-12 gap-2">
-                    <Loader size="sm" />
-                    <Text className="font-mono text-xs text-muted-foreground/60">Cargando…</Text>
-                  </View>
-                ) : (
-                  <FlatList
-                    ref={listRef}
-                    data={comments}
-                    keyExtractor={(c) => c.id}
-                    style={{ flex: 1 }}
-                    showsVerticalScrollIndicator={false}
-                    keyboardShouldPersistTaps="handled"
-                    keyboardDismissMode="interactive"
-                    onScrollToIndexFailed={(info) => {
-                      listRef.current?.scrollToOffset({
-                        offset: info.averageItemLength * info.index,
-                        animated: true,
-                      })
-                    }}
-                    contentContainerStyle={{
-                      paddingHorizontal: 20,
-                      paddingTop: 12,
-                      paddingBottom: 12,
-                      gap: 18,
-                      flexGrow: 1,
-                    }}
-                    ListEmptyComponent={
-                      <View className="flex-1 items-center justify-center py-14 gap-3">
-                        <Text className="font-mono text-4xl opacity-40">💬</Text>
-                        <Text className="font-sans text-sm text-muted-foreground/60">
-                          {t('social.commentsEmpty')}
-                        </Text>
-                      </View>
-                    }
-                    renderItem={renderComment}
-                    extraData={renderComment}
-                  />
-                )}
-
-                {/* ── Compositor ─────────────────────────────────────────── */}
+              {/* Indicador de arrastre */}
+              <View className="items-center pt-2.5 pb-1">
                 <View
-                  className="border-t border-border/40 px-4 pt-3"
                   style={{
-                    backgroundColor: sheetBg,
-                    // Espacio extra abajo para que el botón de enviar no colisione
-                    // con la barra de navegación de Android (insets = 0 en MIUI).
-                    paddingBottom: Platform.OS === 'android' ? 28 : 14,
+                    width: 36,
+                    height: 4,
+                    borderRadius: 2,
+                    backgroundColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)',
                   }}
-                >
-                  {/* Indicador de respuesta */}
-                  {replyTo && (
-                    <View className="flex-row items-center gap-2 mb-2.5 bg-muted/30 rounded-lg px-3 py-2">
-                      <View className="w-0.5 h-4 bg-lime rounded-full" />
-                      <Text
-                        className="font-sans text-xs text-muted-foreground flex-1"
-                        numberOfLines={1}
-                      >
-                        Respondiendo a{' '}
-                        <Text className="font-sans-medium text-foreground/80">{replyTo.name}</Text>
+                />
+              </View>
+
+              {/* ── Cabecera ───────────────────────────────────────────── */}
+              <View className="flex-row items-center justify-between px-5 pt-1 pb-3">
+                <View className="flex-row items-center gap-2">
+                  <Text className="font-bebas text-lg tracking-wide text-foreground">
+                    Comentarios
+                  </Text>
+                  {totalComments > 0 && (
+                    <View className="rounded-full bg-muted/60 px-1.5 py-0.5">
+                      <Text className="font-mono text-[10px] text-muted-foreground">
+                        {String(totalComments)}
                       </Text>
-                      <Pressable onPress={() => setReplyTo(null)} hitSlop={8}>
-                        <Text className="font-mono text-xs text-muted-foreground/50">✕</Text>
-                      </Pressable>
                     </View>
                   )}
+                </View>
+                <Pressable
+                  onPress={close}
+                  className="size-7 items-center justify-center rounded-full bg-muted/50 active:opacity-60"
+                  hitSlop={8}
+                >
+                  <Text className="font-mono text-xs text-muted-foreground">✕</Text>
+                </Pressable>
+              </View>
 
-                  <View className="flex-row items-end gap-2">
-                    {/* Input */}
-                    <View className="flex-1 relative">
-                      <TextInput
-                        value={text}
-                        onChangeText={(val) => setText(val.slice(0, 500))}
-                        placeholder="Escribe un comentario…"
-                        placeholderTextColor={inputPlaceholder}
-                        maxLength={500}
-                        editable={!sending}
-                        multiline={false}
-                        returnKeyType="send"
-                        onSubmitEditing={handleSend}
-                        style={{
-                          backgroundColor: inputBg,
-                          borderRadius: 20,
-                          paddingHorizontal: 16,
-                          paddingVertical: 0,
-                          height: 42,
-                          fontSize: 14,
-                          lineHeight: 20,
-                          color: inputColor,
-                          borderWidth: 1,
-                          borderColor: inputBorder,
-                          fontFamily: FONT_REGULAR,
-                        }}
-                      />
-                      {/* Contador de caracteres restantes (cerca del límite) */}
-                      {text.length > 400 && (
-                        <View
-                          className="absolute right-3 top-2.5 rounded-full bg-muted/60 px-1"
-                          pointerEvents="none"
-                        >
-                          <Text className="font-mono text-[9px] text-muted-foreground/70">
-                            {String(500 - text.length)}
+              {/* ── Barra de reacciones del post ───────────────────────── */}
+              <View className="px-5 pb-3">
+                <View className="flex-row items-center gap-1.5 flex-wrap">
+                  {REACTION_EMOJIS.map((emoji) => {
+                    const data = reactions[emoji]
+                    const active = data?.hasReacted || false
+                    const count = data?.count || 0
+                    const styles = EMOJI_STYLES[emoji]
+                    return (
+                      <Pressable
+                        key={emoji}
+                        onPress={() => onReact(emoji)}
+                        className={cn(
+                          'flex-row items-center gap-1 rounded-full px-2.5 py-1.5 border active:opacity-65',
+                          active && styles
+                            ? cn(styles, 'border-transparent')
+                            : 'border-border/50 bg-muted/20',
+                        )}
+                        hitSlop={4}
+                      >
+                        <Text className="text-[15px] leading-none">{emoji}</Text>
+                        {count > 0 && (
+                          <Text className="font-mono text-[11px] text-muted-foreground">
+                            {String(count)}
                           </Text>
-                        </View>
-                      )}
+                        )}
+                      </Pressable>
+                    )
+                  })}
+                  {totalReactions > 0 && (
+                    <View className="ml-auto flex-row items-center gap-1">
+                      <Text className="font-mono text-[10px] text-muted-foreground/50">
+                        {String(totalReactions)}
+                      </Text>
+                      <Text className="font-mono text-[10px] text-muted-foreground/30">total</Text>
                     </View>
-
-                    {/* Botón de enviar */}
-                    <Pressable
-                      onPress={handleSend}
-                      disabled={!text.trim() || sending}
-                      className={cn(
-                        // active: estático para evitar el upgrade View→Pressable de
-                        // css-interop (su warning de dev crashea en NavigationContext).
-                        'size-[42px] items-center justify-center rounded-full active:opacity-65',
-                        text.trim() && !sending ? 'bg-lime' : 'bg-muted/40',
-                      )}
-                    >
-                      {sending ? (
-                        <ActivityIndicator size="small" color={isDark ? '#18181b' : '#3f3f46'} />
-                      ) : (
-                        <Text
-                          className={cn(
-                            'text-base leading-none',
-                            text.trim() ? 'text-black' : 'text-muted-foreground/30',
-                          )}
-                          style={{ fontFamily: FONT_MEDIUM }}
-                        >
-                          ↑
-                        </Text>
-                      )}
-                    </Pressable>
-                  </View>
+                  )}
                 </View>
               </View>
-            </KeyboardAvoidingView>
-          </View>
-        </KeyboardProvider>
+
+              <View className="mx-5 h-px bg-border/40 rounded-full mb-1" />
+
+              {/* ── Lista de comentarios ───────────────────────────────── */}
+              {loading ? (
+                <View className="flex-1 items-center justify-center py-12 gap-2">
+                  <Loader size="sm" />
+                  <Text className="font-mono text-xs text-muted-foreground/60">Cargando…</Text>
+                </View>
+              ) : (
+                <FlatList
+                  ref={listRef}
+                  data={comments}
+                  keyExtractor={(c) => c.id}
+                  style={{ flex: 1 }}
+                  showsVerticalScrollIndicator={false}
+                  keyboardShouldPersistTaps="handled"
+                  keyboardDismissMode="interactive"
+                  onScrollToIndexFailed={(info) => {
+                    listRef.current?.scrollToOffset({
+                      offset: info.averageItemLength * info.index,
+                      animated: true,
+                    })
+                  }}
+                  contentContainerStyle={{
+                    paddingHorizontal: 20,
+                    paddingTop: 12,
+                    paddingBottom: 12,
+                    gap: 18,
+                    flexGrow: 1,
+                  }}
+                  ListEmptyComponent={
+                    <View className="flex-1 items-center justify-center py-14 gap-3">
+                      <Text className="font-mono text-4xl opacity-40">💬</Text>
+                      <Text className="font-sans text-sm text-muted-foreground/60">
+                        {t('social.commentsEmpty')}
+                      </Text>
+                    </View>
+                  }
+                  renderItem={renderComment}
+                  extraData={renderComment}
+                />
+              )}
+
+              {/* ── Compositor ─────────────────────────────────────────── */}
+              <View
+                className="border-t border-border/40 px-4 pt-3"
+                style={{
+                  backgroundColor: sheetBg,
+                  // Espacio extra abajo para que el botón de enviar no colisione
+                  // con la barra de navegación de Android (insets = 0 en MIUI).
+                  paddingBottom: Platform.OS === 'android' ? 28 : 14,
+                }}
+              >
+                {/* Indicador de respuesta */}
+                {replyTo && (
+                  <View className="flex-row items-center gap-2 mb-2.5 bg-muted/30 rounded-lg px-3 py-2">
+                    <View className="w-0.5 h-4 bg-lime rounded-full" />
+                    <Text
+                      className="font-sans text-xs text-muted-foreground flex-1"
+                      numberOfLines={1}
+                    >
+                      Respondiendo a{' '}
+                      <Text className="font-sans-medium text-foreground/80">{replyTo.name}</Text>
+                    </Text>
+                    <Pressable onPress={() => setReplyTo(null)} hitSlop={8}>
+                      <Text className="font-mono text-xs text-muted-foreground/50">✕</Text>
+                    </Pressable>
+                  </View>
+                )}
+
+                <View className="flex-row items-end gap-2">
+                  {/* Input */}
+                  <View className="flex-1 relative">
+                    <TextInput
+                      value={text}
+                      onChangeText={(val) => setText(val.slice(0, 500))}
+                      placeholder="Escribe un comentario…"
+                      placeholderTextColor={inputPlaceholder}
+                      maxLength={500}
+                      editable={!sending}
+                      multiline={false}
+                      returnKeyType="send"
+                      onSubmitEditing={handleSend}
+                      style={{
+                        backgroundColor: inputBg,
+                        borderRadius: 20,
+                        paddingHorizontal: 16,
+                        paddingVertical: 0,
+                        height: 42,
+                        fontSize: 14,
+                        lineHeight: 20,
+                        color: inputColor,
+                        borderWidth: 1,
+                        borderColor: inputBorder,
+                        fontFamily: FONT_REGULAR,
+                      }}
+                    />
+                    {/* Contador de caracteres restantes (cerca del límite) */}
+                    {text.length > 400 && (
+                      <View
+                        className="absolute right-3 top-2.5 rounded-full bg-muted/60 px-1"
+                        pointerEvents="none"
+                      >
+                        <Text className="font-mono text-[9px] text-muted-foreground/70">
+                          {String(500 - text.length)}
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+
+                  {/* Botón de enviar */}
+                  <Pressable
+                    onPress={handleSend}
+                    disabled={!text.trim() || sending}
+                    className={cn(
+                      // active: estático para evitar el upgrade View→Pressable de
+                      // css-interop (su warning de dev crashea en NavigationContext).
+                      'size-[42px] items-center justify-center rounded-full active:opacity-65',
+                      text.trim() && !sending ? 'bg-lime' : 'bg-muted/40',
+                    )}
+                  >
+                    {sending ? (
+                      <ActivityIndicator size="small" color={isDark ? '#18181b' : '#3f3f46'} />
+                    ) : (
+                      <Text
+                        className={cn(
+                          'text-base leading-none',
+                          text.trim() ? 'text-black' : 'text-muted-foreground/30',
+                        )}
+                        style={{ fontFamily: FONT_MEDIUM }}
+                      >
+                        ↑
+                      </Text>
+                    )}
+                  </Pressable>
+                </View>
+              </View>
+            </View>
+          </KeyboardAvoidingView>
+        </View>
 
         {/* Denuncia de comentario ajeno (#220): motivo → content_reports.
             Va DENTRO del Modal para que su ventana quede por encima. */}

@@ -7,7 +7,7 @@
  * del inicio (`TodayBlock`), y después desde «Tu resumen del programa».
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { View, ScrollView, Pressable } from 'react-native'
+import { View, Pressable } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
@@ -16,6 +16,7 @@ import { ChevronLeft } from 'lucide-react-native'
 import { Text } from '@/components/ui/text'
 import { Kicker } from '@/components/ui/kicker'
 import { Button } from '@/components/ui/button'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { useAuthUser } from '@/lib/use-auth-user'
@@ -116,7 +117,7 @@ export default function ProgramRecapScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top']}>
-      <ScrollView contentContainerClassName="px-4 pb-32" showsVerticalScrollIndicator={false}>
+      <FormScrollView contentContainerClassName="px-4 pb-32" showsVerticalScrollIndicator={false}>
         <View className="pb-2 pt-2">
           <Pressable
             onPress={() => { haptics.selection(); router.back() }}
@@ -289,7 +290,7 @@ export default function ProgramRecapScreen() {
             </View>
           </View>
         )}
-      </ScrollView>
+      </FormScrollView>
     </SafeAreaView>
   )
 }
