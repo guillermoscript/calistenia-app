@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { Card, CardContent } from '../ui/card'
-import { Button } from '../ui/button'
 import { cn } from '../../lib/utils'
 import { DISCOVERY_SOURCES, type DiscoverySourceId } from '@calistenia/core/lib/discovery-source'
 import { DISCOVERY_SOURCE_ICONS } from '@/lib/discovery-icons'
+import { KICKER } from './Choice'
+import { StepFooter } from './StepFooter'
 
 interface Props {
   firstName: string
@@ -18,56 +18,60 @@ interface Props {
 export function StepWelcome({
   firstName, needsProfile, discoverySource, onDiscoverySourceChange, onStart, onSkipAll,
 }: Props) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const currentLang = i18n.language.startsWith('en') ? 'en' : 'es'
+
+  // Con perfil ya hecho el flujo salta directo a elegir programa: no se
+  // prometen preguntas que no van a ocurrir.
+  const steps = [
+    ...(needsProfile ? [
+      { title: t('onboarding.welcomeStep1'), desc: t('onboarding.welcomeStep1Desc') },
+      { title: t('onboarding.welcomeStep2'), desc: t('onboarding.welcomeStep2Desc') },
+    ] : [
+      { title: t('onboarding.chooseProgramTitle'), desc: t('onboarding.welcomeStep2Desc') },
+    ]),
+    { title: t('onboarding.welcomeStep3'), desc: t('onboarding.welcomeStep3Desc') },
+  ]
 
   return (
-    <div className="text-center animate-[fadeUp_0.5s_ease]">
-      <div className="font-bebas text-6xl md:text-7xl text-[hsl(var(--lime))] mb-2 leading-none">
-        CALISTENIA
-      </div>
-      <div className="text-muted-foreground text-sm mb-6">
-        {firstName ? t('onboarding.welcomeMsg', { name: firstName }) : t('onboarding.welcomeDefault')}
+    <div className="flex flex-1 animate-[fadeUp_0.5s_ease] flex-col">
+      <div className="flex h-11 justify-end">
+        <button
+          type="button"
+          onClick={() => i18n.changeLanguage(currentLang === 'es' ? 'en' : 'es')}
+          aria-label={currentLang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+          className="h-11 px-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          {currentLang === 'es' ? 'EN' : 'ES'}
+        </button>
       </div>
 
-      <div className="flex items-center justify-center gap-2 mb-6">
-        {[
-          { icon: '📋', label: t('onboarding.programLabel') },
-          { icon: '→', label: '' },
-          { icon: '📅', label: t('onboarding.dayLabel') },
-          { icon: '→', label: '' },
-          { icon: '💪', label: t('onboarding.exercises') },
-          { icon: '→', label: '' },
-          { icon: '📈', label: t('onboarding.progress') },
-        ].map((item, i) => (
-          <div key={i} className="flex flex-col items-center">
-            <span className={cn('text-lg', item.label ? '' : 'text-muted-foreground/40 text-sm')}>{item.icon}</span>
-            {item.label && <span className="text-[9px] text-muted-foreground mt-0.5">{item.label}</span>}
-          </div>
+      <img src="/logo-bg-less.png" alt="" className="-mt-9 size-24 self-center" />
+
+      <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-lime">
+        {firstName ? t('onboarding.welcomeHello', { name: firstName }) : t('onboarding.welcomeHelloDefault')}
+      </p>
+      <h1 className="text-balance font-bebas text-5xl leading-[0.95] tracking-wide text-foreground">{t('onboarding.welcomeTitle')}</h1>
+      <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{t('onboarding.welcomeLead')}</p>
+
+      <ol className="mt-5">
+        {steps.map((s, i) => (
+          <li key={s.title} className="flex items-center gap-[18px] border-t border-border py-2.5">
+            <span aria-hidden className="w-5 font-bebas text-[28px] text-lime">{i + 1}</span>
+            <span>
+              <span className="block text-[15px] font-medium text-foreground">{s.title}</span>
+              <span className="mt-0.5 block text-xs text-muted-foreground">{s.desc}</span>
+            </span>
+          </li>
         ))}
-      </div>
-
-      <Card className="mb-6 text-left">
-        <CardContent className="p-5">
-          <div className="text-sm text-muted-foreground leading-relaxed">
-            <p className="mb-2">
-              <strong className="text-foreground">{t('onboarding.howItWorks')}</strong> {t('onboarding.howItWorksDetail')}
-            </p>
-            <p className="text-xs">
-              {needsProfile ? t('onboarding.needsProfileHint') : t('onboarding.justChooseProgram')}
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      </ol>
 
       {/* Una sola pregunta, opcional, antes del CTA: aquí todavía la contesta
           casi todo el mundo; al final del onboarding llega menos de la mitad. */}
-      <div className="mb-6 text-left">
-        <div className="flex items-baseline justify-between mb-2">
-          <span className="text-sm font-medium">{t('onboarding.discoveryTitle')}</span>
-          <span className="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
-            {t('onboarding.discoveryOptional')}
-          </span>
-        </div>
+      <div className="border-t border-border pt-3.5">
+        <p className={cn(KICKER, 'mb-2.5')}>
+          {t('onboarding.discoveryTitle')} · {t('onboarding.discoveryOptional')}
+        </p>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t('onboarding.discoveryTitle')}>
           {DISCOVERY_SOURCES.map((option) => {
             const active = discoverySource === option.id
@@ -79,10 +83,8 @@ export function StepWelcome({
                 onClick={() => onDiscoverySourceChange(active ? null : option.id)}
                 aria-pressed={active}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors',
-                  active
-                    ? 'border-[hsl(var(--lime))] bg-[hsl(var(--lime))]/10 text-foreground'
-                    : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+                  'inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs transition-colors',
+                  active ? 'border-lime bg-lime/10 text-lime' : 'border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground',
                 )}
               >
                 <Icon className="size-3.5" aria-hidden />
@@ -93,20 +95,12 @@ export function StepWelcome({
         </div>
       </div>
 
-      <Button
-        variant="limeSolid"
-        onClick={onStart}
-        className="w-full h-12 font-bebas text-xl tracking-wide"
-      >
-        {needsProfile ? t('onboarding.startBtn') : t('onboarding.chooseProgramBtn')}
-      </Button>
-
-      <button
-        onClick={onSkipAll}
-        className="mt-4 text-xs text-muted-foreground hover:text-foreground transition-colors"
-      >
-        {t('onboarding.skipAll')}
-      </button>
+      <StepFooter
+        onContinue={onStart}
+        continueLabel={needsProfile ? t('onboarding.startBtn') : t('onboarding.chooseProgramBtn')}
+        onSkip={onSkipAll}
+        skipLabel={t('onboarding.skipAll')}
+      />
     </div>
   )
 }

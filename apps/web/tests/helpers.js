@@ -71,11 +71,11 @@ export async function register(page, { email, password, name } = {}) {
 
   await suppressOverlays(page)
   await page.goto('/auth?mode=signup')
-  const nameField = page.getByPlaceholder(/^name$|^nombre$/i)
+  const nameField = page.getByLabel(/^(name|nombre)$/i)
   await expect(nameField).toBeVisible({ timeout: 10000 })
   await nameField.fill(_name)
-  await page.getByPlaceholder(/^email$/i).fill(_email)
-  await page.getByPlaceholder(/^password$|^contraseña$/i).fill(_password)
+  await page.getByLabel(/^(email|correo.*)$/i).fill(_email)
+  await page.getByLabel(/^(password|contraseña)$/i).fill(_password)
   await page.getByRole('button', { name: /create account|crear cuenta/i }).click()
 
   // After registration, user may land on onboarding flow — skip it
@@ -98,10 +98,10 @@ export async function register(page, { email, password, name } = {}) {
 export async function login(page, email, password = TEST_PASS) {
   await suppressOverlays(page)
   await page.goto('/auth')
-  const emailField = page.getByPlaceholder(/^email$/i)
+  const emailField = page.getByLabel(/^(email|correo.*)$/i)
   await expect(emailField).toBeVisible({ timeout: 8000 })
   await emailField.fill(email)
-  await page.getByPlaceholder(/^password$|^contraseña$/i).fill(password)
+  await page.getByLabel(/^(password|contraseña)$/i).fill(password)
   await page.getByRole('button', { name: /sign in|iniciar sesión/i }).click()
   await expect(page.getByTestId('app-header')).toBeVisible({ timeout: 10000 })
   await dismissOverlays(page)

@@ -66,7 +66,7 @@ const SHARED_WORDS = new Set([
   'email', 'info', 'extras', 'manual', 'balance', 'plan', 'gradual', 'diabetes', 'variable',
   'irregular', 'ideal', 'natural', 'personal', 'final', 'base', 'visible', 'simple',
   // unidades, siglas y abreviaturas
-  'km', 'kg', 'g', 'm', 's', 'h', 'min', 'kcal', 'pts', 'reps', 'rep', 'pr', 'prs', 'rpe', 'dnf',
+  'km', 'kg', 'cm', 'g', 'm', 's', 'h', 'min', 'kcal', 'pts', 'reps', 'rep', 'pr', 'prs', 'rpe', 'dnf',
   'xp', 'r', 'imc', 'bpm', 'gps', 'ia', 'id', 'url', 'pdf', 'csv', 'json', 'qr', 'sms',
 ])
 

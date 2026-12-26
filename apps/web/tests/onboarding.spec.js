@@ -31,11 +31,11 @@ async function signup(page) {
   await suppressOverlays(page)
   await page.goto('/auth?mode=signup')
 
-  const nameField = page.getByPlaceholder(/^name$|^nombre$/i)
+  const nameField = page.getByLabel(/^(name|nombre)$/i)
   await expect(nameField).toBeVisible({ timeout: 10000 })
   await nameField.fill(TEST_NAME)
-  await page.getByPlaceholder(/^email$/i).fill(email)
-  await page.getByPlaceholder(/^password$|^contraseña$/i).fill(TEST_PASS)
+  await page.getByLabel(/^(email|correo.*)$/i).fill(email)
+  await page.getByLabel(/^(password|contraseña)$/i).fill(TEST_PASS)
   await page.getByRole('button', { name: /create account|crear cuenta/i }).click()
   return email
 }
@@ -68,7 +68,7 @@ test('onboarding completo activa el programa elegido (wizard de 7 pasos)', async
   await startBtn.click()
 
   // ── Paso 1: Basics (todo opcional, sin validación) ───────────────────────
-  await expect(page.getByText(/CUÉNTANOS DE TI|TELL US ABOUT YOU/i)).toBeVisible({ timeout: 8000 })
+  await expect(page.getByRole('heading', { name: /^(SOBRE TI|ABOUT YOU)$/i })).toBeVisible({ timeout: 8000 })
   await page.locator('#ob-weight').fill('75')
   await page.locator('#ob-height').fill('175')
   await page.locator('#ob-age').fill('30')
@@ -76,19 +76,19 @@ test('onboarding completo activa el programa elegido (wizard de 7 pasos)', async
   await page.getByRole('button', { name: /^(CONTINUAR|CONTINUE)$/i }).click()
 
   // ── Paso 2: Essentials — objetivo + nivel fusionados (#820) ──────────────
-  await expect(page.getByText(/TU OBJETIVO|YOUR GOAL/i)).toBeVisible({ timeout: 8000 })
+  await expect(page.getByRole('heading', { name: /PARA QUÉ ENTRENAS|WHAT ARE YOU TRAINING FOR/i })).toBeVisible({ timeout: 8000 })
   await page.getByRole('button', { name: /^(Ganar músculo|Build muscle)/i }).click()
   await page.getByRole('button', { name: /^(Intermedio|Intermediate)\b/i }).click()
   await page.getByRole('button', { name: /^(CONTINUAR|CONTINUE)$/i }).click()
 
   // ── Paso 3: Health (atajo "sin condiciones" guarda y avanza solo) ────────
-  await expect(page.getByText(/^SALUD$|^HEALTH$/i)).toBeVisible({ timeout: 8000 })
-  await page.getByRole('button', { name: /No tengo condiciones|No conditions/i }).click()
+  await expect(page.getByRole('heading', { name: /ALGO QUE DEBAMOS EVITAR|ANYTHING WE SHOULD AVOID/i })).toBeVisible({ timeout: 8000 })
+  await page.getByRole('button', { name: /Nada de esto, continuar|None of these, continue/i }).click()
 
   // ── Paso 4: Programa — seleccionar la card escribe user_programs en PB ───
-  await expect(page.getByText(/ELIGE TU PROGRAMA|CHOOSE YOUR PROGRAM/i)).toBeVisible({ timeout: 8000 })
+  await expect(page.getByRole('heading', { name: /^(TU PROGRAMA|YOUR PROGRAM)$/i })).toBeVisible({ timeout: 8000 })
   await page.getByText(/Balance Total/i).first().click()
-  const continueBtn = page.getByRole('button', { name: /^(CONTINUAR|CONTINUE)$/i })
+  const continueBtn = page.getByRole('button', { name: /^(EMPEZAR ESTE PROGRAMA|START THIS PROGRAM)$/i })
   await expect(continueBtn).toBeEnabled({ timeout: 10000 }) // deshabilitado hasta que el write termina
   await continueBtn.click()
 
@@ -97,7 +97,7 @@ test('onboarding completo activa el programa elegido (wizard de 7 pasos)', async
   // navegador (eso vive solo en la celebración del primer entreno), así que
   // ya no hace falta simular un `Notification.requestPermission` denegado
   // para que el guardado no se bloquee con un prompt nativo real.
-  await expect(page.getByText(/A QUÉ HORA SUELES ENTRENAR|WHEN DO YOU USUALLY TRAIN/i)).toBeVisible({ timeout: 8000 })
+  await expect(page.getByRole('heading', { name: /CUÁNDO ENTRENAS|WHEN DO YOU TRAIN/i })).toBeVisible({ timeout: 8000 })
   await page.getByRole('button', { name: /^(Noche|Evening)\b/i }).click()
   await page.getByRole('button', { name: /ACTIVAR RECORDATORIO|TURN ON REMINDER/i }).click()
 
@@ -181,11 +181,11 @@ test('el último paso del onboarding arranca el primer entreno en /session', asy
   // «Omitir por ahora». Principiante viene marcado por defecto en el nivel.
   await page.getByRole('button', { name: /Omitir por ahora|Skip for now/i }).click()
   await page.getByRole('button', { name: /Omitir por ahora|Skip for now/i }).click()
-  await page.getByRole('button', { name: /No tengo condiciones ni lesiones|No conditions or injuries/i }).click()
+  await page.getByRole('button', { name: /Nada de esto, continuar|None of these, continue/i }).click()
 
-  await expect(page.getByText(/ELIGE TU PROGRAMA|CHOOSE YOUR PROGRAM/i)).toBeVisible({ timeout: 8000 })
+  await expect(page.getByRole('heading', { name: /^(TU PROGRAMA|YOUR PROGRAM)$/i })).toBeVisible({ timeout: 8000 })
   await page.getByText(/Balance Total/i).first().click()
-  const continueBtn = page.getByRole('button', { name: /^(CONTINUAR|CONTINUE)$/i })
+  const continueBtn = page.getByRole('button', { name: /^(EMPEZAR ESTE PROGRAMA|START THIS PROGRAM)$/i })
   await expect(continueBtn).toBeEnabled({ timeout: 10000 })
   await continueBtn.click()
 
@@ -193,7 +193,7 @@ test('el último paso del onboarding arranca el primer entreno en /session', asy
   // permiso de notificaciones queda sin decidir tanto si se salta como si se
   // guarda el recordatorio —este paso ya no lo toca—, así que la celebración
   // del primer entreno puede ofrecer el push (#694).
-  await expect(page.getByText(/A QUÉ HORA SUELES ENTRENAR|WHEN DO YOU USUALLY TRAIN/i)).toBeVisible({ timeout: 8000 })
+  await expect(page.getByRole('heading', { name: /CUÁNDO ENTRENAS|WHEN DO YOU TRAIN/i })).toBeVisible({ timeout: 8000 })
   await page.getByRole('button', { name: /^(Ahora no|Not now)$/i }).click()
 
   const firstWorkoutBtn = page.getByRole('button', { name: /EMPEZAR MI PRIMER ENTRENO|START MY FIRST WORKOUT/i })

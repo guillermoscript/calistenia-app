@@ -1,9 +1,10 @@
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
 import { Text } from '@/components/ui/text'
+import { Kicker } from '@/components/ui/kicker'
+import { StepHeader } from './StepHeader'
+import { StepFooter } from './StepFooter'
 
 import {
   CONDITION_IDS, INJURY_IDS,
@@ -17,12 +18,11 @@ interface Props {
   values: HealthValues
   onChange: (next: HealthValues) => void
   saving: boolean
-  onBack: () => void
   onContinue: () => void
   onSkipAsNone: () => void
 }
 
-export function StepHealth({ values, onChange, saving, onBack, onContinue, onSkipAsNone }: Props) {
+export function StepHealth({ values, onChange, saving, onContinue, onSkipAsNone }: Props) {
   const { t } = useTranslation()
 
   const toggleCondition = (id: ConditionId) => {
@@ -39,79 +39,48 @@ export function StepHealth({ values, onChange, saving, onBack, onContinue, onSki
     onChange({ ...values, injuries: next })
   }
 
+  // Sin nada marcado, el propio CTA dice que se sigue «sin nada»: un solo botón.
+  const nothing = values.medical_conditions.length === 0 && values.injuries.length === 0
+
   return (
-    <View>
-      <View className="items-center mb-6">
-        <Text className="font-bebas text-3xl mb-1">{t('onboarding.healthTitle')}</Text>
-        <Text className="text-sm text-muted-foreground text-center">{t('onboarding.healthDesc')}</Text>
+    <View className="flex-1">
+      <StepHeader title={t('onboarding.healthTitle')} description={t('onboarding.healthDesc')} />
+
+      <View className="gap-3">
+        <Kicker>{t('onboarding.medicalConditions')}</Kicker>
+        <View className="flex-row flex-wrap gap-2">
+          {CONDITION_IDS.map((id) => (
+            <Chip
+              key={id}
+              label={t(`onboarding.conditions.${id}`)}
+              active={values.medical_conditions.includes(id)}
+              onPress={() => toggleCondition(id)}
+            />
+          ))}
+        </View>
       </View>
 
-      {/* Prominent "No issues" shortcut */}
-      <Button
-        onPress={onSkipAsNone}
-        disabled={saving}
-        variant="outline"
-        className="w-full h-12 mb-4 border-2 border-emerald-500/30 bg-emerald-500/5 active:bg-emerald-500/10"
-      >
-        <Text className="font-bebas text-base tracking-wide text-emerald-400">
-          ✓ {t('onboarding.noIssuesLabel')}
-        </Text>
-      </Button>
-
-      <Card className="mb-4">
-        <CardContent className="p-5 gap-5">
-          <View className="gap-2">
-            <Text className="text-[11px] text-muted-foreground uppercase tracking-wide">
-              {t('onboarding.medicalConditions')}
-            </Text>
-            <View className="flex-row flex-wrap gap-2">
-              {CONDITION_IDS.map((id) => (
-                <Chip
-                  key={id}
-                  label={t(`onboarding.conditions.${id}`)}
-                  active={values.medical_conditions.includes(id)}
-                  onPress={() => toggleCondition(id)}
-                />
-              ))}
-            </View>
-          </View>
-
-          <View className="gap-2">
-            <Text className="text-[11px] text-muted-foreground uppercase tracking-wide">
-              {t('onboarding.injuriesLabel')}
-            </Text>
-            <View className="flex-row flex-wrap gap-2">
-              {INJURY_IDS.map((id) => (
-                <Chip
-                  key={id}
-                  label={t(`onboarding.injuries.${id}`)}
-                  active={values.injuries.includes(id)}
-                  onPress={() => toggleInjury(id)}
-                />
-              ))}
-            </View>
-          </View>
-        </CardContent>
-      </Card>
-
-      <Text className="text-[10px] text-muted-foreground leading-snug mb-4 px-2">
-        {t('onboarding.healthDisclaimer')}
-      </Text>
-
-      <View className="flex-row gap-3">
-        <Button variant="outline" onPress={onBack} className="flex-1 h-11">
-          <Text className="font-mono text-xs tracking-wide">{t('onboarding.back')}</Text>
-        </Button>
-        <Button
-          onPress={onContinue}
-          disabled={saving}
-          className="flex-1 h-11 bg-lime active:bg-lime/90"
-        >
-          <Text className="font-bebas text-lg tracking-wide text-lime-foreground">
-            {saving ? t('onboarding.saving') : t('onboarding.continueBtn')}
-          </Text>
-        </Button>
+      <View className="mt-6 gap-3 border-t border-border pt-5">
+        <Kicker>{t('onboarding.injuriesLabel')}</Kicker>
+        <View className="flex-row flex-wrap gap-2">
+          {INJURY_IDS.map((id) => (
+            <Chip
+              key={id}
+              label={t(`onboarding.injuries.${id}`)}
+              active={values.injuries.includes(id)}
+              onPress={() => toggleInjury(id)}
+            />
+          ))}
+        </View>
       </View>
+
+      <Text className="mt-6 text-[11px] leading-4 text-muted-foreground">{t('onboarding.healthDisclaimer')}</Text>
+
+      <StepFooter
+        onContinue={nothing ? onSkipAsNone : onContinue}
+        saving={saving}
+        continueLabel={nothing ? t('onboarding.noneContinue') : undefined}
+      />
     </View>
   )
 }
