@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { register, navigateTo, dismissOverlays, selectDay } from './helpers.js'
+import { register, navigateTo, selectDay, passSessionIntro } from './helpers.js'
 
 /**
  * Smoke test del golden path (#145): signup → primera sesión de entrenamiento.
@@ -60,7 +60,7 @@ test('signup → primera sesión completada y persistida en PocketBase', async (
   await expect(
     page.locator('[aria-label*="Descartar" i], [aria-label*="Discard" i]'),
   ).toBeVisible({ timeout: 8000 })
-  await dismissOverlays(page)
+  await passSessionIntro(page)
   await expect(page.getByText(/(SERIE|SET) \d+\/\d+/).first()).toBeVisible({ timeout: 5000 })
 
   // 4. Completar todos los sets hasta la pantalla de nota

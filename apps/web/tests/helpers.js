@@ -142,6 +142,18 @@ export async function selectDay(page, name = /lun|mon/i) {
   await expect(dayBtn).toHaveAttribute('aria-pressed', 'true')
 }
 
+/**
+ * Pasa la pantalla de arranque de la sesión (rutina + cuenta atrás) hasta el
+ * primer ejercicio. Solo sale en sesiones nuevas: EMPEZAR lanza la cuenta y
+ * EMPEZAR YA se la salta, para no esperar los segundos en cada test.
+ */
+export async function passSessionIntro(page) {
+  await dismissOverlays(page)
+  await page.getByRole('button', { name: /^(EMPEZAR|START)$/i }).click()
+  await page.getByRole('button', { name: /^(EMPEZAR YA|START NOW)$/i }).click()
+  await expect(page.getByRole('button', { name: /serie completada|completed set/i })).toBeVisible({ timeout: 5000 })
+}
+
 /** Cierra sesión desde Perfil › Cuenta y privacidad (#856: salió del sidebar). */
 export async function signOutFromProfile(page) {
   await navigateTo(page, '/profile')
