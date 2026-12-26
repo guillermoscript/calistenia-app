@@ -20,8 +20,8 @@
           "name": { "es": "Plank", "en": "Plank" },
           "slug": "plank",
           "description": {
-            "es": "Posición estática de tabla con antebrazos apoyados. Mantén el core apretado y el cuerpo en línea recta.",
-            "en": "Static forearm plank position. Keep your core tight and body in a straight line."
+            "es": "Apoya los antebrazos en el suelo con los codos bajo los hombros. Estira las piernas y apoya la punta de los pies. Aprieta abdomen y glúteos para formar una línea recta de la cabeza a los talones. Respira y para cuando la cadera empiece a caer.",
+            "en": "Rest your forearms on the floor with your elbows under your shoulders. Straighten your legs and tuck your toes. Squeeze your abs and glutes to make a straight line from head to heels. Keep breathing and stop when your hips start to drop."
           },
           "muscles": { "es": "Core total", "en": "Total core" },
           "difficulty_level": "beginner",
@@ -176,8 +176,8 @@
           "name": { "es": "Plank en Anillas", "en": "Ring Plank" },
           "slug": "ring-plank",
           "description": {
-            "es": "Plank con manos o antebrazos en anillas. La inestabilidad de las anillas multiplica la activación de los estabilizadores del core.",
-            "en": "Plank with hands or forearms on rings. The ring instability multiplies core stabilizer activation."
+            "es": "Coloca las anillas a pocos centímetros del suelo y sujétalas con las manos bajo los hombros. Estira las piernas y los brazos. Aprieta abdomen y glúteos y mantén las anillas quietas y cerca del cuerpo. Aguanta sin que la cadera caiga.",
+            "en": "Set the rings a few centimetres off the floor and hold them with your hands under your shoulders. Straighten your legs and arms. Squeeze your abs and glutes and keep the rings still and close to your body. Hold without letting your hips drop."
           },
           "muscles": { "es": "Core total, estabilizadores", "en": "Total core, stabilizers" },
           "difficulty_level": "intermediate",
@@ -247,8 +247,8 @@
           "name": { "es": "Elevación de Rodillas Oblicua Colgado", "en": "Oblique Hanging Knee Raise" },
           "slug": "oblique-hanging-knee-raise",
           "description": {
-            "es": "Colgado, sube las rodillas hacia un lado alternando. Añade trabajo de oblicuos a la elevación de rodillas estándar.",
-            "en": "Hanging, bring your knees to one side alternating. Adds oblique work to the standard knee raise."
+            "es": "Cuélgate de la barra con los brazos estirados y los hombros activos. Sube las rodillas en diagonal hacia un lado, acercando la cadera a las costillas. Baja despacio sin balancearte. Alterna de lado en cada repetición.",
+            "en": "Hang from the bar with straight arms and active shoulders. Bring your knees up diagonally to one side, moving your hip towards your ribs. Lower slowly without swinging. Switch sides on each rep."
           },
           "muscles": { "es": "Oblicuos, core", "en": "Obliques, core" },
           "difficulty_level": "intermediate",

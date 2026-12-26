@@ -53,7 +53,7 @@
         {
           "name": { "es": "Círculos de Cadera", "en": "Hip Circles" },
           "slug": "hip-circles",
-          "description": { "es": "De pie, dibuja círculos amplios con la cadera. Lubrica la articulación de la cadera y activa los glúteos.", "en": "Standing, draw large circles with your hips. Lubricates the hip joint and activates the glutes." },
+          "description": { "es": "De pie, con los pies al ancho de los hombros, pon las manos en la cintura. Dibuja círculos amplios y lentos con la cadera. Mantén los pies apoyados y el torso relajado. Completa las repeticiones y cambia de dirección.", "en": "Stand with your feet shoulder-width apart and your hands on your waist. Draw large, slow circles with your hips. Keep your feet flat and your torso relaxed. Finish your reps and switch direction." },
           "muscles": { "es": "Caderas, glúteos", "en": "Hips, glutes" },
           "difficulty_level": "beginner",
           "equipment": [],
@@ -138,7 +138,7 @@
         {
           "name": { "es": "Puente de Glúteos (Calentamiento)", "en": "Glute Bridge (Warmup)" },
           "slug": "glute-bridge-warmup",
-          "description": { "es": "Puente de glúteos con pocas repeticiones y sin carga como activación. Despierta los glúteos antes de sentadillas o peso muerto.", "en": "Light glute bridge reps as activation. Wakes up the glutes before squats or deadlifts." },
+          "description": { "es": "Túmbate boca arriba con las rodillas flexionadas y los pies apoyados. Sube la cadera a un ritmo suave empujando con los talones. Aprieta los glúteos un segundo arriba y baja con control. No busques fatiga: solo prepara los glúteos para entrenar.", "en": "Lie on your back with your knees bent and your feet flat. Lift your hips at an easy pace by pushing through your heels. Squeeze your glutes for a second at the top and lower with control. Do not aim for fatigue: this only gets your glutes ready to train." },
           "muscles": { "es": "Glúteos, core", "en": "Glutes, core" },
           "difficulty_level": "beginner",
           "equipment": [],
@@ -155,7 +155,7 @@
         {
           "name": { "es": "Movilidad de Tobillo", "en": "Ankle Mobility Drill" },
           "slug": "ankle-mobility-drill",
-          "description": { "es": "Lleva la rodilla por delante de los dedos del pie de forma controlada. Mejora la dorsiflexión del tobillo para sentadillas profundas.", "en": "Drive the knee past the toes in a controlled motion. Improves ankle dorsiflexion for deep squats." },
+          "description": { "es": "Coloca un pie adelantado, con el talón bien apoyado. Lleva la rodilla hacia delante, por encima de los dedos, sin levantar el talón. Haz una pausa cuando notes el límite y vuelve. Termina las repeticiones y cambia de pie.", "en": "Put one foot forward with your heel firmly down. Drive your knee forward over your toes without lifting your heel. Pause when you reach your limit and come back. Finish your reps and switch feet." },
           "muscles": { "es": "Tobillo, sóleo", "en": "Ankle, soleus" },
           "difficulty_level": "beginner",
           "equipment": [],
@@ -219,7 +219,7 @@
         {
           "name": { "es": "World's Greatest Stretch", "en": "World's Greatest Stretch" },
           "slug": "worlds-greatest-stretch",
-          "description": { "es": "Secuencia de estiramiento dinámico que combina zancada, rotación torácica y apertura de cadera.", "en": "Dynamic stretch sequence combining lunge, thoracic rotation, and hip opening." },
+          "description": { "es": "Da una zancada larga y apoya las manos a los lados del pie delantero. Baja el codo de ese lado hacia el suelo. Después gira el torso y estira ese brazo hacia el techo, siguiéndolo con la mirada. Vuelve y repite antes de cambiar de lado.", "en": "Take a long lunge and place your hands beside your front foot. Lower the elbow on that side towards the floor. Then rotate your torso and reach that arm to the ceiling, following it with your eyes. Return and finish your reps before switching sides." },
           "muscles": { "es": "Cuerpo completo, cadena posterior", "en": "Full body, posterior chain" },
           "difficulty_level": "intermediate",
           "equipment": [],
@@ -477,7 +477,7 @@
         {
           "name": { "es": "Estiramiento de Cuádriceps", "en": "Quad Stretch" },
           "slug": "quad-stretch",
-          "description": { "es": "De pie, lleva el talón al glúteo sujetando el tobillo. Estira el cuádriceps y el flexor de cadera.", "en": "Standing, bring your heel to your glute holding the ankle. Stretches the quad and hip flexor." },
+          "description": { "es": "De pie, apóyate en una pared si lo necesitas. Sujeta un tobillo y lleva el talón hacia el glúteo. Junta las rodillas y empuja un poco la cadera hacia delante. Mantén la posición sin arquear la espalda y cambia de pierna.", "en": "Stand tall and use a wall for support if you need it. Hold one ankle and bring your heel towards your glute. Keep your knees together and push your hips slightly forward. Hold without arching your back and switch legs." },
           "muscles": { "es": "Cuádriceps", "en": "Quads" },
           "difficulty_level": "beginner",
           "equipment": [],
@@ -513,7 +513,7 @@
         {
           "name": { "es": "Estiramiento de Flexor de Cadera", "en": "Hip Flexor Stretch" },
           "slug": "hip-flexor-stretch",
-          "description": { "es": "Posición de zancada con rodilla trasera en el suelo. Empuja la cadera hacia adelante para estirar el flexor de cadera.", "en": "Lunge position with rear knee on the floor. Push hips forward to stretch the hip flexor." },
+          "description": { "es": "Apoya una rodilla en el suelo y adelanta el otro pie. Aprieta el glúteo de la pierna de atrás. Lleva la cadera hacia delante sin arquear la espalda. Mantén el estiramiento mientras respiras y cambia de lado.", "en": "Kneel on one knee with your other foot in front. Squeeze the glute of your back leg. Move your hips forward without arching your back. Hold the stretch while you breathe and switch sides." },
           "muscles": { "es": "Flexores de cadera, psoas", "en": "Hip flexors, psoas" },
           "difficulty_level": "beginner",
           "equipment": [],
@@ -621,7 +621,7 @@
         {
           "name": { "es": "Child's Pose con Tracción", "en": "Child's Pose with Traction" },
           "slug": "childs-pose-traction",
-          "description": { "es": "Postura del niño extendiendo los brazos al frente y tirando hacia atrás con las caderas. Estira dorsales, espalda baja y caderas.", "en": "Child's pose reaching arms forward while pulling hips back. Stretches lats, lower back, and hips." },
+          "description": { "es": "Ponte de rodillas y siéntate sobre los talones. Inclina el torso y estira los brazos al frente. Clava las manos en el suelo mientras llevas la cadera hacia atrás. Respira hondo y nota cómo se alargan la espalda y los costados.", "en": "Kneel and sit back on your heels. Lean forward and reach your arms out in front. Anchor your hands on the floor while you pull your hips back. Breathe deeply and feel your back and sides lengthen." },
           "muscles": { "es": "Espalda baja, dorsales, caderas", "en": "Lower back, lats, hips" },
           "difficulty_level": "beginner",
           "equipment": [],

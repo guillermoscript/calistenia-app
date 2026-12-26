@@ -115,8 +115,8 @@
           "name": { "es": "Diamond Push-up", "en": "Diamond Push-up" },
           "slug": "diamond-push-up",
           "description": {
-            "es": "Flexión con las manos juntas formando un diamante bajo el pecho. Enfatiza tríceps y pecho interno.",
-            "en": "Push-up with hands close together forming a diamond shape under your chest. Emphasizes triceps and inner chest."
+            "es": "Colócate en posición de flexión y junta las manos bajo el pecho, formando un diamante con los pulgares y los índices. Mantén el cuerpo recto. Baja con los codos cerca del cuerpo hasta acercar el pecho a las manos. Empuja hasta estirar los brazos.",
+            "en": "Get into a push-up position and bring your hands together under your chest, forming a diamond with your thumbs and index fingers. Keep your body straight. Lower with your elbows close to your body until your chest is near your hands. Push until your arms are straight."
           },
           "muscles": { "es": "Tríceps, pecho interno", "en": "Triceps, inner chest" },
           "difficulty_level": "intermediate",
@@ -134,8 +134,8 @@
           "name": { "es": "Decline Push-up", "en": "Decline Push-up" },
           "slug": "decline-push-up",
           "description": {
-            "es": "Flexión con los pies elevados sobre un banco. Transfiere más carga al pecho superior y hombros.",
-            "en": "Push-up with feet elevated on a bench. Shifts more load to the upper chest and shoulders."
+            "es": "Apoya los pies en un banco y las manos en el suelo, algo más abiertas que los hombros. Aprieta abdomen y glúteos para mantener el cuerpo recto. Baja hasta acercar el pecho al suelo. Empuja hasta estirar los brazos sin que la cadera caiga.",
+            "en": "Put your feet on a bench and your hands on the floor, slightly wider than your shoulders. Squeeze your abs and glutes to keep your body straight. Lower until your chest is near the floor. Push until your arms are straight without letting your hips drop."
           },
           "muscles": { "es": "Pecho superior, hombros", "en": "Upper chest, shoulders" },
           "difficulty_level": "intermediate",
@@ -248,8 +248,8 @@
           "name": { "es": "Clapping Push-up", "en": "Clapping Push-up" },
           "slug": "clapping-push-up",
           "description": {
-            "es": "Flexión explosiva en la que das una palmada en el aire antes de aterrizar. Desarrolla potencia y velocidad de empuje.",
-            "en": "Explosive push-up where you clap in mid-air before landing. Builds pushing power and speed."
+            "es": "Colócate en posición de flexión con el cuerpo recto. Baja con control hasta acercar el pecho al suelo. Empuja con fuerza para despegar las manos y da una palmada. Aterriza con los codos flexionados y enlaza la siguiente repetición.",
+            "en": "Get into a push-up position with your body straight. Lower with control until your chest is near the floor. Push hard so your hands leave the floor and clap. Land with bent elbows and go into the next rep."
           },
           "muscles": { "es": "Pecho, tríceps, explosividad", "en": "Chest, triceps, explosiveness" },
           "difficulty_level": "intermediate",
@@ -559,8 +559,8 @@
           "name": { "es": "Dips en Silla", "en": "Bench Dips" },
           "slug": "bench-dips",
           "description": {
-            "es": "Fondos con las manos apoyadas en un banco y los pies en el suelo. Versión accesible que aísla los tríceps.",
-            "en": "Dips with hands on a bench and feet on the floor. Accessible version that isolates the triceps."
+            "es": "Apoya las manos en el borde de un banco estable, junto a la cadera. Adelanta los pies y saca la cadera del banco. Baja flexionando los codos hacia atrás hasta unos 90 grados. Empuja hasta estirar los brazos, con los hombros lejos de las orejas.",
+            "en": "Place your hands on the edge of a stable bench beside your hips. Step your feet forward and move your hips off the bench. Lower by bending your elbows backwards to about 90 degrees. Push until your arms are straight, keeping your shoulders away from your ears."
           },
           "muscles": { "es": "Tríceps, hombros", "en": "Triceps, shoulders" },
           "difficulty_level": "beginner",
@@ -597,8 +597,8 @@
           "name": { "es": "Dips Paralelas (2 sillas)", "en": "Parallel Bar Dips" },
           "slug": "parallel-bar-dips",
           "description": {
-            "es": "Fondos en barras paralelas con el peso corporal completo. Trabaja tríceps y pecho inferior de forma intensa.",
-            "en": "Dips on parallel bars at full bodyweight. Intensely works triceps and lower chest."
+            "es": "Usa unas barras paralelas o dos sillas firmes que no se muevan. Sostente con los brazos estirados y los hombros bajos. Inclina un poco el torso y baja hasta que los codos queden a unos 90 grados. Empuja hasta estirar los brazos sin balancearte.",
+            "en": "Use parallel bars or two sturdy chairs that cannot move. Support yourself with straight arms and your shoulders down. Lean forward slightly and lower until your elbows reach about 90 degrees. Push until your arms are straight without swinging."
           },
           "muscles": { "es": "Tríceps, pecho inferior", "en": "Triceps, lower chest" },
           "difficulty_level": "intermediate",

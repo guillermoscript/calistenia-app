@@ -45,7 +45,7 @@ function index(): CatalogIndex | null {
 }
 
 const familyOf = (idx: CatalogIndex, family: string): VariantEntry[] =>
-  (idx.byFamily.get(family) ?? []) as unknown as VariantEntry[]
+  (idx.byFamily.get(family) ?? []).filter(e => !e.duplicate_of) as unknown as VariantEntry[]
 
 /**
  * Variants of an exercise (same family, itself excluded), best-first:
@@ -142,7 +142,7 @@ export function getCatalogEntry(exerciseId: string): VariantEntry | undefined {
   return index()?.byId.get(exerciseId) as VariantEntry | undefined
 }
 
-/** Full flattened catalog (shared index — do not mutate). */
+/** Catálogo aplanado que se puede ofrecer: sin las copias ocultas. */
 export function getAllCatalogEntries(): VariantEntry[] {
-  return (index()?.all ?? []) as unknown as VariantEntry[]
+  return (index()?.all ?? []).filter(e => !e.duplicate_of) as unknown as VariantEntry[]
 }

@@ -40,7 +40,7 @@ const terms = args.filter(a => !a.startsWith('--'))
 
 const show = e =>
   console.log(
-    `${e.id.padEnd(34)} ${e.category.padEnd(10)} ${(e.equipment ?? []).join(',').padEnd(22)} ${e.name?.es ?? ''}`,
+    `${e.id.padEnd(34)} ${e.category.padEnd(10)} ${(e.equipment ?? []).join(',').padEnd(22)} ${e.name?.es ?? ''}${e.duplicate_of ? ` (oculto: usa ${e.duplicate_of})` : ''}`,
   )
 
 if (flag === '--check') {

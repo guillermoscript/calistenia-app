@@ -52,6 +52,8 @@ export interface CatalogExercise {
   difficulty?: DifficultyLevel
   equipment?: string[]
   muscle_groups?: string[]
+  /** Copia de otra ficha: pone nombre al historial, pero no se ofrece en listas. */
+  hidden?: boolean
 }
 
 // ── Categorías ───────────────────────────────────────────────────────────────
@@ -262,6 +264,7 @@ export function mapCatalogIndexEntry(
     timerSeconds: entry.timerSeconds,
     demoImages: entry.images?.length ? entry.images : undefined,
     description: entry.description,
+    ...(entry.duplicate_of ? { hidden: true } : {}),
     difficulty: (entry.difficulty as DifficultyLevel) || undefined,
     equipment: Array.isArray(entry.equipment) && entry.equipment.length ? entry.equipment : undefined,
     muscle_groups:

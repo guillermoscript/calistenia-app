@@ -26,6 +26,7 @@ import {
 import { useActiveSession } from '../contexts/ActiveSessionContext'
 import { useSessionIdentity } from '../hooks/useSessionIdentity'
 import * as sounds from '../lib/sounds'
+import { cn } from '../lib/utils'
 import { useCuePrefs } from '../lib/cue-prefs'
 import { useWakeLock } from '../hooks/useWakeLock'
 import * as notif from '../lib/notifications'
@@ -311,7 +312,8 @@ export default function SessionView({
   const durationMin = Math.round((Date.now() - sessionStartTime) / 60000)
 
   return (
-    <div className="flex flex-col min-h-[100dvh] bg-background overflow-hidden">
+    // En el ejercicio la altura es fija: el contenido se desplaza y «Registrar» no sale de la pantalla.
+    <div className={cn('flex flex-col bg-background overflow-hidden', phase === 'exercise' ? 'h-[100dvh]' : 'min-h-[100dvh]')}>
       {phase !== 'celebrate' && (
         <SessionTopBar
           phase={phase}

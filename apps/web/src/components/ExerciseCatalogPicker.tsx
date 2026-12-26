@@ -28,6 +28,7 @@ import { useWgerSearch } from '@calistenia/core/hooks/useWgerSearch'
 import WgerResultCard from './WgerResultCard'
 import type { EditorExercise } from '@calistenia/core/hooks/useProgramEditor'
 import { useLocalize } from '@calistenia/core/hooks/useLocalize'
+import { localizeReps } from '@calistenia/core/lib/localize-reps'
 import { useCatalogExerciseList } from '@calistenia/core/hooks/useExerciseCatalog'
 import {
   CATALOG_CATEGORIES,
@@ -65,7 +66,7 @@ const PRIORITY_COLORS: Record<string, string> = {
 }
 
 export default function ExerciseCatalogPicker({ onAdd, onClose }: ExerciseCatalogPickerProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const l = useLocalize()
   const { exercises: catalog, loading } = useCatalogExerciseList()
   const queryClient = useQueryClient()
@@ -179,7 +180,7 @@ export default function ExerciseCatalogPicker({ onAdd, onClose }: ExerciseCatalo
                     </Badge>
                   </div>
                   <div className="text-[11px] text-muted-foreground truncate">
-                    {l(ex.muscles)} · {ex.sets}×{ex.reps} · {ex.rest}s
+                    {l(ex.muscles)} · {ex.sets}×{localizeReps(ex.reps, i18n.language)} · {ex.rest}s
                   </div>
                 </div>
                 <Button

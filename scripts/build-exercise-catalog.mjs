@@ -45,6 +45,8 @@ const EXDB_MATCHES_PATH = join(ROOT, 'seeds/exercisedb/_matches.json')
 const EXDB_OVERRIDES_PATH = join(ROOT, 'seeds/exercisedb/_overrides.json')
 // Curated es descriptions for wger entries whose upstream has no es translation
 // (the fetch falls back to `es: enDesc`, which leaks English into the Spanish UI)
+// Copias del mismo ejercicio que se ocultan sin borrar su id
+const DUPLICATES_PATH = join(ROOT, 'seeds/exercise-duplicates.json')
 const WGER_ES_OVERRIDES_PATH = join(ROOT, 'seeds/wger-es-overrides.json')
 
 // 3 output copies — must always be byte-identical
@@ -450,9 +452,8 @@ async function fetchWgerExercises() {
       .map(v => v.video?.startsWith('http') ? v.video : `https://wger.de${v.video}`)
 
     const musclesField = { es: muscles || 'General', ...(muscles ? { en: muscles } : { en: 'General' }) }
-    const noteEs = typeof description === 'object' ? (description.es || '') : description
-    const noteEn = typeof description === 'object' ? (description.en || '') : description
-    const noteField = { es: noteEs.slice(0, 300), ...(noteEn ? { en: noteEn.slice(0, 300) } : {}) }
+    // La nota repetía la descripción cortada a 300 caracteres: la explicación ya sale entera.
+    const noteField = { es: '', en: '' }
 
     detailed.push({
       id: slugify(ex.name),
@@ -1248,6 +1249,21 @@ function stampFamilies(baseList) {
   return { withFamily }
 }
 
+// ── Copias ocultas ────────────────────────────────────────────────────────────
+/** Marca con `duplicate_of` las copias de seeds/exercise-duplicates.json. */
+function stampDuplicates(baseList) {
+  const { duplicates } = JSON.parse(readFileSync(DUPLICATES_PATH, 'utf8'))
+  const byId = new Map(baseList.map(e => [e.id, e]))
+  for (const ex of baseList) delete ex.duplicate_of
+  for (const [copy, keep] of Object.entries(duplicates)) {
+    if (!byId.has(copy)) throw new Error(`exercise-duplicates.json: "${copy}" is not in the catalog`)
+    if (!byId.has(keep)) throw new Error(`exercise-duplicates.json: "${keep}" is not in the catalog`)
+    if (duplicates[keep]) throw new Error(`exercise-duplicates.json: "${copy}" points to "${keep}", which is hidden too`)
+    byId.get(copy).duplicate_of = keep
+  }
+  return Object.keys(duplicates).length
+}
+
 // ── HARD INVARIANT check ──────────────────────────────────────────────────────
 function assertInvariant(originalIds, finalList) {
   const finalIds = new Set(finalList.map(e => e.id))
@@ -1342,7 +1358,6 @@ function applyWgerEsOverrides(baseList) {
       continue
     }
     entry.description = { ...(entry.description || {}), es: esDesc }
-    entry.note = { ...(entry.note || {}), es: esDesc.slice(0, 300) }
     applied++
   }
   return applied
@@ -1426,6 +1441,8 @@ async function main() {
   console.log('\nStamping variation families...')
   const { withFamily } = stampFamilies(baseList)
   console.log(`  With family: ${withFamily}/${baseList.length}`)
+
+  console.log(`\nHidden duplicates: ${stampDuplicates(baseList)}`)
 
   // i18n leak check (last: seeds/exercisedb may have fixed entries above)
   console.log('\nChecking for English text in es descriptions...')

@@ -17,7 +17,7 @@ import type { TFunction } from 'i18next'
 import { ArrowLeft, ChevronRight } from 'lucide-react-native'
 
 import { Text } from '@/components/ui/text'
-import { CATALOG } from '@/lib/catalog'
+import { FULL_CATALOG } from '@/lib/catalog'
 import { useAuthUser } from '@/lib/use-auth-user'
 import { WORKOUTS } from '@calistenia/core/data/workouts'
 import { usePublicSessionDetail } from '@calistenia/core/hooks/usePublicSessionDetail'
@@ -26,12 +26,12 @@ import SessionDetailBody from '@/components/session/SessionDetailBody'
 
 const MUTED = 'hsl(0 0% 55%)'
 
-// Mismo catálogo empaquetado que usa /session-detail: CATALOG cubre la
+// Mismo catálogo empaquetado que usa /session-detail: FULL_CATALOG cubre la
 // biblioteca completa y WORKOUTS añade lo que solo vive en un programa. Los
 // nombres de slots de programa los resuelve el hook desde PB.
 function buildExerciseCatalog(): Record<string, { name: TranslatableField; muscles: TranslatableField }> {
   const catalog: Record<string, { name: TranslatableField; muscles: TranslatableField }> = {}
-  for (const ex of CATALOG) {
+  for (const ex of FULL_CATALOG) {
     if (!catalog[ex.id]) catalog[ex.id] = { name: ex.name, muscles: ex.muscles }
   }
   Object.values(WORKOUTS).forEach(workout => {

@@ -77,8 +77,8 @@
           "name": { "es": "Squat con Pausa (3s)", "en": "Pause Squat (3s)" },
           "slug": "pause-squat",
           "description": {
-            "es": "Sentadilla con pausa de 3 segundos en la posición más baja. Elimina el impulso y aumenta el tiempo bajo tensión.",
-            "en": "Squat with a 3-second hold at the bottom. Eliminates momentum and increases time under tension."
+            "es": "De pie, con los pies al ancho de los hombros, baja hasta el fondo de la sentadilla. Quédate quieto tres segundos con el pecho alto y el abdomen firme. No rebotes ni te relajes abajo. Sube empujando con todo el pie.",
+            "en": "Stand with your feet shoulder-width apart and lower to the bottom of your squat. Stay still for three seconds with your chest up and your abs braced. Do not bounce or relax at the bottom. Stand up by pushing through your whole foot."
           },
           "muscles": { "es": "Cuádriceps, glúteos", "en": "Quads, glutes" },
           "difficulty_level": "intermediate",
@@ -134,8 +134,8 @@
           "name": { "es": "Jump Squat", "en": "Jump Squat" },
           "slug": "jump-squat",
           "description": {
-            "es": "Sentadilla explosiva saltando desde la posición baja. Desarrolla potencia y capacidad de salto.",
-            "en": "Explosive squat jumping from the bottom position. Builds lower-body power and jump capacity."
+            "es": "De pie, con los pies al ancho de los hombros, baja a una sentadilla con la espalda recta. Empuja el suelo con fuerza y salta todo lo que puedas. Aterriza suave con las rodillas flexionadas. Baja de inmediato a la siguiente repetición.",
+            "en": "Stand with your feet shoulder-width apart and squat down with a flat back. Push the floor away hard and jump as high as you can. Land softly with your knees bent. Go straight down into the next rep."
           },
           "muscles": { "es": "Piernas, explosividad", "en": "Legs, explosiveness" },
           "difficulty_level": "intermediate",
@@ -153,8 +153,8 @@
           "name": { "es": "Cossack Squat", "en": "Cossack Squat" },
           "slug": "cossack-squat",
           "description": {
-            "es": "Sentadilla lateral profunda con una pierna extendida al lado. Trabaja aductores, caderas y movilidad lateral.",
-            "en": "Deep lateral squat with one leg extended to the side. Works adductors, hips, and lateral mobility."
+            "es": "Separa mucho los pies, con las puntas algo hacia fuera. Baja hacia un lado flexionando esa rodilla y deja la otra pierna estirada. Mantén apoyado el talón de la pierna flexionada y el pecho alto. Empuja para volver al centro y cambia de lado.",
+            "en": "Set your feet very wide with your toes slightly out. Lower to one side by bending that knee and keep the other leg straight. Keep the heel of your bent leg down and your chest up. Push back to the centre and switch sides."
           },
           "muscles": { "es": "Aductores, caderas, movilidad", "en": "Adductors, hips, mobility" },
           "difficulty_level": "intermediate",
@@ -191,8 +191,8 @@
           "name": { "es": "Pistol Squat Volumen", "en": "Pistol Squat Volume" },
           "slug": "pistol-squat-volume",
           "description": {
-            "es": "Pistol squat con enfoque en repeticiones y volumen de entrenamiento. Consolida la técnica con series más largas.",
-            "en": "Pistol squat focused on reps and training volume. Consolidates technique through longer sets."
+            "es": "Estira una pierna al frente y los brazos hacia delante para equilibrarte. Baja sobre la otra pierna hasta el fondo, sin levantar el talón. Sube sin impulso. Mantén el mismo ritmo en toda la serie y para si pierdes la técnica.",
+            "en": "Extend one leg forward and reach your arms out for balance. Lower all the way down on the other leg without lifting your heel. Stand up without using momentum. Keep the same pace for the whole set and stop if your form breaks."
           },
           "muscles": { "es": "Cuádriceps, glúteos", "en": "Quads, glutes" },
           "difficulty_level": "intermediate",
@@ -248,8 +248,8 @@
           "name": { "es": "Pistol Squat con Lastre", "en": "Weighted Pistol Squat" },
           "slug": "weighted-pistol-squat",
           "description": {
-            "es": "Pistol squat con peso adicional (chaleco lastrado). La progresión final de fuerza unilateral de piernas.",
-            "en": "Pistol squat with added weight (weighted vest). The ultimate unilateral leg strength progression."
+            "es": "Ponte un chaleco lastrado o sujeta un peso delante del pecho. Estira una pierna al frente. Baja con control sobre la otra pierna, con el talón apoyado y la rodilla alineada con el pie. Empuja el suelo para subir y cambia de lado al terminar.",
+            "en": "Wear a weighted vest or hold a weight in front of your chest. Extend one leg forward. Lower with control on the other leg, keeping your heel down and your knee in line with your foot. Push the floor away to stand up, and switch sides when you finish."
           },
           "muscles": { "es": "Cuádriceps, glúteos", "en": "Quads, glutes" },
           "difficulty_level": "advanced",
@@ -318,8 +318,8 @@
           "name": { "es": "Zancada Frontal", "en": "Forward Lunge" },
           "slug": "forward-lunge",
           "description": {
-            "es": "Zancada básica dando un paso al frente y bajando la rodilla trasera. Fundamento de todos los ejercicios de zancada.",
-            "en": "Basic lunge stepping forward and lowering the rear knee. Foundation for all lunge variations."
+            "es": "De pie, da un paso largo hacia delante. Baja la rodilla de atrás hasta casi tocar el suelo, con el torso erguido. Mantén la rodilla delantera alineada con el pie. Empuja con el pie delantero para volver y cambia de pierna.",
+            "en": "Stand tall and take a long step forward. Lower your back knee until it almost touches the floor, with your torso upright. Keep your front knee in line with your foot. Push off your front foot to return and switch legs."
           },
           "muscles": { "es": "Cuádriceps, glúteos", "en": "Quads, glutes" },
           "difficulty_level": "beginner",
@@ -337,8 +337,8 @@
           "name": { "es": "Reverse Lunge", "en": "Reverse Lunge" },
           "slug": "reverse-lunge",
           "description": {
-            "es": "Zancada dando un paso hacia atrás. Menos estrés en la rodilla delantera y mayor activación de glúteos e isquiotibiales.",
-            "en": "Lunge stepping backward. Less stress on the front knee with greater glute and hamstring activation."
+            "es": "De pie, da un paso largo hacia atrás. Baja la rodilla de atrás hasta casi tocar el suelo. Carga el peso en el pie delantero y mantén el talón apoyado. Empuja con ese pie para volver y termina las repeticiones antes de cambiar.",
+            "en": "Stand tall and take a long step back. Lower your back knee until it almost touches the floor. Keep your weight on your front foot with the heel down. Push through that foot to return, and finish your reps before switching sides."
           },
           "muscles": { "es": "Cuádriceps, glúteos, isquiotibiales", "en": "Quads, glutes, hamstrings" },
           "difficulty_level": "beginner",
@@ -356,8 +356,8 @@
           "name": { "es": "Subida al Cajón", "en": "Step-up" },
           "slug": "step-up",
           "description": {
-            "es": "Sube a un cajón impulsándote con una sola pierna. Trabaja fuerza unilateral y estabilidad de rodilla.",
-            "en": "Step onto a box driving through one leg. Works unilateral strength and knee stability."
+            "es": "Apoya un pie entero sobre un cajón estable. Inclina un poco el torso y sube empujando con esa pierna, sin impulsarte con la de abajo. Estira la cadera arriba. Baja despacio y cambia de pierna al terminar.",
+            "en": "Place one whole foot on a stable box. Lean forward slightly and step up by pushing with that leg, without springing off the lower one. Straighten your hips at the top. Lower slowly and switch legs when you finish."
           },
           "muscles": { "es": "Glúteos, cuádriceps", "en": "Glutes, quads" },
           "difficulty_level": "beginner",
@@ -375,8 +375,8 @@
           "name": { "es": "Zancada Caminando", "en": "Walking Lunge" },
           "slug": "walking-lunge",
           "description": {
-            "es": "Zancadas continuas avanzando con cada paso. Añade un componente de equilibrio dinámico y coordinación.",
-            "en": "Continuous lunges moving forward with each step. Adds dynamic balance and coordination demands."
+            "es": "De pie, da un paso largo hacia delante. Baja hasta que la rodilla de atrás casi toque el suelo. Empuja con el pie delantero y lleva la pierna de atrás al siguiente paso. Avanza con el torso erguido y pasos iguales.",
+            "en": "Stand tall and take a long step forward. Lower until your back knee almost touches the floor. Push through your front foot and bring your back leg into the next step. Keep moving forward with an upright torso and even steps."
           },
           "muscles": { "es": "Cuádriceps, glúteos, equilibrio", "en": "Quads, glutes, balance" },
           "difficulty_level": "intermediate",
@@ -394,8 +394,8 @@
           "name": { "es": "Zancada Lateral", "en": "Lateral Lunge" },
           "slug": "lateral-lunge",
           "description": {
-            "es": "Zancada lateral con una pierna extendida. Trabaja aductores y movilidad de cadera en el plano frontal.",
-            "en": "Side lunge with one leg extended. Works adductors and hip mobility in the frontal plane."
+            "es": "De pie, da un paso amplio hacia un lado. Lleva la cadera atrás y flexiona esa rodilla, con la otra pierna estirada. Mantén los dos pies apoyados y el pecho alto. Empuja para volver al centro y cambia de lado.",
+            "en": "Stand tall and take a wide step to one side. Push your hips back and bend that knee while the other leg stays straight. Keep both feet flat and your chest up. Push back to the centre and switch sides."
           },
           "muscles": { "es": "Aductores, cuádriceps", "en": "Adductors, quads" },
           "difficulty_level": "intermediate",
@@ -432,8 +432,8 @@
           "name": { "es": "Bulgarian Split Squat", "en": "Bulgarian Split Squat" },
           "slug": "bulgarian-split-squat",
           "description": {
-            "es": "Sentadilla dividida con el pie trasero elevado en un banco. Gran demanda de fuerza unilateral y estabilidad.",
-            "en": "Split squat with the rear foot elevated on a bench. High unilateral strength and stability demand."
+            "es": "Apoya el empeine de un pie en un banco detrás de ti y adelanta el otro pie. Baja recto hasta que el muslo delantero quede casi paralelo al suelo. Mantén la rodilla alineada con el pie. Empuja con todo el pie para subir y cambia de lado al terminar.",
+            "en": "Rest the top of one foot on a bench behind you and step the other foot forward. Lower straight down until your front thigh is almost parallel to the floor. Keep your knee in line with your foot. Push through your whole foot to rise, and switch sides when you finish."
           },
           "muscles": { "es": "Cuádriceps, glúteos, isquiotibiales", "en": "Quads, glutes, hamstrings" },
           "difficulty_level": "intermediate",
@@ -451,8 +451,8 @@
           "name": { "es": "Step-up Explosivo", "en": "Explosive Step-up" },
           "slug": "explosive-step-up",
           "description": {
-            "es": "Step-up con impulso explosivo para elevar la rodilla arriba del cajón. Desarrolla potencia unilateral.",
-            "en": "Step-up with explosive drive to lift the knee above the box. Builds unilateral power."
+            "es": "Apoya un pie entero sobre un cajón estable. Empuja con esa pierna con fuerza y sube la otra rodilla por encima del cajón. Quédate un instante en equilibrio arriba. Baja con control y repite antes de cambiar de lado.",
+            "en": "Place one whole foot on a stable box. Push hard with that leg and drive your other knee up above the box. Balance for a moment at the top. Step down with control and finish your reps before switching sides."
           },
           "muscles": { "es": "Glúteos, cuádriceps, potencia", "en": "Glutes, quads, power" },
           "difficulty_level": "intermediate",
@@ -489,8 +489,8 @@
           "name": { "es": "Lunge con Salto (alternado)", "en": "Jumping Lunge (alternating)" },
           "slug": "jumping-lunge",
           "description": {
-            "es": "Zancadas alternando piernas con salto entre cada repetición. Combina fuerza explosiva con coordinación.",
-            "en": "Alternating lunges with a jump between each rep. Combines explosive strength with coordination."
+            "es": "Baja en zancada con una pierna delante y la otra detrás. Salta con fuerza y cambia las piernas en el aire. Aterriza suave con las rodillas flexionadas y el torso erguido. Baja con control y salta de nuevo.",
+            "en": "Lower into a lunge with one leg in front and the other behind. Jump hard and switch legs in the air. Land softly with bent knees and an upright torso. Lower with control and jump again."
           },
           "muscles": { "es": "Cuádriceps, explosividad", "en": "Quads, explosiveness" },
           "difficulty_level": "intermediate",
@@ -508,8 +508,8 @@
           "name": { "es": "Bulgarian Split + Salto", "en": "Bulgarian Split + Jump" },
           "slug": "bulgarian-split-jump",
           "description": {
-            "es": "Bulgarian split squat con salto explosivo desde la posición baja. Máxima potencia unilateral de pierna.",
-            "en": "Bulgarian split squat with explosive jump from the bottom. Maximum unilateral leg power."
+            "es": "Apoya el empeine de un pie en un banco detrás de ti y adelanta el otro pie. Baja con control hasta que el muslo delantero quede casi paralelo al suelo. Empuja con fuerza y salta. Aterriza suave sobre el mismo pie, con la rodilla flexionada, y repite antes de cambiar de lado.",
+            "en": "Rest the top of one foot on a bench behind you and step the other foot forward. Lower with control until your front thigh is almost parallel to the floor. Push hard and jump. Land softly on the same foot with your knee bent, and finish your reps before switching sides."
           },
           "muscles": { "es": "Explosividad de piernas", "en": "Leg explosiveness" },
           "difficulty_level": "advanced",
@@ -597,8 +597,8 @@
           "name": { "es": "Hip Thrust (peso corporal)", "en": "Hip Thrust (bodyweight)" },
           "slug": "hip-thrust-bodyweight",
           "description": {
-            "es": "Empuje de cadera con la espalda apoyada en un banco. El mejor ejercicio para activar glúteos al máximo.",
-            "en": "Hip thrust with upper back on a bench. The best exercise for maximum glute activation."
+            "es": "Apoya la parte alta de la espalda en un banco, con las rodillas flexionadas y los pies en el suelo. Mete la barbilla y aprieta el abdomen. Empuja con los talones y sube la cadera hasta alinear hombros, cadera y rodillas. Aprieta los glúteos un segundo y baja con control.",
+            "en": "Rest your upper back on a bench with your knees bent and your feet flat. Tuck your chin and brace your abs. Push through your heels and lift your hips until your shoulders, hips and knees line up. Squeeze your glutes for a second and lower with control."
           },
           "muscles": { "es": "Glúteos, isquiotibiales", "en": "Glutes, hamstrings" },
           "difficulty_level": "intermediate",
@@ -705,8 +705,8 @@
           "name": { "es": "Elevación de Tibial", "en": "Tibialis Raise" },
           "slug": "tibialis-raise",
           "description": {
-            "es": "Elevación de la punta del pie apoyado en los talones. Fortalece el tibial anterior para prevenir dolor de espinillas.",
-            "en": "Toe raise while standing on your heels. Strengthens the tibialis anterior to prevent shin splints."
+            "es": "Apoya la espalda en una pared y adelanta los pies un paso. Mantén las piernas estiradas y los talones en el suelo. Levanta la punta de los pies hacia las espinillas. Aprieta un segundo y baja despacio.",
+            "en": "Lean your back against a wall and step your feet forward. Keep your legs straight and your heels on the floor. Lift your toes towards your shins. Squeeze for a second and lower slowly."
           },
           "muscles": { "es": "Tibial anterior", "en": "Tibialis anterior" },
           "difficulty_level": "beginner",
@@ -724,8 +724,8 @@
           "name": { "es": "Elevaciones de Gemelos (bilateral)", "en": "Calf Raises (bilateral)" },
           "slug": "calf-raises-bilateral",
           "description": {
-            "es": "Elevación de talones con ambos pies. Ejercicio base para fortalecer gastrocnemio y sóleo.",
-            "en": "Heel raises with both feet. Base exercise for strengthening the gastrocnemius and soleus."
+            "es": "De pie, con los pies al ancho de la cadera, reparte el peso entre las dos piernas. Eleva los talones todo lo que puedas empujando con el dedo gordo. Haz una pausa de un segundo arriba. Baja despacio hasta apoyar los talones.",
+            "en": "Stand with your feet hip-width apart and your weight even on both legs. Raise your heels as high as you can, pushing through your big toes. Pause for a second at the top. Lower slowly until your heels touch the floor."
           },
           "muscles": { "es": "Pantorrillas, sóleo", "en": "Calves, soleus" },
           "difficulty_level": "beginner",
@@ -743,8 +743,8 @@
           "name": { "es": "Calf Raise Unilateral", "en": "Single Leg Calf Raise" },
           "slug": "single-leg-calf-raise",
           "description": {
-            "es": "Elevación de talón con una sola pierna. Duplica la carga y corrige desbalances entre piernas.",
-            "en": "Single-leg heel raise. Doubles the load and corrects imbalances between legs."
+            "es": "Ponte de pie sobre una pierna, con una mano en la pared para mantener el equilibrio. Eleva el talón todo lo que puedas. Aprieta un segundo arriba y baja despacio. Termina las repeticiones y cambia de pierna.",
+            "en": "Stand on one leg with a hand on the wall for balance. Raise your heel as high as you can. Squeeze for a second at the top and lower slowly. Finish your reps and switch legs."
           },
           "muscles": { "es": "Gastrocnemio, sóleo", "en": "Gastrocnemius, soleus" },
           "difficulty_level": "intermediate",
@@ -762,8 +762,8 @@
           "name": { "es": "Elevación de Gemelos en Déficit", "en": "Deficit Calf Raise" },
           "slug": "deficit-calf-raise",
           "description": {
-            "es": "Elevación de talón desde un escalón permitiendo bajar más allá del nivel del suelo. Aumenta el rango de movimiento completo.",
-            "en": "Heel raise from a step allowing the heel to drop below floor level. Increases full range of motion."
+            "es": "Apoya la punta de los pies en un escalón, con los talones en el aire. Sujétate a algo estable. Baja los talones por debajo del escalón hasta notar el estiramiento. Sube todo lo que puedas, aprieta un segundo y repite despacio.",
+            "en": "Stand with the balls of your feet on a step and your heels in the air. Hold on to something stable. Lower your heels below the step until you feel the stretch. Rise as high as you can, squeeze for a second and repeat slowly."
           },
           "muscles": { "es": "Pantorrillas, rango completo", "en": "Calves, full ROM" },
           "difficulty_level": "intermediate",
@@ -813,8 +813,8 @@
           "name": { "es": "Salto al Cajón", "en": "Box Jump" },
           "slug": "box-jump",
           "description": {
-            "es": "Salto explosivo desde el suelo a un cajón. Desarrolla potencia de tren inferior y coordinación.",
-            "en": "Explosive jump from the floor onto a box. Develops lower-body power and coordination."
+            "es": "Colócate a un paso de un cajón estable. Flexiona las rodillas y lleva los brazos atrás. Salta con fuerza y cae con los dos pies enteros sobre el cajón, con las rodillas flexionadas. Ponte de pie y baja andando, sin saltar.",
+            "en": "Stand one step away from a stable box. Bend your knees and swing your arms back. Jump hard and land with both feet fully on the box and your knees bent. Stand up tall and step down instead of jumping."
           },
           "muscles": { "es": "Explosividad total", "en": "Total explosiveness" },
           "difficulty_level": "intermediate",
@@ -851,8 +851,8 @@
           "name": { "es": "Salto Horizontal", "en": "Broad Jump" },
           "slug": "broad-jump",
           "description": {
-            "es": "Salto horizontal explosivo cubriendo la mayor distancia posible. Enfatiza cadena posterior y potencia de empuje.",
-            "en": "Explosive horizontal jump covering maximum distance. Emphasizes posterior chain and push-off power."
+            "es": "De pie, con los pies al ancho de la cadera, lleva los brazos y la cadera hacia atrás. Lanza los brazos al frente y salta lo más lejos que puedas. Aterriza con los dos pies, las rodillas flexionadas y la cadera atrás. Estabilízate antes del siguiente salto.",
+            "en": "Stand with your feet hip-width apart and swing your arms and hips back. Throw your arms forward and jump as far as you can. Land on both feet with your knees bent and your hips back. Get stable before the next jump."
           },
           "muscles": { "es": "Cadena posterior, explosividad", "en": "Posterior chain, explosiveness" },
           "difficulty_level": "intermediate",
@@ -889,8 +889,8 @@
           "name": { "es": "Salto al Cajón a Una Pierna", "en": "Single Leg Box Jump" },
           "slug": "single-leg-box-jump",
           "description": {
-            "es": "Salto al cajón impulsándote con una sola pierna. El ejercicio pliométrico unilateral más avanzado.",
-            "en": "Box jump driving off a single leg. The most advanced unilateral plyometric exercise."
+            "es": "Empieza con un cajón bajo y estable. Apóyate en una pierna y flexiona la rodilla. Impúlsate con los brazos, salta y cae suave sobre el cajón con el pie entero. Baja andando y termina las repeticiones antes de cambiar de pierna.",
+            "en": "Start with a low, stable box. Stand on one leg and bend your knee. Swing your arms, jump and land softly on the box with your whole foot. Step down and finish your reps before switching legs."
           },
           "muscles": { "es": "Explosividad unilateral", "en": "Unilateral explosiveness" },
           "difficulty_level": "advanced",

@@ -15,6 +15,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { localizeReps } from '@calistenia/core/lib/localize-reps'
 import { toast } from 'sonner'
 import { ChevronRight, Play, Footprints, StretchHorizontal } from 'lucide-react'
 import { Button } from '../ui/button'
@@ -501,7 +502,7 @@ export default function HomeTodayCard({ home, cardioLastSession }: HomeTodayCard
             {circuitCfg.exercises.slice(0, 3).map((ex, i) => (
               <li key={`${ex.exerciseId}-${i}`} className="flex h-8 items-center justify-between gap-3 border-t border-border text-sm last:border-b">
                 <span className="truncate">{localize(ex.name, locale)}</span>
-                <Meta className="shrink-0">{ex.workSecondsOverride ? `${ex.workSecondsOverride} s` : ex.reps ?? ''}</Meta>
+                <Meta className="shrink-0">{ex.workSecondsOverride ? `${ex.workSecondsOverride} s` : localizeReps(ex.reps, locale)}</Meta>
               </li>
             ))}
           </ul>

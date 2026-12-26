@@ -12,6 +12,7 @@ import type { Exercise, Workout, CircuitDefinition } from '@calistenia/core/type
 import type { TranslatableField } from '@calistenia/core/lib/i18n-db'
 import { localize } from '@calistenia/core/lib/i18n-db'
 import { useLocalize } from '@calistenia/core/hooks/useLocalize'
+import { localizeReps } from '@calistenia/core/lib/localize-reps'
 import WarmupCooldownPrompt from '../components/session/WarmupCooldownPrompt'
 import CircuitBuilder from '../components/circuit/CircuitBuilder'
 import { useCircuitSession } from '../contexts/CircuitSessionContext'
@@ -66,7 +67,7 @@ const CAT_TEXT: Record<string, string> = {
 
 function catalogToExercise(cat: CatalogExercise, locale = 'es'): Exercise {
   return {
-    id: cat.id, name: localize(cat.name, locale), sets: cat.sets, reps: cat.reps,
+    id: cat.id, name: localize(cat.name, locale), sets: cat.sets, reps: localizeReps(cat.reps, locale),
     rest: cat.rest, muscles: localize(cat.muscles, locale), note: localize(cat.note, locale),
     youtube: cat.youtube, priority: cat.priority,
     isTimer: cat.isTimer, timerSeconds: cat.timerSeconds,
@@ -430,7 +431,7 @@ export default function FreeSessionPage() {
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <span className="text-[10px] text-muted-foreground truncate">{l(ex.muscles) || t('freeSession.general')}</span>
                         <span className="text-[10px] text-muted-foreground/40">·</span>
-                        <span className="text-[10px] font-mono text-muted-foreground shrink-0">{ex.sets}×{ex.reps}</span>
+                        <span className="text-[10px] font-mono text-muted-foreground shrink-0">{ex.sets}×{localizeReps(ex.reps, i18n.language)}</span>
                       </div>
                     </div>
 
@@ -661,7 +662,7 @@ const QueueList = memo(function QueueList({
   onMoveDown: (i: number) => void
   onRemove: (i: number) => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const l = useLocalize()
   return (
     <div className="space-y-0.5" role="list" aria-label={t('freeSession.exercisesInSession')}>
@@ -674,7 +675,7 @@ const QueueList = memo(function QueueList({
           <span className="font-mono text-[10px] text-muted-foreground w-4 text-right shrink-0">{idx + 1}</span>
           <div className="flex-1 min-w-0">
             <div className="text-[13px] font-medium truncate leading-tight">{l(ex.name)}</div>
-            <div className="text-[10px] text-muted-foreground font-mono">{ex.sets}×{ex.reps}</div>
+            <div className="text-[10px] text-muted-foreground font-mono">{ex.sets}×{localizeReps(ex.reps, i18n.language)}</div>
           </div>
           <div className="flex items-center gap-0.5 opacity-50 group-hover:opacity-100 transition-opacity">
             <button

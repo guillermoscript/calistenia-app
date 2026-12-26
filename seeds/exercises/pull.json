@@ -14,8 +14,8 @@
           "name": { "es": "Suspensión en Barra", "en": "Dead Hang" },
           "slug": "dead-hang",
           "description": {
-            "es": "Agarre pasivo colgado de la barra con brazos completamente extendidos. Trabaja fuerza de agarre y descompresión espinal.",
-            "en": "Passive hang from the bar with fully extended arms. Builds grip strength and spinal decompression."
+            "es": "Agarra la barra con las manos al ancho de los hombros. Cuélgate con los brazos estirados y los pies en el aire. Relaja la espalda y respira despacio. Baja con cuidado cuando el agarre empiece a fallar.",
+            "en": "Hold the bar with your hands shoulder-width apart. Hang with straight arms and your feet off the floor. Relax your back and breathe slowly. Step down carefully when your grip starts to fail."
           },
           "muscles": { "es": "Agarre, descompresión espinal", "en": "Grip, spinal decompression" },
           "difficulty_level": "beginner",
@@ -101,8 +101,8 @@
           "tempo": { "pauseTop": 1 },
           "media": { "sequence": "sequence.webp", "muscles": "muscles.webp", "thumbnail": "thumbnail.webp" },
           "description": {
-            "es": "Dominada con agarre prono a la anchura de los hombros. Sube hasta que la barbilla pase la barra sin balanceo.",
-            "en": "Pull-up with pronated grip at shoulder width. Pull until your chin clears the bar without swinging."
+            "es": "Cuélgate con las palmas hacia delante y las manos al ancho de los hombros. Baja los hombros y aprieta el abdomen. Tira hasta que la barbilla pase la barra, sin balancearte. Baja con control hasta estirar los brazos.",
+            "en": "Hang with your palms facing away and your hands shoulder-width apart. Pull your shoulders down and brace your abs. Pull until your chin clears the bar without swinging. Lower with control until your arms are straight."
           },
           "muscles": { "es": "Dorsal, bíceps", "en": "Lats, biceps" },
           "difficulty_level": "intermediate",
@@ -121,8 +121,8 @@
           "name": { "es": "Chin-up (agarre supino)", "en": "Chin-up (supinated grip)" },
           "slug": "chin-up",
           "description": {
-            "es": "Dominada con palmas mirando hacia ti. Mayor activacion de biceps comparada con la dominada prona clasica.",
-            "en": "Pull-up with palms facing you. Greater biceps activation compared to the standard pronated pull-up."
+            "es": "Cuélgate de la barra con las palmas hacia ti y las manos al ancho de los hombros. Baja los hombros y aprieta el abdomen. Tira hasta que la barbilla pase la barra, con los codos cerca del cuerpo. Baja con control hasta estirar los brazos.",
+            "en": "Hang from the bar with your palms facing you and your hands shoulder-width apart. Pull your shoulders down and brace your abs. Pull until your chin clears the bar, keeping your elbows close to your body. Lower with control until your arms are straight."
           },
           "muscles": { "es": "Bíceps, dorsal", "en": "Biceps, lats" },
           "difficulty_level": "intermediate",
@@ -181,8 +181,8 @@
           "name": { "es": "Wide Grip Pull-up", "en": "Wide Grip Pull-up" },
           "slug": "wide-grip-pull-up",
           "description": {
-            "es": "Dominada con agarre mas ancho que los hombros. Mayor enfasis en el dorsal ancho y el redondo mayor.",
-            "en": "Pull-up with a grip wider than shoulder width. Greater emphasis on the lats and teres major."
+            "es": "Agarra la barra con las palmas hacia delante y las manos más abiertas que los hombros. Cuélgate y baja los hombros. Tira llevando los codos hacia abajo hasta que la barbilla pase la barra. Baja con control sin balancearte.",
+            "en": "Hold the bar with your palms facing away and your hands wider than your shoulders. Hang and pull your shoulders down. Drive your elbows down until your chin clears the bar. Lower with control without swinging."
           },
           "muscles": { "es": "Dorsal, redondo mayor", "en": "Lats, teres major" },
           "difficulty_level": "intermediate",
@@ -201,8 +201,8 @@
           "name": { "es": "Dominadas en Anillas", "en": "Ring Pull-up" },
           "slug": "ring-pull-up",
           "description": {
-            "es": "Dominada en anillas que permite rotacion libre de las munyecas. Requiere mayor estabilizacion que en barra fija.",
-            "en": "Pull-up on rings allowing free wrist rotation. Requires greater stabilization than on a fixed bar."
+            "es": "Cuélgate de las anillas con los brazos estirados y las palmas hacia delante. Baja los hombros y aprieta el abdomen. Tira dejando que las manos giren de forma natural hasta que la barbilla pase las anillas. Baja con control y mantén las anillas quietas.",
+            "en": "Hang from the rings with straight arms and your palms facing away. Pull your shoulders down and brace your abs. Pull, letting your hands rotate naturally, until your chin passes the rings. Lower with control and keep the rings steady."
           },
           "muscles": { "es": "Dorsal, biceps, estabilizadores", "en": "Lats, biceps, stabilizers" },
           "difficulty_level": "intermediate",
@@ -281,8 +281,8 @@
           "name": { "es": "Towel Pull-up", "en": "Towel Pull-up" },
           "slug": "towel-pull-up",
           "description": {
-            "es": "Dominada agarrando una toalla colgada de la barra. Incrementa drasticamente la demanda de fuerza de agarre.",
-            "en": "Pull-up gripping a towel draped over the bar. Drastically increases grip strength demand."
+            "es": "Pasa una toalla resistente por encima de la barra y comprueba que aguanta. Sujeta un extremo con cada mano. Aprieta fuerte, baja los hombros y tira hasta que la barbilla llegue a la altura de las manos. Baja despacio sin soltar el agarre.",
+            "en": "Drape a strong towel over the bar and check that it holds. Grip one end in each hand. Squeeze hard, pull your shoulders down and pull until your chin reaches your hands. Lower slowly without losing your grip."
           },
           "muscles": { "es": "Dorsal, agarre, biceps", "en": "Lats, grip, biceps" },
           "difficulty_level": "advanced",
@@ -341,8 +341,8 @@
           "name": { "es": "One-Arm Pull-up Progresion", "en": "One-Arm Pull-up Progression" },
           "slug": "one-arm-pull-up-progression",
           "description": {
-            "es": "Variantes asistidas hacia la dominada a un brazo: negativas a un brazo, agarre de munyeca, o asistencia con banda.",
-            "en": "Assisted variants toward the one-arm pull-up: one-arm negatives, wrist grip, or band assistance."
+            "es": "Elige una ayuda: una banda, sujetar la muñeca con la otra mano o hacer solo la bajada. Cuélgate y activa el hombro del brazo que trabaja. Sube con la menor ayuda posible. Baja despacio con ese brazo y cambia de lado.",
+            "en": "Choose your assistance: a band, holding your wrist with your other hand, or lowering only. Hang and engage the shoulder of your working arm. Pull up with as little help as possible. Lower slowly with that arm and switch sides."
           },
           "muscles": { "es": "Dorsal unilateral", "en": "Unilateral lats" },
           "difficulty_level": "advanced",
@@ -361,8 +361,8 @@
           "name": { "es": "Dominada a Un Brazo (pronación)", "en": "One-Arm Pull-up" },
           "slug": "one-arm-pull-up",
           "description": {
-            "es": "Dominada completa con un solo brazo. Uno de los movimientos de tiron mas avanzados en calistenia.",
-            "en": "Full pull-up with a single arm. One of the most advanced pulling movements in calisthenics."
+            "es": "Cuélgate de una mano, con la palma hacia delante. Activa el hombro y aprieta el abdomen para no girar. Tira llevando el codo hacia las costillas hasta que la barbilla pase la barra. Baja despacio, cambia de brazo y para si notas dolor en el codo.",
+            "en": "Hang from one hand with your palm facing away. Engage your shoulder and brace your abs so you do not spin. Pull your elbow towards your ribs until your chin clears the bar. Lower slowly, switch arms and stop if your elbow hurts."
           },
           "muscles": { "es": "Dorsal unilateral completo", "en": "Full unilateral lats" },
           "difficulty_level": "advanced",
@@ -473,8 +473,8 @@
           "name": { "es": "Muscle-up x5 Flow", "en": "Muscle-up x5 Flow" },
           "slug": "muscle-up-x5-flow",
           "description": {
-            "es": "Cinco muscle-ups encadenados sin pausa. Trabaja la resistencia y fluidez en la transicion.",
-            "en": "Five muscle-ups chained without pause. Trains endurance and fluidity in the transition."
+            "es": "Cuélgate de la barra con los hombros activos. Haz un muscle-up limpio: tira explosivo, pasa los codos por encima y empuja. Baja con control y usa ese ritmo para enlazar el siguiente. Completa cinco seguidos y para si se rompe la técnica.",
+            "en": "Hang from the bar with active shoulders. Do a clean muscle-up: pull explosively, move your elbows over the bar and push. Lower with control and use that rhythm to link the next one. Complete five in a row and stop if your form breaks."
           },
           "muscles": { "es": "Tiron y empuje, resistencia", "en": "Pull and push endurance" },
           "difficulty_level": "advanced",
@@ -493,8 +493,8 @@
           "name": { "es": "Muscle-up con Lastre", "en": "Weighted Muscle-up" },
           "slug": "weighted-muscle-up",
           "description": {
-            "es": "Muscle-up con peso adicional. Progresion de fuerza maxima para la transicion y el empuje.",
-            "en": "Muscle-up with added weight. Maximum strength progression for the transition and push phase."
+            "es": "Ponte un chaleco o cinturón con un peso ligero. Cuélgate y tira explosivo hasta llevar la barra a la parte baja del pecho. Pasa los codos por encima e inclina el torso hacia delante. Empuja hasta estirar los brazos y baja con control.",
+            "en": "Put on a vest or belt with a light weight. Hang and pull explosively until the bar reaches your lower chest. Move your elbows over the bar and lean your torso forward. Push until your arms are straight and lower with control."
           },
           "muscles": { "es": "Fuerza maxima, tiron y empuje", "en": "Max strength, pull and push" },
           "difficulty_level": "advanced",

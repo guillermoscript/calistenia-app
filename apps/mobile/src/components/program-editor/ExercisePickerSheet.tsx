@@ -20,6 +20,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { useLocalize } from '@calistenia/core/hooks/useLocalize'
+import { localizeReps } from '@calistenia/core/lib/localize-reps'
 import { useCatalogExerciseList } from '@calistenia/core/hooks/useExerciseCatalog'
 import { CATALOG_CATEGORIES, type CatalogExercise } from '@calistenia/core/lib/exerciseCatalog'
 import type { EditorExercise } from '@calistenia/core/hooks/useProgramEditor'
@@ -34,7 +35,7 @@ interface ExercisePickerSheetProps {
 }
 
 export function ExercisePickerSheet({ visible, onClose, onAdd }: ExercisePickerSheetProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const l = useLocalize()
   const { exercises: catalog } = useCatalogExerciseList()
   const [query, setQuery] = useState('')
@@ -94,7 +95,7 @@ export function ExercisePickerSheet({ visible, onClose, onAdd }: ExercisePickerS
             {l(ex.name)}
           </Text>
           <Text className="mt-0.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground" numberOfLines={1}>
-            {String(ex.sets)}×{ex.reps} · {l(ex.muscles)}
+            {String(ex.sets)}×{localizeReps(ex.reps, i18n.language)} · {l(ex.muscles)}
           </Text>
         </View>
         <View

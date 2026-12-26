@@ -8,7 +8,7 @@ import type { Step } from '@calistenia/core/lib/session-machine'
 import type { Workout } from '@calistenia/core/types'
 import { Button } from '../ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '../ui/sheet'
-import { Thumb, VideoButton } from './ExerciseMedia'
+import { HowToButton, Thumb, VideoButton } from './ExerciseMedia'
 import { CueChips } from './CueToggles'
 import { cn } from '../../lib/utils'
 import { introCues } from '../../lib/training-cues'
@@ -162,7 +162,7 @@ export default function SessionIntro({ workout, steps, onStart }: SessionIntroPr
                     <div className="text-[12px] leading-snug text-foreground/80">
                       {t('session.introRestLine', { seconds: s.exercise.rest })}
                     </div>
-                    <VideoButton exercise={s.exercise} label={t('session.introHowTo')} />
+                    <HowToButton exercise={s.exercise} label={t('session.introHowTo')} />
                   </div>
                 )}
               </div>

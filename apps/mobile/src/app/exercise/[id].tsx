@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { Image } from 'expo-image'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
+import { localizeReps } from '@calistenia/core/lib/localize-reps'
 import { ArrowLeft, ChevronRight, ExternalLink } from 'lucide-react-native'
 
 import { Text } from '@/components/ui/text'
@@ -144,7 +145,7 @@ export default function ExerciseDetailScreen() {
 
                 <View className="flex-row gap-4 rounded-lg bg-muted/40 px-4 py-3">
                   <Stat label={t('common.sets')} value={String(ex.sets)} />
-                  <Stat label={t('common.reps')} value={ex.reps} />
+                  <Stat label={t('common.reps')} value={localizeReps(ex.reps, locale)} />
                   <Stat label={t('common.rest')} value={`${ex.rest}s`} />
                 </View>
               </CardContent>
