@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import raw from '../data/exercise-3d.json'
 import catalog from '../data/exercise-catalog.json'
 import { buildCatalogIndex, type RawCatalog } from './catalogIndex'
-import { explanationSteps, findExercise3d, type Exercise3dData } from './exercise3d'
+import { explanationSteps, findExercise3d, parseStageEvent, type Exercise3dData } from './exercise3d'
 
 const data = raw as unknown as Exercise3dData
 const index = buildCatalogIndex(catalog as unknown as RawCatalog)
@@ -57,5 +57,17 @@ describe('explanationSteps', () => {
   })
   it('no corta decimales ni rangos', () => {
     expect(explanationSteps('Aguanta 2.5 s con 5-10 kg.')).toEqual(['Aguanta 2.5 s con 5-10 kg.'])
+  })
+})
+
+describe('parseStageEvent', () => {
+  it('entiende los avisos de la página 3D', () => {
+    expect(parseStageEvent('{"type":"boot"}')).toEqual({ type: 'boot' })
+    expect(parseStageEvent('{"type":"ready","clip":"sit-up"}')).toEqual({ type: 'ready', clip: 'sit-up' })
+  })
+  it('ignora mensajes ajenos o rotos', () => {
+    expect(parseStageEvent('hola')).toBeNull()
+    expect(parseStageEvent('null')).toBeNull()
+    expect(parseStageEvent('{"type":"ready"}')).toBeNull()
   })
 })

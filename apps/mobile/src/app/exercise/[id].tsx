@@ -12,7 +12,10 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Kicker } from '@/components/ui/kicker'
 import { ImageViewer } from '@/components/ui/image-viewer'
+import ExerciseGuide from '@/components/exercise3d/ExerciseGuide'
+import ExercisePreview from '@/components/exercise3d/ExercisePreview'
 import { getCatalogExercise } from '@/lib/catalog'
+import { useExercise3d } from '@calistenia/core/hooks/useExercise3d'
 import { getExerciseMedia } from '@calistenia/core/lib/exerciseMedia'
 import { getCatalogStaticMedia } from '@calistenia/core/lib/catalogMedia'
 import { localize, type TranslatableField } from '@calistenia/core/lib/i18n-db'
@@ -70,6 +73,8 @@ export default function ExerciseDetailScreen() {
         },
       )
     : null
+  const { model } = useExercise3d(ex?.id, ex ? localize(ex.name, locale) : undefined)
+  const [guideOpen, setGuideOpen] = useState(false)
   const [viewer, setViewer] = useState<{ uri: string; label: string } | null>(null)
 
   return (
@@ -88,7 +93,17 @@ export default function ExerciseDetailScreen() {
           <Text className="py-10 text-center text-muted-foreground">{t('common.noResults')}</Text>
         ) : (
           <>
-            {!!media?.sequence && (
+            {model && (
+              <ExercisePreview
+                model={model}
+                name={localize(ex.name, locale)}
+                paused={guideOpen}
+                onPress={() => setGuideOpen(true)}
+              />
+            )}
+
+            {/* Con animación 3D, la secuencia de fotos sobra. */}
+            {!model && !!media?.sequence && (
               <Pressable
                 onPress={() => setViewer({ uri: media.sequence!, label: localize(ex.name, locale) })}
                 accessibilityRole="imagebutton"
@@ -254,6 +269,13 @@ export default function ExerciseDetailScreen() {
         )}
       </ScrollView>
 
+      {guideOpen && ex && (
+        <ExerciseGuide
+          exercise={{ id: ex.id, name: localize(ex.name, locale), muscles: localize(ex.muscles, locale), note: localize(ex.note, locale) }}
+          onClose={() => setGuideOpen(false)}
+          onVideo={openYoutube}
+        />
+      )}
       <ImageViewer uri={viewer?.uri ?? null} label={viewer?.label} onClose={() => setViewer(null)} />
     </SafeAreaView>
   )

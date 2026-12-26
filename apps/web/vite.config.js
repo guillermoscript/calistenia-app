@@ -145,6 +145,11 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        // La escena 3D suelta que abre la app nativa en un WebView.
+        'exercise-3d-embed': path.resolve(__dirname, 'exercise-3d-embed.html'),
+      },
       output: {
         // Rolldown extrae el singleton de PocketBase a un chunk compartido y
         // puede ejecutarlo antes que init-core; esto fuerza orden de declaración.

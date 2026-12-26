@@ -61,6 +61,35 @@ export function findExercise3d(ref: ExerciseRef, data: Exercise3dData, index: Ca
   return { clip, exact: !close, ...data.clips[clip] }
 }
 
+/** Página de la web que pinta solo la escena; la app nativa la abre en un WebView. */
+export const EXERCISE_3D_EMBED_PATH = '/exercise-3d-embed.html'
+
+/** Lo que la app manda a esa página. Va entero cada vez: la página aplica lo que cambie. */
+export interface Exercise3dStageState {
+  clip: string
+  /** Cuánto trabaja cada músculo, en el orden de `Exercise3dClip.muscles`. */
+  shares: number[]
+  interactive: boolean
+  paused: boolean
+  speed: number
+  /** 0 = todos; 1 = el primero… */
+  muscle: number
+  mistake: { id: string; region: string } | null
+  wrong: boolean
+}
+
+/** Lo que la página contesta: lista para recibir estado, clip en pantalla o fallo. */
+export type Exercise3dStageEvent = { type: 'boot' } | { type: 'ready' | 'error'; clip: string }
+
+export function parseStageEvent(raw: string): Exercise3dStageEvent | null {
+  try {
+    const event = JSON.parse(raw)
+    if (event?.type === 'boot') return { type: 'boot' }
+    if ((event?.type === 'ready' || event?.type === 'error') && typeof event.clip === 'string') return { type: event.type, clip: event.clip }
+  } catch { /* mensaje ajeno */ }
+  return null
+}
+
 let _data: Exercise3dData | null = null
 let _pending: Promise<Exercise3dData> | null = null
 
