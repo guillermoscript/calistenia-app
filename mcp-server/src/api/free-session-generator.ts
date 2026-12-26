@@ -21,6 +21,7 @@ interface CatalogExercise {
   isTimer?: boolean;
   timerSeconds?: number;
   source?: string;
+  duplicate_of?: string;
 }
 
 let exerciseCatalog: CatalogExercise[] = [];
@@ -97,7 +98,7 @@ const searchExercisesTool = tool({
   execute: async ({ category, muscles, equipment, difficulty, include_gym, limit }) => {
     loadCatalog();
 
-    let results = [...exerciseCatalog];
+    let results = exerciseCatalog.filter((ex) => !ex.duplicate_of);
 
     // Calisthenics-first: drop gym exercises unless explicitly requested
     // (either include_gym or searching by a gym equipment id).

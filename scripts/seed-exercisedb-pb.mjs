@@ -65,7 +65,7 @@ function buildPayload(ex) {
     youtube: ex.youtube_query || "",
     priority: "secondary",
     source: "exercisedb",
-    status: "official",
+    status: ex.duplicate_of ? "hidden" : "official",
   };
 }
 

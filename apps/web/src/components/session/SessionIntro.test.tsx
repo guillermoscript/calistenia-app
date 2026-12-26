@@ -7,7 +7,7 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (k: string) => k }),
 }))
 vi.mock('@calistenia/core/lib/duration', () => ({ calculateWorkoutDuration: () => 30 }))
-vi.mock('./ExerciseMedia', () => ({ Thumb: () => null, VideoButton: () => null }))
+vi.mock('./ExerciseMedia', () => ({ HowToButton: () => null, Thumb: () => null, VideoButton: () => null }))
 
 const tick = vi.fn()
 const go = vi.fn()

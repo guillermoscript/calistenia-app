@@ -16,12 +16,16 @@ import { Button } from '../components/ui/button'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../components/ui/tabs'
 import { Skeleton } from '../components/ui/skeleton'
 import { ArrowLeftIcon } from '../components/icons/nav-icons'
+import ExerciseStage from '../components/exercise3d/ExerciseStage'
+import ExerciseGuide from '../components/exercise3d/ExerciseGuide'
+import { useExercise3d } from '@calistenia/core/hooks/useExercise3d'
 import ImageLightbox, { ZoomHint } from '../components/ImageLightbox'
 import type { Priority } from '@calistenia/core/types'
 import type { TranslatableField } from '@calistenia/core/lib/i18n-db'
 import { inferCategory, type CatalogExercise } from '@calistenia/core/lib/exerciseCatalog'
 import { fetchCatalogExercise } from '@calistenia/core/lib/catalogRecords'
 import { useLocalize } from '@calistenia/core/hooks/useLocalize'
+import { localizeReps } from '@calistenia/core/lib/localize-reps'
 import { pbCatalogEditUrl } from '../lib/pocketbase-admin'
 import { CANONICAL_ANALYTICS_EVENTS, trackCanonicalEvent } from '@calistenia/core/lib/analytics'
 
@@ -196,7 +200,7 @@ function ChevronRightIcon({ className }: { className?: string }) {
 // ── Component ────────────────────────────────────────────────────────────────
 
 export default function ExerciseDetailPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const l = useLocalize()
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
@@ -290,6 +294,9 @@ export default function ExerciseDetailPage() {
     if (!exercise) return []
     return getExerciseEquipment({ name: l(exercise.name), note: l(exercise.note) })
   }, [exercise, l])
+
+  const [showGuide, setShowGuide] = useState(false)
+  const { model } = useExercise3d(exercise?.slug || exercise?.id, exercise ? l(exercise.name) : undefined)
 
   if (loading) {
     return (
@@ -447,7 +454,22 @@ export default function ExerciseDetailPage() {
         </div>
 
         {/* Media - shown on right on desktop */}
-        <div className="md:w-[320px] shrink-0">
+        <div className="md:w-[360px] shrink-0">
+          {model && (
+            <div className="rounded-2xl border border-border bg-card overflow-hidden mb-3">
+              <ExerciseStage
+                model={model}
+                interactive
+                paused={showGuide}
+                className="h-72 bg-[radial-gradient(circle_at_50%_40%,hsl(var(--muted))_0%,hsl(var(--card))_75%)]"
+              />
+              <div className="p-2.5">
+                <Button variant="limeSolid" onClick={() => setShowGuide(true)} className="w-full h-11 text-[14px] font-semibold">
+                  {t('exercise3d.howTo')}
+                </Button>
+              </div>
+            </div>
+          )}
           {sequenceUrl ? (
             <button
               type="button"
@@ -507,7 +529,7 @@ export default function ExerciseDetailPage() {
                 preload="metadata"
               />
             </div>
-          ) : (
+          ) : model ? null : (
             <div className="rounded-xl bg-muted/50 h-48 flex items-center justify-center">
               <svg className="size-12 text-muted-foreground/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <rect x="3" y="8" width="4" height="8" rx="1" />
@@ -531,6 +553,13 @@ export default function ExerciseDetailPage() {
           )}
         </div>
       </div>
+
+      {showGuide && (
+        <ExerciseGuide
+          exercise={{ id: exercise.slug || exercise.id, name: l(exercise.name), muscles: l(exercise.muscles), note: l(exercise.note) }}
+          onClose={() => setShowGuide(false)}
+        />
+      )}
 
       <ImageLightbox src={lightbox?.src ?? null} alt={lightbox?.alt ?? ''} onClose={() => setLightbox(null)} />
 
@@ -637,7 +666,7 @@ export default function ExerciseDetailPage() {
             </div>
             <div className="rounded-xl bg-muted/60 p-5 text-center">
               <div className="text-[10px] font-mono tracking-widest text-muted-foreground mb-2 uppercase">{t('common.reps')}</div>
-              <div className="text-2xl font-bebas text-lime-400">{exercise.reps}</div>
+              <div className="text-2xl font-bebas text-lime-400">{localizeReps(exercise.reps, i18n.language)}</div>
             </div>
             <div className="rounded-xl bg-muted/60 p-5 text-center">
               <div className="text-[10px] font-mono tracking-widest text-muted-foreground mb-2 uppercase">{t('common.rest')}</div>
@@ -821,7 +850,7 @@ export default function ExerciseDetailPage() {
                           relCatStyle.text, relCatStyle.bg, relCatStyle.border
                         )}
                       >
-                        {rel.category.toUpperCase()}
+                        {t(`exerciseDetail.category.${rel.category}`).toUpperCase()}
                       </Badge>
                     )}
                     {rel.difficulty && relDiffStyle && (
