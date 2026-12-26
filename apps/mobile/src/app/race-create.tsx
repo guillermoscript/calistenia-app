@@ -1,12 +1,13 @@
 /** Crear carrera — port móvil del CreateRaceDialog web (sin RouteDrawer v1). */
 import { useState } from 'react'
-import { View, ScrollView, Pressable, TextInput, Switch } from 'react-native'
+import { View, Pressable, TextInput, Switch } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { X } from 'lucide-react-native'
 import * as Location from 'expo-location'
 import { Text } from '@/components/ui/text'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { cn } from '@/lib/utils'
 import { haptics } from '@/lib/haptics'
 import { createRace } from '@/lib/race/raceApi'
@@ -72,7 +73,7 @@ export default function RaceCreateScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top', 'bottom']}>
-      <ScrollView contentContainerClassName="px-4 pb-10 gap-5" keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
+      <FormScrollView contentContainerClassName="px-4 pb-10 gap-5" keyboardDismissMode="on-drag">
         <View className="flex-row items-start justify-between pt-2">
           <Text className="font-bebas text-4xl leading-none text-foreground">{t('race.create')}</Text>
           <Pressable onPress={() => router.back()} className="rounded-full bg-muted/60 p-2 active:opacity-70">
@@ -183,7 +184,7 @@ export default function RaceCreateScreen() {
         >
           <Text className="font-bebas text-xl uppercase tracking-widest text-zinc-900">{t('race.create')}</Text>
         </Pressable>
-      </ScrollView>
+      </FormScrollView>
     </SafeAreaView>
   )
 }

@@ -1,7 +1,6 @@
 /** Registro de ayunos: los tiempos se calculan desde fechas persistidas. */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, AppState, Modal, Platform, Pressable, ScrollView, View } from 'react-native'
-import { KeyboardAvoidingView, KeyboardProvider } from 'react-native-keyboard-controller'
+import { ActivityIndicator, Alert, AppState, Modal, Pressable, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Check, ChevronRight, Clock3, Pencil, Target, Trash2, X } from 'lucide-react-native'
 import { useTranslation } from 'react-i18next'
@@ -10,6 +9,7 @@ import { Kicker } from '@/components/ui/kicker'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { DisclosureChevron } from '@/components/ui/disclosure-chevron'
+import { FormScrollView } from '@/components/ui/form-scroll-view'
 import { LinkRow, PrimaryAction, TextAction, TodayCard, TodayKicker, TodayTitle } from '@/components/home/today-parts'
 import ProgressRing from '@/components/nutrition/ProgressRing'
 import { useThemeColors } from '@/lib/theme'
@@ -123,28 +123,24 @@ function FastingEditor({ editor, fasting, onClose, defaultHours }: Props & { edi
 
   return (
     <Modal visible animationType="slide" onRequestClose={() => { if (!busy) onClose() }}>
-      <KeyboardProvider>
-        <SafeAreaView className="flex-1 bg-background">
-          <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-            <View className="flex-row items-center justify-between border-b border-border px-5 py-4">
-              <Text className="flex-1 font-bebas text-3xl text-foreground">{t(titleKey)}</Text>
-              <Button variant="ghost" size="icon" disabled={busy} accessibilityLabel={t('fasting.close')} onPress={onClose}><X size={22} color="#a3e635" /></Button>
-            </View>
-            <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="p-5 gap-6 pb-10">
-              <Text className="text-sm text-muted-foreground">{t('fasting.localTimeHint')}</Text>
-              {editor.mode !== 'finish' && <DateTimeFields value={start} onChange={setStart} label={t('fasting.startedAt')} disabled={busy} />}
-              {hasEnd && <DateTimeFields value={end} onChange={setEnd} label={t('fasting.endedAt')} disabled={busy} />}
-              {editor.mode !== 'finish' && <View className="gap-2"><Kicker>{t('fasting.durationGoal')}</Kicker><Input accessibilityLabel={t('fasting.durationGoal')} value={hours} onChangeText={setHours} keyboardType="decimal-pad" editable={!busy} className="h-12 font-mono" /><Text className="text-xs text-muted-foreground">{t('fasting.customHint')}</Text></View>}
-              <View className="gap-2"><Kicker>{t('fasting.notes')}</Kicker><Input accessibilityLabel={t('fasting.notes')} value={notes} onChangeText={setNotes} placeholder={t('fasting.notesPlaceholder')} multiline textAlignVertical="top" maxLength={2000} editable={!busy} className="h-28 py-3" /></View>
-              {editor.mode === 'finish' && <Text className="text-sm text-muted-foreground">{t('fasting.finishHint')}</Text>}
-              {editor.mode !== 'finish' && parseFastingGoalHours(hours) >= 24 && <Text className="text-xs leading-5 text-muted-foreground">{t('fasting.extendedNotice')}</Text>}
-              {error && <Text accessibilityRole="alert" className="text-sm text-red-500">{t(error)}</Text>}
-              <Button size="lg" variant="limeSolid" disabled={busy} onPress={() => { void save() }}><Text>{t(busy ? 'fasting.saving' : 'fasting.save')}</Text></Button>
-              <Button size="lg" variant="outline" disabled={busy} onPress={onClose}><Text>{t('fasting.cancel')}</Text></Button>
-            </ScrollView>
-          </KeyboardAvoidingView>
-        </SafeAreaView>
-      </KeyboardProvider>
+      <SafeAreaView className="flex-1 bg-background">
+        <View className="flex-row items-center justify-between border-b border-border px-5 py-4">
+          <Text className="flex-1 font-bebas text-3xl text-foreground">{t(titleKey)}</Text>
+          <Button variant="ghost" size="icon" disabled={busy} accessibilityLabel={t('fasting.close')} onPress={onClose}><X size={22} color="#a3e635" /></Button>
+        </View>
+        <FormScrollView contentContainerClassName="p-5 gap-6 pb-10">
+          <Text className="text-sm text-muted-foreground">{t('fasting.localTimeHint')}</Text>
+          {editor.mode !== 'finish' && <DateTimeFields value={start} onChange={setStart} label={t('fasting.startedAt')} disabled={busy} />}
+          {hasEnd && <DateTimeFields value={end} onChange={setEnd} label={t('fasting.endedAt')} disabled={busy} />}
+          {editor.mode !== 'finish' && <View className="gap-2"><Kicker>{t('fasting.durationGoal')}</Kicker><Input accessibilityLabel={t('fasting.durationGoal')} value={hours} onChangeText={setHours} keyboardType="decimal-pad" editable={!busy} className="h-12 font-mono" /><Text className="text-xs text-muted-foreground">{t('fasting.customHint')}</Text></View>}
+          <View className="gap-2"><Kicker>{t('fasting.notes')}</Kicker><Input accessibilityLabel={t('fasting.notes')} value={notes} onChangeText={setNotes} placeholder={t('fasting.notesPlaceholder')} multiline textAlignVertical="top" maxLength={2000} editable={!busy} className="h-28 py-3" /></View>
+          {editor.mode === 'finish' && <Text className="text-sm text-muted-foreground">{t('fasting.finishHint')}</Text>}
+          {editor.mode !== 'finish' && parseFastingGoalHours(hours) >= 24 && <Text className="text-xs leading-5 text-muted-foreground">{t('fasting.extendedNotice')}</Text>}
+          {error && <Text accessibilityRole="alert" className="text-sm text-red-500">{t(error)}</Text>}
+          <Button size="lg" variant="limeSolid" disabled={busy} onPress={() => { void save() }}><Text>{t(busy ? 'fasting.saving' : 'fasting.save')}</Text></Button>
+          <Button size="lg" variant="outline" disabled={busy} onPress={onClose}><Text>{t('fasting.cancel')}</Text></Button>
+        </FormScrollView>
+      </SafeAreaView>
     </Modal>
   )
 }
