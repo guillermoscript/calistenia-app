@@ -2,13 +2,15 @@ import { useCallback, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePausableCountdown } from '@calistenia/core/hooks/usePausableCountdown'
 import { formatCountdown, type CountdownCue } from '@calistenia/core/lib/countdown'
-import { PRIORITY_COLORS } from '@calistenia/core/lib/style-tokens'
 import type { Step } from '@calistenia/core/lib/session-machine'
+import { Check } from 'lucide-react'
 import { Button } from '../ui/button'
 import { cn } from '../../lib/utils'
 import * as notif from '../../lib/notifications'
 import { restCues } from '../../lib/training-cues'
 import { useResyncOnVisible } from '../../hooks/useResyncOnVisible'
+import { useCuePrefs } from '../../lib/cue-prefs'
+import { Thumb, VideoButton } from './ExerciseMedia'
 
 interface RestScreenProps {
   seconds: number
@@ -23,10 +25,15 @@ interface RestScreenProps {
   onManualSkip?: (secondsRemaining: number) => void
   savedRest?: number
   onAdjust?: (exerciseId: string, seconds: number) => void
+  /** La serie que se acaba de registrar, para confirmar que quedó guardada. */
+  savedSet?: { setNumber: number; reps: string } | null
+  /** El ejercicio que viene detrás del siguiente paso. */
+  laterStep?: Step | null
 }
 
-export default function RestScreen({ seconds: defaultSeconds, exerciseId, nextStep, onSkip, onManualSkip, savedRest, onAdjust }: RestScreenProps) {
+export default function RestScreen({ seconds: defaultSeconds, exerciseId, nextStep, onSkip, onManualSkip, savedRest, onAdjust, savedSet, laterStep }: RestScreenProps) {
   const { t } = useTranslation()
+  const { flash } = useCuePrefs()
   const initialSeconds = savedRest || defaultSeconds
   const touchStartX = useRef<number | null>(null)
   const hasNotifiedStart = useRef<boolean>(false)
@@ -82,108 +89,106 @@ export default function RestScreen({ seconds: defaultSeconds, exerciseId, nextSt
     if (exerciseId && onAdjust) onAdjust(exerciseId, newTotal)
   }
 
-  const pct  = progress
-  const ringR = 62
-  const ringSize = 148
-  const ringHalf = ringSize / 2
-  const ringStroke = 7
-  const circumference = 2 * Math.PI * ringR
-  const strokeOffset  = circumference * (1 - pct)
-  const isUrgent = remaining > 0 && remaining < 10
-
-  const ringColor = isUrgent ? 'hsl(var(--destructive))' : 'hsl(var(--lime))'
-  const glowColor = isUrgent ? 'hsl(0 84% 60% / 0.18)' : 'hsl(var(--lime) / 0.1)'
+  const size = 250
+  const stroke = 10
+  const r = (size - stroke) / 2
+  const circumference = 2 * Math.PI * r
+  // Los 3 últimos segundos son los que suenan: también son los que cambian de cara.
+  const isFinal = remaining > 0 && remaining <= 3
 
   return (
     <div
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="flex-1 flex flex-col items-center justify-center gap-7 px-6 select-none motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
+      className="relative flex-1 min-h-0 overflow-y-auto flex flex-col items-center px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] select-none motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
     >
       <style>{`
-        @keyframes restTickPulse {
-          0%   { transform: scale(1); }
-          15%  { transform: scale(1.03); }
-          100% { transform: scale(1); }
-        }
-        @keyframes restUrgentPulse {
-          0%, 100% { transform: scale(1); }
-          50% { transform: scale(1.02); }
+        @keyframes restFlash {
+          0%   { opacity: 0.25; }
+          100% { opacity: 0; }
         }
       `}</style>
 
-      <div className="text-[11px] tracking-[4px] text-muted-foreground uppercase font-mono">{t('session.resting')}</div>
-
-      <div
-        className="relative rounded-full transition-shadow duration-500"
-        style={{
-          width: ringSize, height: ringSize,
-          boxShadow: `0 0 36px ${glowColor}`,
-          animation: isUrgent ? 'restUrgentPulse 1s ease-in-out infinite' : undefined,
-        }}
-      >
-        <svg width={ringSize} height={ringSize} className="-rotate-90">
-          <circle cx={ringHalf} cy={ringHalf} r={ringR} fill="none"
-            stroke="hsl(var(--border))" strokeWidth={ringStroke} opacity="0.3" />
-          <circle
-            cx={ringHalf} cy={ringHalf} r={ringR} fill="none"
-            stroke={ringColor}
-            strokeWidth={ringStroke}
-            strokeDasharray={circumference}
-            strokeDashoffset={strokeOffset}
-            strokeLinecap="round"
-            style={{
-              transition: 'stroke-dashoffset 0.9s linear, stroke 0.3s',
-              willChange: 'stroke-dashoffset',
-            }}
-          />
-        </svg>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span
-            key={remaining}
-            className={cn(
-              'font-bebas tracking-[2px] leading-none tabular-nums text-[46px]',
-              isUrgent ? 'text-destructive' : 'text-foreground'
-            )}
-            style={{ animation: 'restTickPulse 0.3s cubic-bezier(0.22, 1, 0.36, 1)' }}
-          >
-            {formatCountdown(remaining)}
-          </span>
-        </div>
-      </div>
-
-      {nextStep && (
-        <div className="w-full max-w-[340px] bg-card border border-border rounded-xl px-4 py-3.5">
-          <div className="text-[9px] text-muted-foreground tracking-[3px] mb-2 uppercase font-mono">{t('common.next')}</div>
-          <div className={cn('h-0.5 rounded mb-2.5', PRIORITY_COLORS[nextStep.exercise.priority]?.stripe || 'bg-muted')} />
-          <div className="font-semibold text-[15px] mb-1">{nextStep.exercise.name}</div>
-          <div className="font-mono text-[12px] text-lime">
-            {nextStep.exercise.reps}
-            <span className="text-muted-foreground ml-2.5 text-[11px]">· {t('session.set')} {nextStep.setNumber}/{nextStep.totalSets}</span>
-          </div>
-          <div className="text-[12px] text-muted-foreground mt-1">{nextStep.exercise.muscles}</div>
-        </div>
+      {flash && isFinal && (
+        <div
+          key={`flash-${remaining}`}
+          aria-hidden
+          className="pointer-events-none absolute inset-0 motion-reduce:hidden"
+          style={{ background: 'radial-gradient(circle at 50% 40%, hsl(var(--lime)) 0%, transparent 62%)', animation: 'restFlash 0.9s ease-out both' }}
+        />
       )}
+      <span className="sr-only" aria-live="assertive">{isFinal ? remaining : ''}</span>
 
-      {/* Adjust rest time */}
-      <div className="flex gap-2">
-        <Button variant="outline" onClick={() => adjustTime(-15)}
-          className="font-mono text-[11px] text-muted-foreground hover:text-foreground h-11 px-4">-15s</Button>
-        <Button variant="outline" onClick={() => adjustTime(15)}
-          className="font-mono text-[11px] text-muted-foreground hover:text-foreground h-11 px-4">+15s</Button>
-        <Button variant="outline" onClick={() => adjustTime(30)}
-          className="font-mono text-[11px] text-muted-foreground hover:text-foreground h-11 px-4">+30s</Button>
+      <div className="relative flex-1 flex flex-col items-center justify-center gap-4 py-4">
+        {savedSet && (
+          <div className="flex items-center gap-1.5 text-[13px] font-semibold text-lime">
+            <Check className="size-4" aria-hidden />
+            {t('session.restSaved', { set: savedSet.setNumber, reps: savedSet.reps })}
+          </div>
+        )}
+        <div className={cn('text-[13px] tracking-[4px] uppercase font-mono', isFinal ? 'text-lime' : 'text-muted-foreground')}>
+          {isFinal ? t('session.introAlmost') : t('session.resting')}
+        </div>
+
+        <div className="relative" style={{ width: size, height: size }}>
+          {isFinal && <span aria-hidden className="absolute -inset-3 rounded-full border-2 border-lime/40" />}
+          <svg width={size} height={size} className="-rotate-90" aria-hidden>
+            <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="hsl(var(--border))" strokeWidth={stroke} opacity="0.5" />
+            <circle
+              cx={size / 2} cy={size / 2} r={r} fill="none"
+              stroke="hsl(var(--lime))" strokeWidth={stroke} strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={circumference * (1 - progress)}
+              style={{ transition: 'stroke-dashoffset 0.9s linear' }}
+            />
+          </svg>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className={cn(
+              'font-bebas leading-none tabular-nums',
+              isFinal ? 'text-lime text-[150px]' : 'text-foreground text-[92px]',
+            )}>
+              {isFinal ? remaining : formatCountdown(remaining)}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex gap-2.5">
+          <Button variant="outline" onClick={() => adjustTime(-15)} className="font-mono text-sm h-12 px-6 rounded-xl">−15 s</Button>
+          <Button variant="outline" onClick={() => adjustTime(15)} className="font-mono text-sm h-12 px-6 rounded-xl">+15 s</Button>
+        </div>
       </div>
 
-      <Button
-        variant="lime"
-        onClick={handleManualSkip}
-        className="font-mono text-[11px] tracking-[2px] px-8"
-      >
-        {t('session.skipRest')}
-      </Button>
-
-      <div className="text-[11px] text-muted-foreground/50 font-mono sm:hidden">{t('session.swipeToSkip')}</div>
+      <div className="relative w-full max-w-md flex flex-col gap-2.5">
+        {nextStep && (
+          <div className="rounded-2xl border border-border bg-card">
+            <div className="flex items-center gap-3 p-2.5">
+              <Thumb exercise={nextStep.exercise} className="size-16 shrink-0 rounded-xl" />
+              <div className="flex-1 min-w-0">
+                <div className="text-[11px] text-muted-foreground">{t('common.next')}</div>
+                <div className="text-base font-semibold truncate">{nextStep.exercise.name}</div>
+                <div className="text-[13px] text-lime">
+                  {t('session.setOf', { set: nextStep.setNumber, total: nextStep.totalSets })} · {nextStep.exercise.reps}
+                </div>
+              </div>
+              <VideoButton exercise={nextStep.exercise} />
+            </div>
+            {laterStep && (
+              <div className="flex justify-between gap-3 px-3.5 py-2.5 border-t border-border text-[13px] text-foreground/80">
+                <span className="truncate">{t('session.restLater', { name: laterStep.exercise.name })}</span>
+                <span className="font-mono shrink-0">{laterStep.totalSets}×{laterStep.exercise.reps}</span>
+              </div>
+            )}
+          </div>
+        )}
+        <Button
+          variant="outline"
+          onClick={handleManualSkip}
+          className="h-[60px] rounded-2xl border-lime text-lime hover:text-lime font-bebas text-[26px] tracking-[2px]"
+        >
+          {t('session.skipRest')}
+        </Button>
+        <div className="text-center text-[11px] text-muted-foreground font-mono sm:hidden">{t('session.swipeToSkip')}</div>
+      </div>
     </div>
   )
 }

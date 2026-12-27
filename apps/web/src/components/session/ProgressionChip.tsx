@@ -1,6 +1,6 @@
 import { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TrendingUp } from 'lucide-react'
+import { TrendingUp, X } from 'lucide-react'
 import type { Exercise, ExerciseLog } from '@calistenia/core/types'
 import {
   useProgressionSuggestion,
@@ -31,18 +31,19 @@ const ProgressionChip = memo(function ProgressionChip({ exercise, logs }: Progre
   const { userId } = useAuthState()
   const accept = useAcceptProgression()
   const [state, setState] = useState<'idle' | 'saving' | 'done' | 'failed'>('idle')
+  const [dismissed, setDismissed] = useState(false)
 
   const suggestion = useProgressionSuggestion(exercise, logs, {
     enabled: !!activeEnrollment?.auto_progress,
   })
 
-  if (!suggestion || !activeProgram || !userId) return null
+  if (dismissed || !suggestion || !activeProgram || !userId) return null
 
   const label = suggestion.kind === 'variant'
     ? t('progression.tryVariant', { name: suggestion.exerciseName })
     : suggestion.unit === 'seconds'
-      ? t('progression.suggestedSeconds', { sets: suggestion.sets, seconds: suggestion.to })
-      : t('progression.suggestedReps', { sets: suggestion.sets, reps: suggestion.to })
+      ? t('session.sugUpSeconds', { seconds: suggestion.to })
+      : t('session.sugUpReps', { sets: suggestion.sets, reps: suggestion.to })
 
   const onAccept = async (): Promise<void> => {
     if (state !== 'idle') return
@@ -58,18 +59,18 @@ const ProgressionChip = memo(function ProgressionChip({ exercise, logs }: Progre
   }
 
   return (
-    // El margen inferior va aquí y no en quien lo monta: el componente devuelve
-    // `null` la mayoría de las veces, así que un contenedor con margen fuera
-    // dejaría un hueco en blanco en todas las sesiones sin sugerencia.
-    <div className="flex items-center gap-2 px-3 py-2 mb-3 rounded-xl bg-lime/10 border border-lime/30">
+    <div className="flex items-center gap-2 pl-3.5 pr-1.5 py-2 rounded-2xl bg-lime/10 border border-lime/30">
       <TrendingUp className="w-4 h-4 shrink-0 text-lime" aria-hidden />
-      <span className="text-sm font-medium flex-1 min-w-0 truncate">{label}</span>
+      <div className="flex-1 min-w-0">
+        <div className="text-[15px] font-semibold">{label}</div>
+        <div className="text-xs text-muted-foreground">{t('session.sugWhy')}</div>
+      </div>
       <button
         type="button"
         onClick={onAccept}
         disabled={state !== 'idle'}
         className={cn(
-          'text-sm font-semibold px-3 py-1 rounded-lg shrink-0',
+          'text-sm font-semibold h-11 px-3.5 rounded-lg shrink-0',
           // `text-lime-foreground` y no blanco: sobre `--lime` en claro el
           // blanco da 2,33:1 y suspende contraste (#548).
           state === 'idle' && 'bg-lime text-lime-foreground active:scale-95',
@@ -81,6 +82,14 @@ const ProgressionChip = memo(function ProgressionChip({ exercise, logs }: Progre
           : state === 'failed'
             ? t('progression.failed')
             : t('progression.accept')}
+      </button>
+      <button
+        type="button"
+        onClick={() => setDismissed(true)}
+        aria-label={t('session.sugDismiss')}
+        className="size-11 shrink-0 flex items-center justify-center rounded-lg text-muted-foreground"
+      >
+        <X className="size-4" aria-hidden />
       </button>
     </div>
   )

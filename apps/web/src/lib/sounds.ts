@@ -3,6 +3,8 @@
  * Uses Web Audio API oscillators — no audio files needed.
  */
 
+import { getCuePrefs } from './cue-prefs'
+
 let _ctx: AudioContext | null = null
 
 function getCtx(): AudioContext {
@@ -22,6 +24,8 @@ function tone(
   gain: number = 0.5,
   type: OscillatorType = 'sine'
 ): void {
+  // El interruptor de sonido de la sesión calla todo: no se crea ni el contexto.
+  if (!getCuePrefs().sound) return
   const ctx = getCtx()
   const o = ctx.createOscillator()
   const g = ctx.createGain()
@@ -56,6 +60,13 @@ export function playGetReady(): void {
 export function playCountdownTick(): void {
   try {
     tone(1000, 0, 0.1, 0.8, 'square')
+  } catch {}
+}
+
+/** Long high beep — «¡ya!» at the end of the pre-session 3-2-1 */
+export function playGo(): void {
+  try {
+    tone(1500, 0, 0.45, 1.0, 'square')
   } catch {}
 }
 
@@ -129,7 +140,23 @@ export function playWorkPauseLong(): void {
 
 /** Try to vibrate the device */
 export function vibrate(pattern: number | number[] = [100]): void {
+  if (!getCuePrefs().vibrate) return
   try {
     navigator?.vibrate?.(pattern)
   } catch {}
+}
+
+/** ¿Puede este navegador decir la cuenta? Si no, quedan los tics. */
+export function canSpeak(): boolean {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window
+}
+
+/** Dice un número de la cuenta atrás. Respeta el interruptor de sonido. */
+export function speakCount(n: number, lang: string): void {
+  if (!getCuePrefs().sound || !canSpeak()) return
+  const utterance = new SpeechSynthesisUtterance(String(n))
+  utterance.lang = lang
+  utterance.rate = 1.1
+  window.speechSynthesis.cancel()
+  window.speechSynthesis.speak(utterance)
 }

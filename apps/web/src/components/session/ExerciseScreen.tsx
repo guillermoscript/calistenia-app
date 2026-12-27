@@ -1,15 +1,11 @@
 import { memo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Image } from 'lucide-react'
 import type { ExerciseLog, SetData } from '@calistenia/core/types'
 import type { Step } from '@calistenia/core/lib/session-machine'
 import { formatTempo, quickReps } from '@calistenia/core/lib/exercise-format'
-import { useExerciseMedia, hasResolvedMedia } from '@calistenia/core/hooks/useExerciseMedia'
 import ProgressionChip from './ProgressionChip'
-import YoutubeModal from '../YoutubeModal'
-import MediaViewer from '../MediaViewer'
-import Timer from '../Timer'
-import { Button } from '../ui/button'
+import { HelpCard } from './ExerciseMedia'
+import { SetTimerFooter, SetTimerRing, useSetTimer } from './SetTimer'
 import { Input } from '../ui/input'
 import { cn } from '../../lib/utils'
 
@@ -19,316 +15,256 @@ interface ExerciseScreenProps {
   logs?: ExerciseLog[]
 }
 
+const WEIGHT_STEP = 2.5
+const RPE_OPTIONS = [6, 7, 8, 9, 10]
+
 const ExerciseScreen = memo(function ExerciseScreen({ step, onLogged, logs = [] }: ExerciseScreenProps) {
   const { t } = useTranslation()
-  const [editOpen,   setEditOpen]   = useState<boolean>(false)
-  const [customReps, setCustomReps] = useState<string>('')
-  const [customNote, setCustomNote] = useState<string>('')
-  const [customWeight, setCustomWeight] = useState<string>('')
-  const [customRpe, setCustomRpe]   = useState<string>('')
-  const [showYoutube, setShowYoutube] = useState<boolean>(false)
-  const [showMedia, setShowMedia]   = useState<boolean>(false)
-  const [flash, setFlash]           = useState<boolean>(false)
-  const [flyUp, setFlyUp]           = useState<number>(0)
-
   const { exercise, setNumber, totalSets } = step
   const recentLogs = logs.slice(0, 2)
 
-  // Misma corrección que en `ExerciseCard`: el botón depende de lo que resuelva
-  // `exerciseMedia`, no de que `demoImages` venga lleno (#608).
-  const media = useExerciseMedia(exercise)
-  const hasMedia = hasResolvedMedia(media)
+  const lastSets: SetData[] = logs[0]?.sets ?? []
+  const lastReps = lastSets.reduce((max, s) => {
+    const n = parseInt(s.reps)
+    return !isNaN(n) && n > max ? n : max
+  }, 0)
+  const lastWeight = lastSets.reduce((max, s) => Math.max(max, s.weight || 0), 0)
 
-  // Progressive overload hint
-  const lastLog = logs[0]
-  const lastBestReps = lastLog?.sets?.reduce((max: number, s: SetData) => {
-    const n = parseInt(s.reps); return (!isNaN(n) && n > max) ? n : max
-  }, 0) || 0
-  const lastBestWeight = lastLog?.sets?.reduce((max: number, s: SetData) => (s.weight || 0) > max ? (s.weight || 0) : max, 0) || 0
+  const defaultReps = String(quickReps(exercise.reps))
+  const [reps, setReps] = useState(defaultReps)
+  // El historial puede llegar después del primer render: hasta que la persona
+  // toque el lastre, se sigue el de la última vez.
+  const [editedWeight, setWeight] = useState<number | null>(null)
+  const weight = editedWeight ?? lastWeight
+  const [rpe, setRpe] = useState<number | null>(null)
+  const [note, setNote] = useState('')
+  const [noteOpen, setNoteOpen] = useState(false)
+  const [flash, setFlash] = useState(false)
+  const timer = useSetTimer(exercise.timerSeconds || 60, exercise.name)
 
-  const defaultReps = quickReps(exercise.reps)
-
-  const doLog = (reps: string | number, note: string = '', weight?: number, rpe?: number): void => {
+  const doLog = (value: string): void => {
     setFlash(true)
-    setFlyUp(n => n + 1)
     setTimeout(() => setFlash(false), 350)
-    onLogged({ reps: String(reps), note, weight, rpe })
+    onLogged({
+      reps: value,
+      note: note.trim(),
+      weight: !exercise.isTimer && weight > 0 ? weight : undefined,
+      rpe: rpe ?? undefined,
+    })
   }
 
-  const handleQuick = (): void => doLog(defaultReps)
-  const handleForm  = (): void => {
-    if (!customReps) return
-    const w = customWeight ? parseFloat(customWeight) : undefined
-    const r = customRpe ? parseInt(customRpe) : undefined
-    doLog(customReps, customNote, w, r)
-    setCustomReps(''); setCustomNote(''); setCustomWeight(''); setCustomRpe(''); setEditOpen(false)
-  }
+  const numericReps = parseInt(reps)
+  const changeReps = (delta: number) =>
+    setReps(String(Math.max(1, (isNaN(numericReps) ? 0 : numericReps) + delta)))
+  const delta = lastReps > 0 && !isNaN(numericReps) ? numericReps - lastReps : 0
+
+  const summary = [
+    `${reps} ${t('common.reps')}`,
+    weight > 0 ? `+ ${weight} kg` : null,
+    setNumber < totalSets && !exercise.supersetGroup && exercise.rest
+      ? `· ${t('session.thenRest', { seconds: exercise.rest })}`
+      : null,
+  ].filter(Boolean).join(' ')
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden">
-      <style>{`
-        @keyframes sessionFlash {
-          0%   { background: hsl(var(--lime) / 0.1); }
-          100% { background: transparent; }
-        }
-        .ex-session-flash { animation: sessionFlash 0.35s ease-out; }
-        @keyframes exerciseEnter {
-          from { opacity: 0; transform: translateY(12px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        .exercise-enter { animation: exerciseEnter 0.3s cubic-bezier(0.25, 1, 0.5, 1) both; }
-        @keyframes dotPulse {
-          0%   { transform: scaleY(1); }
-          50%  { transform: scaleY(1.8); }
-          100% { transform: scaleY(1); }
-        }
-        @keyframes formSlideIn {
-          from { opacity: 0; transform: translateY(-8px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        .form-slide-in { animation: formSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
-        @keyframes setFlyUp {
-          0%   { transform: translateY(0); opacity: 1; }
-          100% { transform: translateY(-48px); opacity: 0; }
-        }
-        @keyframes dotGlow {
-          0%   { box-shadow: 0 0 0 0 hsl(var(--lime) / 0.6); }
-          50%  { box-shadow: 0 0 8px 3px hsl(var(--lime) / 0.3); }
-          100% { box-shadow: 0 0 0 0 hsl(var(--lime) / 0); }
-        }
-        @keyframes dotBreathe {
-          0%, 100% { opacity: 0.35; }
-          50% { opacity: 0.6; }
-        }
-      `}</style>
-
-      <div className={`flex-1 flex flex-col px-5 sm:px-8 pt-6 pb-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] overflow-auto max-w-2xl mx-auto w-full motion-safe:exercise-enter ${flash ? 'ex-session-flash' : ''}`}>
-
-        {/* Exercise name + set counter */}
-        <div className="mb-2">
-          <div className="font-bebas leading-none tracking-[2px] mb-1.5"
-            style={{ fontSize: 'clamp(42px, 10vw, 64px)' }}>
+    <div className="flex-1 min-h-0 flex flex-col">
+      <div className={cn(
+        'flex-1 min-h-0 overflow-y-auto px-5 sm:px-8 pt-4 pb-4 max-w-2xl mx-auto w-full flex flex-col gap-3 [&>*]:shrink-0',
+        'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2',
+        flash && 'bg-lime/10',
+      )}>
+        <div>
+          <h1 className="font-bebas leading-[0.95] tracking-[1px]" style={{ fontSize: 'clamp(40px, 11vw, 60px)' }}>
             {exercise.name}
+          </h1>
+          <div className="mt-1.5 text-[13px] text-foreground/80">
+            {[t('session.goalLine', { goal: `${totalSets}×${exercise.reps}` }), exercise.muscles].filter(Boolean).join(' · ')}
           </div>
-          <div className="flex items-baseline gap-3 flex-wrap">
-            <span className="font-mono text-[13px] text-lime tracking-wide">{exercise.reps}</span>
-            <span className="font-mono text-[11px] text-muted-foreground">· {t('common.rest')} {exercise.rest}s</span>
-            <span className="font-mono text-[10px] tracking-wide text-muted-foreground">
-              {exercise.muscles}
-            </span>
-          </div>
+          {exercise.supersetGroup && (
+            <div className="inline-flex px-2.5 py-1 mt-2 rounded-md bg-pink-500/10 border border-pink-500/30">
+              <span className="text-[10px] font-mono tracking-wide text-pink-500">SUPERSET</span>
+            </div>
+          )}
         </div>
 
-        {/* Progresión automática (#617): solo con el opt-in encendido y algo
-            seguro que proponer — el propio chip decide si se pinta. */}
-        <ProgressionChip exercise={exercise} logs={logs} />
-
-        {/* Superset badge */}
-        {exercise.supersetGroup && (
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 mb-3 rounded-md bg-pink-500/10 border border-pink-500/30">
-            <span className="text-[10px] font-mono tracking-wide text-pink-500">SUPERSET</span>
-          </div>
-        )}
-
-        {/* Set tracker dots */}
-        <div className="flex gap-2 items-center mb-5">
+        <div className="flex items-center gap-1.5">
           {Array.from({ length: totalSets }).map((_, i) => (
             <div key={i} className={cn(
-              'w-7 h-1.5 rounded transition-all duration-300',
-              i < setNumber - 1 ? 'bg-lime' : i === setNumber - 1 ? 'bg-lime/40' : 'bg-border'
-            )}
-            style={
-              i === setNumber - 2 && setNumber > 1
-                ? { animation: 'dotPulse 0.4s cubic-bezier(0.25, 1, 0.5, 1), dotGlow 0.8s cubic-bezier(0.22, 1, 0.36, 1)' }
-                : i === setNumber - 1
-                  ? { animation: 'dotBreathe 2s ease-in-out infinite' }
-                  : undefined
-            }
-            />
+              'flex-1 h-2 rounded-full',
+              i < setNumber - 1 ? 'bg-lime' : i === setNumber - 1 ? 'bg-lime/50' : 'bg-muted',
+            )} />
           ))}
-          <span className="font-mono text-[10px] text-muted-foreground ml-1">{t('session.set').toUpperCase()} {setNumber}/{totalSets}</span>
+          <span className="ml-1.5 shrink-0 text-[13px] font-semibold">
+            {t('session.setOf', { set: setNumber, total: totalSets })}
+          </span>
         </div>
 
-        {/* Progressive overload hint */}
-        {lastLog && lastBestReps > 0 && setNumber === 1 && (
-          <div className="text-[12px] text-amber-400/80 bg-amber-400/5 rounded-md px-3.5 py-2.5 mb-4 border-l-[3px] border-amber-400/30">
-            {t('exercise.lastTime')} <strong>{lastBestReps}</strong> {t('common.reps')}
-            {lastBestWeight > 0 && <> +<strong>{lastBestWeight}</strong>kg</>}
-            {' — '}
-            {lastBestWeight > 0
-              ? t('exercise.tryMoreWeight', { weight: (lastBestWeight + 2.5).toFixed(1) })
-              : t('exercise.tryMoreReps', { reps: lastBestReps + 1 })
-            }
-          </div>
-        )}
+        <HelpCard exercise={exercise} />
 
-        {/* Exercise note */}
+        {/* Progresión automática (#617): el propio chip decide si se pinta. */}
+        <ProgressionChip exercise={exercise} logs={logs} />
+
         {exercise.note && (
-          <div className="text-[13px] text-muted-foreground bg-muted/30 rounded-md px-3.5 py-2.5 mb-3 border-l-[3px] border-lime/20 italic leading-relaxed">
+          <div className="text-[13px] text-muted-foreground bg-muted/30 rounded-md px-3.5 py-2.5 italic leading-relaxed">
             {exercise.note}
           </div>
         )}
-
-        {/* Structured tempo cues (plan-013) */}
         {formatTempo(exercise.tempo) && (
-          <div className="text-[12px] text-cyan-400/80 bg-cyan-400/5 rounded-md px-3 py-2 mb-5 border-l-[3px] border-cyan-400/20 font-mono tracking-wide">
+          <div className="text-[12px] text-cyan-400 bg-cyan-400/5 rounded-md px-3 py-2 font-mono tracking-wide">
             Tempo: {formatTempo(exercise.tempo)}
           </div>
         )}
 
-        {/* Recent history */}
+        {exercise.isTimer ? (
+          <SetTimerRing timer={timer} />
+        ) : (
+          <div className="rounded-2xl border border-border bg-card divide-y divide-border">
+            <div className="flex items-center gap-2 px-3 py-2.5">
+              <div className="flex-1 min-w-0">
+                <div className="text-[15px] font-semibold">{t('session.logRowReps')}</div>
+                {lastReps > 0 && (
+                  <div className="text-xs text-muted-foreground mt-0.5">
+                    {t('session.logRowLast', { value: lastReps })}
+                    {delta !== 0 && (
+                      <span className="ml-1.5 px-1.5 rounded bg-lime/15 text-lime font-semibold">
+                        {delta > 0 ? `+${delta}` : delta}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+              <StepButton label={t('session.logRowLessReps')} onClick={() => changeReps(-1)}>−</StepButton>
+              <div className="w-16 flex flex-col items-center">
+                <input
+                  value={reps}
+                  onChange={e => setReps(e.target.value)}
+                  inputMode="numeric"
+                  maxLength={20}
+                  aria-label={t('exercise.repsAriaLabel')}
+                  className="w-full bg-transparent text-center font-bebas text-[42px] leading-none rounded focus-visible:ring-2 focus-visible:ring-lime/40"
+                />
+                <span className="text-[11px] text-muted-foreground">{t('common.reps')}</span>
+              </div>
+              <StepButton label={t('session.logRowMoreReps')} onClick={() => changeReps(1)}>+</StepButton>
+            </div>
+
+            <div className="flex items-center gap-2 px-3 py-2.5">
+              <div className="flex-1 min-w-0">
+                <div className="text-[15px] font-semibold">{t('session.logRowWeight')}</div>
+                <div className="text-xs text-muted-foreground mt-0.5">
+                  {logs[0] ? t('session.logRowLast', { value: `${lastWeight} kg` }) : t('session.logRowWeightHint')}
+                </div>
+              </div>
+              <StepButton label={t('session.logRowLessWeight')} onClick={() => setWeight(Math.max(0, weight - WEIGHT_STEP))}>−</StepButton>
+              <div className="w-16 flex flex-col items-center">
+                <span className="font-bebas text-[42px] leading-none">{weight}</span>
+                <span className="text-[11px] text-muted-foreground">kg</span>
+              </div>
+              <StepButton label={t('session.logRowMoreWeight')} onClick={() => setWeight(Math.min(999, weight + WEIGHT_STEP))}>+</StepButton>
+            </div>
+
+            <div className="px-3 py-2.5">
+              <div className="flex items-baseline justify-between mb-2">
+                <span className="text-[15px] font-semibold">{t('session.logRowEffort')}</span>
+                <span className="text-xs text-muted-foreground">{t('session.logRowOptional')}</span>
+              </div>
+              <div role="group" aria-label={t('exercise.rpeAriaLabel')} className="grid grid-cols-5 gap-1.5">
+                {RPE_OPTIONS.map(n => (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-pressed={rpe === n}
+                    onClick={() => setRpe(rpe === n ? null : n)}
+                    className={cn(
+                      'h-11 rounded-lg border font-mono text-sm',
+                      rpe === n ? 'border-lime bg-lime/10 text-lime' : 'border-border text-foreground/80',
+                    )}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+              <div className="flex justify-between mt-1 text-[11px] text-muted-foreground">
+                <span>{t('session.logRowEasy')}</span>
+                <span>{t('session.logRowLimit')}</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {noteOpen ? (
+          <Input
+            autoFocus
+            value={note}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNote(e.target.value)}
+            placeholder={t('session.optionalNote')}
+            aria-label={t('session.optionalNote')}
+            maxLength={200}
+          />
+        ) : (
+          <button type="button" onClick={() => setNoteOpen(true)} className="self-start min-h-[44px] text-[13px] text-muted-foreground">
+            {t('session.logAddNote')}
+          </button>
+        )}
+
         {recentLogs.length > 0 && (
-          <div className="mb-5">
-            <div className="text-[9px] text-muted-foreground/50 tracking-[2px] mb-1.5 uppercase font-mono">{t('exercise.recentHistory')}</div>
+          <div>
+            <div className="text-[10px] text-muted-foreground tracking-[2px] mb-1.5 uppercase font-mono">{t('exercise.recentHistory')}</div>
             {recentLogs.map((log, i) => (
-              <div key={i} className="text-[12px] text-muted-foreground/50 mb-0.5">
-                <span className="font-mono text-muted-foreground/30 mr-2">{log.date}</span>
+              <div key={i} className="text-[12px] text-muted-foreground mb-0.5">
+                <span className="font-mono mr-2">{log.date}</span>
                 {log.sets?.map((s: SetData, j: number) => (
                   <span key={j} className="mr-1.5">
-                    {j + 1}: <span className="text-muted-foreground/60">{s.reps}</span>
-                    {s.weight && <span className="text-amber-400/60 ml-0.5">+{s.weight}kg</span>}
-                    {s.rpe && <span className="text-pink-500/60 ml-0.5">RPE {s.rpe}</span>}
-                    {s.note && <span className="text-muted-foreground/40 ml-0.5">({s.note})</span>}
+                    {j + 1}: <span className="text-foreground/80">{s.reps}</span>
+                    {s.weight && <span className="ml-0.5">+{s.weight}kg</span>}
+                    {s.rpe && <span className="ml-0.5">RPE {s.rpe}</span>}
+                    {s.note && <span className="ml-0.5">({s.note})</span>}
                   </span>
                 ))}
               </div>
             ))}
           </div>
         )}
+      </div>
 
-        {/* Timer for timed exercises */}
-        {exercise.isTimer && (
-          <div className="mb-5 py-6 flex justify-center">
-            <Timer initialSeconds={exercise.timerSeconds} label={exercise.name} />
-          </div>
-        )}
-
-        <div className="flex-1" />
-
-        {/* ── ACTION AREA ── */}
-        <div className="flex flex-col gap-2.5">
-          <div className="relative">
+      {/* Pie fijo: registrar siempre al alcance del pulgar */}
+      <div className="shrink-0 border-t border-border bg-background px-5 sm:px-8 pt-2.5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
+        <div className="max-w-2xl mx-auto w-full">
+          {exercise.isTimer ? (
+            <SetTimerFooter
+              timer={timer}
+              // Sin tocar los ±5 s se registra el objetivo tal como viene escrito.
+              onLog={seconds => doLog(seconds === exercise.timerSeconds ? defaultReps : `${seconds}s`)}
+            />
+          ) : (
             <button
-              onClick={handleQuick}
-              aria-label={t('session.logSetAriaLabel', { reps: defaultReps })}
-              className="w-full py-[18px] px-4 rounded-lg cursor-pointer bg-lime/14 text-lime font-mono text-sm font-bold tracking-[1.5px] flex items-center justify-center gap-2.5 transition-[background-color,transform] duration-100 hover:bg-lime/22 active:scale-[0.97] active:bg-lime/24 focus-visible:ring-2 focus-visible:ring-lime/40 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+              type="button"
+              onClick={() => doLog(reps.trim())}
+              disabled={!reps.trim()}
+              aria-label={t('session.logSetAriaLabel', { reps })}
+              className="w-full h-[60px] rounded-2xl bg-lime text-lime-foreground flex flex-col items-center justify-center gap-0.5 transition-transform active:scale-[0.98] disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-lime/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <span className="text-xl leading-none">+</span>
-              {t('session.logSetLabel', { reps: defaultReps })}
+              <span className="font-mono text-sm font-bold tracking-[1.5px]">{t('session.logSetButton')}</span>
+              <span className="font-mono text-[11px]">{summary}</span>
             </button>
-            {flyUp > 0 && (
-              <span
-                key={flyUp}
-                aria-hidden="true"
-                className="absolute right-4 top-1/2 font-bebas text-2xl text-lime pointer-events-none"
-                style={{ animation: 'setFlyUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards' }}
-              >
-                +1
-              </span>
-            )}
-          </div>
-
-          <div className="flex gap-2">
-            <button
-              onClick={() => setEditOpen(v => !v)}
-              aria-label={editOpen ? t('session.closeSetEditor') : t('session.editCustomSet')}
-              aria-expanded={editOpen}
-              className={cn(
-                'flex-1 min-h-[44px] px-2.5 rounded-md cursor-pointer font-mono text-[10px] tracking-wide transition-all duration-150 border focus-visible:ring-2 focus-visible:ring-lime/40',
-                editOpen
-                  ? 'border-lime/30 bg-lime/6 text-lime'
-                  : 'border-border text-muted-foreground hover:border-lime/30 hover:text-lime'
-              )}
-            >
-              {t('session.editBtn')}
-            </button>
-
-            {hasMedia && (
-              <button
-                onClick={() => setShowMedia(true)}
-                aria-label={t('exercise.viewMedia')}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md cursor-pointer border border-lime/20 bg-lime/5 text-lime text-sm leading-none hover:bg-lime/10 transition-all duration-150 focus-visible:ring-2 focus-visible:ring-lime/40"
-              >
-                <Image size={15} />
-              </button>
-            )}
-
-            <button
-              onClick={() => setShowYoutube(true)}
-              aria-label={t('exercise.viewTutorial')}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md cursor-pointer border border-red-500/20 bg-red-500/5 text-red-500 text-sm leading-none hover:bg-red-500/10 transition-all duration-150 focus-visible:ring-2 focus-visible:ring-red-500/40"
-            >
-              ▶
-            </button>
-          </div>
-
-          {editOpen && (
-            <div className="px-3.5 py-3 bg-lime/4 rounded-lg border border-lime/12 form-slide-in">
-              <div className="text-[9px] text-lime tracking-[2px] mb-2.5 uppercase font-mono">{t('exercise.customSet')}</div>
-              <div className="flex gap-2">
-                <Input
-                  value={customReps}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomReps(e.target.value)}
-                  placeholder={t('exercise.repsPlaceholder', { reps: exercise.reps })}
-                  maxLength={20}
-                  aria-label={t('exercise.repsAriaLabel')}
-                  className="flex-1 min-w-0 h-9 text-xs"
-                />
-                <Input
-                  type="number"
-                  step="0.5"
-                  min="0"
-                  max="999"
-                  value={customWeight}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomWeight(e.target.value)}
-                  placeholder={t('session.weightPlaceholder')}
-                  aria-label={t('session.weightPlaceholder')}
-                  className="w-[88px] h-9 text-xs"
-                />
-                <Input
-                  type="number"
-                  min="1"
-                  max="10"
-                  step="1"
-                  value={customRpe}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomRpe(e.target.value)}
-                  placeholder="RPE"
-                  title={t('session.rpeTitle')}
-                  aria-label={t('exercise.rpeAriaLabel')}
-                  className="w-[56px] h-9 text-xs"
-                />
-              </div>
-              <div className="flex gap-2 mt-2">
-                <Input
-                  value={customNote}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomNote(e.target.value)}
-                  placeholder={t('session.optionalNote')}
-                  maxLength={200}
-                  aria-label={t('session.optionalNote')}
-                  className="flex-1 min-w-0 h-9 text-xs"
-                />
-                <Button
-                  onClick={handleForm}
-                  disabled={!customReps}
-                  size="sm"
-                  variant={customReps ? 'limeSolid' : undefined}
-                  className={cn(
-                    'h-9 px-5 text-[11px] font-bold tracking-wide',
-                    !customReps && 'bg-lime/20 text-muted-foreground cursor-not-allowed'
-                  )}
-                >
-                  {t('common.save').toUpperCase()}
-                </Button>
-              </div>
-            </div>
           )}
         </div>
       </div>
-
-      {showYoutube && <YoutubeModal query={exercise.youtube?.trim() || exercise.name} onClose={() => setShowYoutube(false)} />}
-      {showMedia && <MediaViewer exercise={exercise} onClose={() => setShowMedia(false)} />}
     </div>
   )
 })
+
+function StepButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="size-12 shrink-0 rounded-xl border border-border text-2xl active:bg-muted focus-visible:ring-2 focus-visible:ring-lime/40"
+    >
+      {children}
+    </button>
+  )
+}
 
 export default ExerciseScreen
