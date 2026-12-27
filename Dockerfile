@@ -32,6 +32,13 @@ ENV VITE_AI_API_URL=$VITE_AI_API_URL
 ARG VITE_VAPID_PUBLIC_KEY=""
 ENV VITE_VAPID_PUBLIC_KEY=$VITE_VAPID_PUBLIC_KEY
 
+# Self-hosting: VITE_DISABLE_TELEMETRY=1 no envía nada a Sentry ni OpenPanel.
+# VITE_SENTRY_DSN vacío → DSN por defecto.
+ARG VITE_DISABLE_TELEMETRY=""
+ENV VITE_DISABLE_TELEMETRY=$VITE_DISABLE_TELEMETRY
+ARG VITE_SENTRY_DSN=""
+ENV VITE_SENTRY_DSN=$VITE_SENTRY_DSN
+
 # Release de Sentry, única por deploy: `calistenia-app@<version>+<sha corto>`.
 # Es solo un identificador, no un secreto, así que ARG normal. Vacío en un build
 # local → vite.config.js cae al semver de package.json.
