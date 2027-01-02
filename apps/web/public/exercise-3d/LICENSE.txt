@@ -1,4 +1,5 @@
 Exercises, bodies and player: https://github.com/cihataykas/talktofit-3d-exercises
+Clips listed in seeds/exercise-3d/motions are ours, made with its motion engine.
 
 MIT License
 
