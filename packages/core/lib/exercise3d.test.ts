@@ -29,8 +29,14 @@ describe('findExercise3d', () => {
     expect(findExercise3d({ id: 'staggered_push_up' }, data, index)?.exact).toBe(false)
   })
 
+  it('los skills de calistenia tienen su propio clip, no el de un parecido', () => {
+    for (const [id, own] of [['full_planche', 'full-planche'], ['front_lever_full', 'front-lever'], ['handstand_free', 'freestanding-handstand'], ['back_lever', 'back-lever']]) {
+      expect(findExercise3d({ id }, data, index)).toMatchObject({ clip: own, exact: true })
+    }
+  })
+
   it('no inventa animación para los skills que no la tienen', () => {
-    for (const id of ['full_planche', 'front_lever_full', 'handstand_free', 'full_human_flag']) expect(clip(id)).toBeUndefined()
+    for (const id of ['full_human_flag', 'manna', 'iron_cross_progression', 'hefesto']) expect(clip(id)).toBeUndefined()
   })
 })
 

@@ -39,7 +39,7 @@ describe('ExerciseGuide', () => {
   })
 
   it('sin animación, sigue explicando el ejercicio con texto', async () => {
-    render(<ExerciseGuide exercise={{ id: 'front_lever_tuck', name: 'Front Lever Tucked' }} onClose={() => {}} />)
+    render(<ExerciseGuide exercise={{ id: 'full_human_flag', name: 'Human Flag Completo' }} onClose={() => {}} />)
     await waitFor(() => expect(screen.getAllByRole('listitem').length).toBeGreaterThan(0))
     expect(screen.queryByTestId('stage')).toBeNull()
   })
